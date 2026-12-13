@@ -1,0 +1,79 @@
+.intro-loader {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .with-intro .intro-loader {
+    display: grid;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    place-items: center;
+    background: #fff;
+    animation: intro-clear 350ms cubic-bezier(.65, 0, .35, 1) 2.2s forwards;
+  }
+
+  /* Keep keyboard navigation available while the page opens. */
+  .with-intro:has(:focus-visible) .intro-loader {
+    display: none;
+  }
+
+  .intro-loader-wordmark {
+    position: relative;
+    width: clamp(148px, 35vw, 480px);
+    aspect-ratio: 1500 / 408;
+  }
+
+  .intro-loader-wordmark img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .intro-loader-mask {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    mask: var(--intro-logo) center / 100% 100% no-repeat;
+  }
+
+  .intro-loader-water {
+    position: absolute;
+    inset: -14% 0 0;
+    transform: translateY(114%);
+    animation: intro-rise 1.8s cubic-bezier(.38, .13, .26, .99) .18s forwards;
+  }
+
+  .intro-loader-wave {
+    position: absolute;
+    inset: 0 -100% 0 0;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='20' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q50 -6 100 10T200 10V20H0Z' fill='%232044eb'/%3E%3C/svg%3E")
+      left top / 50% 14% repeat-x,
+      linear-gradient(#2044eb, #2044eb) left bottom / 100% 86% no-repeat;
+    animation: intro-wave .96s linear infinite;
+  }
+
+  .intro-loader-wave:first-child {
+    opacity: .28;
+    animation-direction: reverse;
+    animation-duration: 1.47s;
+    bottom: 4%;
+  }
+
+  @keyframes intro-wave {
+    to { translate: -50% 0; }
+  }
+
+  @keyframes intro-rise {
+    to { transform: translateY(-6%); }
+  }
+
+  @keyframes intro-clear {
+    to {
+      opacity: 0;
+      visibility: hidden;
+      display: none;
+    }
+  }
+}

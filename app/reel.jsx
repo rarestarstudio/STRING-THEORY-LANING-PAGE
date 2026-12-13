@@ -1,0 +1,647 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { CampaignLink } from "./shared";
+import { Ad, Arrow, Logo, aperture } from "./room";
+import { venues, url } from "./venues";
+const clamp = (n) => Math.max(0, Math.min(1, n));
+const mix = (a, b, f) => a + (b - a) * f;
+const ease = (n, a = 0, b = 1) => {
+  const t = clamp((n - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
+const px = (x) => x.toFixed(2) + "px";
+const modes = [
+  "At the table",
+  "Between sets",
+  "At the shelf",
+  "Between classes",
+];
+const NUM = venues.length - 1;
+
+const notes = [
+  [
+    "One brownie, two spoons?",
+    "Catch the table before the bill arrives. Show the sundae they can order right here.",
+  ],
+  [
+    "Cold shakes at reception.",
+    "A workout just ended. Show the flavour and point to the fridge on the way out.",
+  ],
+  [
+    "Making dosas tonight?",
+    "Match the oil to a dish the shopper knows. Show the very bottle on the shelf.",
+  ],
+  [
+    "The drop is around the corner.",
+    "Give friends a place to go after class. Put the pop-up location and closing time on screen.",
+  ],
+];
+
+function VenueNote({ index, onTry, stop }) {
+  const [open, setOpen] = useState(false);
+  const root = useRef(null);
+  const trigger = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    function close() {
+      setOpen(false);
+    }
+    function escape(e) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus({ preventScroll: true });
+      }
+    }
+    function outside(e) {
+      if (!root.current?.contains(e.target)) close();
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    document.addEventListener("focusin", outside);
+    window.addEventListener("scroll", close, { passive: true });
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("focusin", outside);
+      window.removeEventListener("scroll", close);
+    };
+  }, [open]);
+  return (
+    <div className="venue-note" ref={root}>
+      <button
+        ref={trigger}
+        className="pin"
+        type="button"
+        aria-label={"Why this ad works here · " + venues[index].name}
+        aria-expanded={open}
+        aria-controls="venue-tip"
+        onClick={() => {
+          stop();
+          setOpen(!open);
+        }}
+      >
+        <span aria-hidden="true">+</span>
+        <small aria-hidden="true">Why here?</small>
+      </button>
+      <div id="venue-tip" hidden={!open}>
+        <div className="tag">
+          {venues[index].name} · {venues[index].moment}
+        </div>
+        <strong>{notes[index][0]}</strong>
+        <p>{notes[index][1]}</p>
+        <a
+          href="#preview"
+          onClick={() => {
+            setOpen(false);
+            onTry();
+          }}
+        >
+          Try this venue <Arrow>↓</Arrow>
+        </a>
+      </div>
+    </div>
+  );
+}
+
+export default function Reel({ onTry }) {
+  const rail = useRef(null),
+    control = useRef({}),
+    menu = useRef(null);
+  const [active, setActive] = useState(0),
+    [playing, setPlaying] = useState(false),
+    [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const host = rail.current,
+      stage = host.querySelector(".stage"),
+      $ = (s) => stage.querySelector(s),
+      all = (s) => [...stage.querySelectorAll(s)];
+    const photos = all(".still"),
+      posters = all(".flying"),
+      texts = all(".message"),
+      fills = all(".track b");
+    const pin = $(".venue-note"),
+      iris = $(".iris"),
+      burst = $(".burst"),
+      words = all(".big-word"),
+      intro = $(".intro-copy");
+    const mq = matchMedia("(prefers-reduced-motion: reduce)");
+    let last = -1,
+      W,
+      H,
+      limit,
+      geometry,
+      origin,
+      progress = 0,
+      raf = 0,
+      player = 0,
+      paused = true,
+      lastFrame = 0;
+    const measure = () => {
+      W = stage.clientWidth;
+      H = stage.clientHeight;
+      const bounds = host.getBoundingClientRect();
+      origin = window.scrollY + bounds.top;
+      limit = Math.max(1, bounds.height - H);
+      const slim = matchMedia(
+        "(max-aspect-ratio:11/10), (max-width:700px) and (orientation:portrait)",
+      ).matches;
+      const width = slim
+        ? Math.min(W * 2.1, Math.max(W * 1.6, H * 0.99))
+        : Math.max(W, Math.min((H * 1672) / 941, W * 1.13));
+      const height = (width * 941) / 1672;
+      geometry = venues.map((v, i) => {
+        let [x, y, w, h] = v.screen;
+        const left = W - width;
+        const top = slim
+          ? H * 0.275 - ((y + h * 0.5) * height) / 941
+          : height < H
+            ? (H - height) * 0.5
+            : Math.max(
+                H - height,
+                Math.min(0, H * 0.445 - ((y + h * 0.5) * height) / 941),
+              );
+        Object.assign(photos[i].style, {
+          width: px(width),
+          height: px(height),
+          left: px(left),
+          top: px(top),
+          transformOrigin:
+            ((x + w / 2) / 1672) * 100 + "% " + ((y + h / 2) / 941) * 100 + "%",
+        });
+        return {
+          cw: (w * width) / 1672,
+          ch: (h * height) / 941,
+          cx: left + ((x + w * 0.5) * width) / 1672,
+          cy: top + ((y + h * 0.5) * height) / 941,
+        };
+      });
+      const diameter = 2.25 * Math.hypot(W, H);
+      Object.assign(iris.style, { width: px(diameter), height: px(diameter) });
+      setReduced(mq.matches);
+      cancelAnimationFrame(raf);
+      draw();
+      stage.classList.add("ready");
+    };
+    function draw(now) {
+      raf = 0;
+      let p = clamp((window.scrollY - origin) / limit) * NUM;
+      // Dampen coarse wheel steps on the visual layer only. Never intercept input.
+      if (
+        now &&
+        paused &&
+        !mq.matches &&
+        Math.abs(p - progress) < 0.78 &&
+        Math.abs(p - progress) > 0.0007 &&
+        window.scrollY < limit + origin
+      ) {
+        const factor = 1 - Math.exp(-Math.min(34, now - lastFrame) / 60);
+        p = mix(progress, p, factor);
+        raf = requestAnimationFrame(draw);
+      }
+      lastFrame = now || 0;
+      progress = p;
+      if (mq.matches) p = Math.round(p);
+      if (
+        p >= NUM &&
+        last === NUM &&
+        now &&
+        window.scrollY > origin + limit + H
+      )
+        return;
+      const from = Math.min(NUM - 1, Math.floor(p)),
+        // Let the room settle for a few wheel steps on each side of a cut.
+        t = clamp((p - from - 0.155) / 0.69);
+      const current = t < 0.46 ? from : from + 1;
+      const old = t < 0.46,
+        dist = Math.abs(p - current);
+      const lift = old ? ease(t, 0.09, 0.44) : 1 - ease(t, 0.61, 0.94);
+      const cut = ease(t, 0.385, 0.535);
+      stage.dataset.cut = String(lift > 0.4);
+      stage.style.setProperty("--legible", 1 - ease(lift, 0.15, 0.4));
+      const apertureSize = old
+        ? ease(t, 0.105, 0.385)
+        : 1 - ease(t, 0.66, 0.925);
+      const showType = ease(t, 0.215, 0.345) * (1 - ease(t, 0.635, 0.797));
+      const textOpacity = old
+        ? 1 - ease(t, 0.03, 0.235)
+        : ease(t, 0.755, 0.945);
+      if (last !== current) {
+        last = current;
+        setActive(current);
+        photos.forEach((el, i) => {
+          el.style.visibility = i === current ? "visible" : "hidden";
+          texts[i].hidden = i !== current;
+        });
+        iris.style.background = venues[current].shade;
+      }
+      if (burst.dataset.key !== String(current)) {
+        burst.dataset.key = String(current);
+        words.forEach((el) => {
+          el.textContent = venues[current].flash;
+        });
+      }
+      const g = geometry[current],
+        z = 1 + 0.085 * ease(dist, 0, 0.44);
+      photos[current].style.transform = "scale(" + z + ")";
+      const x = mix(g.cx, W * 0.5, lift),
+        y = mix(g.cy, H * 0.495, lift);
+      const pinX = g.cx + g.cw * z * 0.5 + Math.min(W * 0.055, 63);
+      pin.style.left = px(pinX);
+      pin.style.setProperty("--to-middle", px(W * 0.5 - pinX));
+      pin.style.top = px(g.cy + g.ch * z * 0.27);
+      pin.style.opacity = textOpacity;
+      pin.style.visibility = textOpacity > 0.42 ? "visible" : "hidden";
+      const size = Math.min((W * 0.525) / 0.5625, H * 0.55);
+      const sw = mix(g.cw * z, size * 0.5625, lift),
+        sh = mix(g.ch * z, size, lift);
+      posters.forEach((el, i) => {
+        const isOut = i === from;
+        const visible = i === current;
+        el.style.visibility = visible ? "visible" : "hidden";
+        if (!visible) return;
+        const shift = (isOut ? -cut : 1 - cut) * 0.2;
+        const spin = (isOut ? -1 : 1) * lift;
+        el.style.transform =
+          "translate3d(" +
+          px(x - 270 + shift * sw * 1.23) +
+          "," +
+          px(y - 480 + Math.abs(shift) * sh * 0.2) +
+          ",0) perspective(1250px) rotateY(" +
+          (spin * 17 + shift * 48) +
+          "deg) rotateZ(" +
+          (spin * 7 + shift * 19) +
+          "deg) scale(" +
+          sw / 540 +
+          "," +
+          sh / 960 +
+          ")";
+        el.style.opacity = 1;
+        el.style.setProperty("--pop", lift);
+      });
+      iris.style.visibility = apertureSize ? "visible" : "hidden";
+      iris.style.transform =
+        "translate3d(" +
+        px(x) +
+        "," +
+        px(y) +
+        ",0) translate(-50%,-50%) scale(" +
+        apertureSize +
+        ")";
+      burst.style.visibility = showType ? "visible" : "hidden";
+      burst.style.opacity = showType;
+      if (showType)
+        words.forEach((el, i) => {
+          el.style.transform =
+            "translate3d(" + (i === 1 ? -1 : 1) * (t - 0.515) * 115 + "vw,0,0)";
+        });
+      intro.style.opacity = textOpacity;
+      intro.style.transform =
+        "translate3d(0," + px((old ? -1 : 1) * (1 - textOpacity) * 48) + ",0)";
+      fills.forEach((f, i) => {
+        f.style.transform =
+          "scaleX(" +
+          (i === current
+            ? 0.32 + 0.68 * clamp((p - i) / 0.43)
+            : i < current
+              ? 1
+              : 0) +
+          ")";
+      });
+    }
+    function scroll() {
+      if (!raf) raf = requestAnimationFrame(draw);
+    }
+    function stop() {
+      paused = true;
+      cancelAnimationFrame(player);
+      setPlaying(false);
+    }
+    function seek(p) {
+      window.scrollTo({
+        top: origin + limit * clamp(p / NUM),
+        behavior: "instant",
+      });
+    }
+    function jump(i) {
+      stop();
+      i = (i + NUM + 1) % (NUM + 1);
+      const start = performance.now(),
+        initial = progress;
+      if (mq.matches || Math.abs(initial - i) > 1.1) {
+        seek(i);
+        draw();
+        return;
+      }
+      function frame(now) {
+        const f = clamp((now - start) / 870);
+        seek(mix(initial, i, ease(f)));
+        if (f < 1) player = requestAnimationFrame(frame);
+      }
+      player = requestAnimationFrame(frame);
+    }
+    function toggle() {
+      if (!paused) {
+        stop();
+        return;
+      }
+      stop();
+      setPlaying(true);
+      paused = false;
+      const start = performance.now(),
+        initial = progress > 2.98 ? 0 : progress;
+      function play(now) {
+        const pos = initial + Math.max(0, (now - start - 520) / 4000);
+        seek(pos);
+        if (pos < NUM && !paused) player = requestAnimationFrame(play);
+        else stop();
+      }
+      player = requestAnimationFrame(play);
+    }
+    control.current = { jump, toggle, stop };
+    function onKey(e) {
+      if (e.key === " " && e.target.closest(".play")) return;
+      if (
+        [
+          "Escape",
+          "Tab",
+          "PageDown",
+          "PageUp",
+          "ArrowDown",
+          "ArrowUp",
+          "Home",
+          "End",
+          " ",
+        ].includes(e.key)
+      )
+        stop();
+    }
+    function onClick(e) {
+      if (!e.target.closest(".play")) stop();
+    }
+    let swipe;
+    function beginSwipe(e) {
+      if (
+        e.pointerType === "mouse" ||
+        !e.isPrimary ||
+        e.target.closest("a,button,dialog,.venue-note")
+      ) {
+        swipe = null;
+        return;
+      }
+      swipe = [e.clientX, e.clientY, progress, e.pointerId];
+    }
+    function endSwipe(e) {
+      if (!swipe || swipe[3] !== e.pointerId) return;
+      const [x, y, p] = swipe;
+      swipe = null;
+      const dx = e.clientX - x;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < 1.6 * Math.abs(e.clientY - y))
+        return;
+      jump(Math.round(p) + (dx < 0 ? 1 : -1));
+    }
+    stage.addEventListener("pointerdown", beginSwipe);
+    stage.addEventListener("pointerup", endSwipe);
+    measure();
+    const introEnd = setTimeout(() => stage.classList.add("settled"), 1100);
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchstart", onClick, { passive: true });
+    window.addEventListener("pointerdown", onClick);
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", measure);
+    return () => {
+      clearTimeout(introEnd);
+      stage.removeEventListener("pointerdown", beginSwipe);
+      stage.removeEventListener("pointerup", endSwipe);
+      cancelAnimationFrame(raf);
+      cancelAnimationFrame(player);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", onClick);
+      window.removeEventListener("pointerdown", onClick);
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", measure);
+    };
+  }, []);
+  function go(index) {
+    control.current.jump?.(index);
+  }
+  function tryIt() {
+    onTry(active);
+  }
+  return (
+    <section
+      id="top"
+      className="reel"
+      ref={rail}
+      aria-label="Explore indoor advertising"
+    >
+      <div className="stage">
+        {venues.map((v, i) => (
+          <div className="still" key={v.id} aria-hidden="true">
+            <img
+              alt=""
+              className="photo"
+              src={url("/stills/" + v.id + ".webp")}
+              fetchPriority={i === 0 ? "high" : "auto"}
+            />
+            <div className="screen dock" style={aperture(v.screen)}>
+              <Ad index={i} />
+            </div>
+          </div>
+        ))}
+        <div className="shade" />
+        <div className="iris" aria-hidden="true" />
+        <div className="burst" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <span key={i} className="big-word">
+              Refuel
+            </span>
+          ))}
+        </div>
+        {venues.map((v, i) => (
+          <div key={v.id} aria-hidden="true" className="flying">
+            <Ad index={i} />
+          </div>
+        ))}
+        <header>
+          <a
+            href="#top"
+            aria-label="String Theory home"
+            onClick={(e) => {
+              e.preventDefault();
+              go(0);
+            }}
+          >
+            <Logo />
+          </a>
+          <nav>
+            <a href="#why">Why context</a>
+            <a href="#preview" onClick={tryIt}>
+              Ad preview
+            </a>
+            <a href="#how">How it works</a>
+            <a href="#measurement">Reporting</a>
+          </nav>
+          <CampaignLink variant="nav-cta" />
+          <button
+            className="mobile-nav"
+            aria-label="Open menu"
+            onClick={() => menu.current.showModal()}
+          >
+            <span />
+            <span />
+          </button>
+        </header>
+        <dialog className="navmenu" ref={menu} aria-label="Navigation">
+          <button
+            className="round"
+            aria-label="Close menu"
+            onClick={() => menu.current.close()}
+          >
+            <Arrow>×</Arrow>
+          </button>
+          <a href="#why" onClick={() => menu.current.close()}>
+            Why context <Arrow />
+          </a>
+          <a
+            href="#preview"
+            onClick={() => {
+              tryIt();
+              menu.current.close();
+            }}
+          >
+            Ad preview <Arrow />
+          </a>
+          <a href="#how" onClick={() => menu.current.close()}>
+            How it works <Arrow />
+          </a>
+          <a href="#measurement" onClick={() => menu.current.close()}>
+            Reporting <Arrow />
+          </a>
+          <CampaignLink
+            variant="mobile-book"
+            onClick={() => menu.current.close()}
+          />
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              menu.current.close();
+              go(0);
+            }}
+          >
+            <Logo />
+          </a>
+        </dialog>
+        <div className="intro-copy">
+          <div className="tag">
+            Digital ambient media network
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            {venues.map((v, i) => (
+              <div key={i} className="message" hidden={i !== active}>
+                <h1>
+                  <span>{v.title}</span>
+                  <br />
+                  <span>
+                    {v.follow}
+                    <em>{v.accent}</em>
+                  </span>
+                </h1>
+                <p>{v.copy}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="hero-actions">
+          <a href="#preview" className="pill blue" onClick={tryIt}>
+            Preview your ad <Arrow>↓</Arrow>
+          </a>
+          <button
+            className="play"
+            aria-pressed={playing}
+            onClick={() => control.current.toggle?.()}
+          >
+            <span className="playicon">
+              {playing ? (
+                <svg viewBox="0 0 20 20">
+                  <path d="M5 3h3v14H5zM12 3h3v14h-3z" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 20 20">
+                  <path d="M5 2 18 10 5 18Z" />
+                </svg>
+              )}
+            </span>
+            {playing
+              ? "Pause reel"
+              : active === 3
+                ? "Replay reel"
+                : "Play reel"}
+          </button>
+        </div>
+        <VenueNote
+          index={active}
+          onTry={tryIt}
+          stop={() => control.current.stop?.()}
+        />
+        <div className="scene-info" aria-hidden="true">
+          <span>0{active + 1}</span> / 04 <i /> {venues[active].name}{" "}
+          &nbsp;·&nbsp; {venues[active].moment}
+          <span className="phone-scroll">
+            <Arrow>↓</Arrow> Scroll
+          </span>
+        </div>
+        <div className="timeline">
+          <button
+            className="scroll-note tag"
+            onClick={() => {
+              if (active < NUM) go(active + 1);
+              else
+                document
+                  .querySelector(".intertitle")
+                  .scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
+            }}
+          >
+            <Arrow>↓</Arrow> Scroll to explore
+          </button>
+          <div className="track" role="group" aria-label="Choose a venue">
+            {venues.map((v, i) => (
+              <button
+                key={v.id}
+                aria-pressed={active === i}
+                onClick={() => go(i)}
+                aria-label={v.name + " — " + modes[i]}
+              >
+                <span>0{i + 1}</span>
+                {v.name}
+                <i>
+                  <b />
+                </i>
+              </button>
+            ))}
+          </div>
+          <div className="arrows">
+            <button
+              className="round"
+              aria-label="Previous venue"
+              onClick={() => go(active - 1)}
+            >
+              <Arrow>←</Arrow>
+            </button>
+            <button
+              className="round"
+              aria-label="Next venue"
+              onClick={() => go(active + 1)}
+            >
+              <Arrow>→</Arrow>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

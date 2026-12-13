@@ -1,0 +1,11 @@
+{
+  "name": "cinema-qa",
+  "private": true,
+  "scripts": {
+    "test": "node flow.cjs && node motion.cjs && node timing.cjs && node context.cjs && node story.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "axe-core": "4.14.1"
+  }
+}

@@ -1,0 +1,221 @@
+.closing .mark {
+  display: block;
+  margin: 0 0 clamp(20px, 3svh, 42px);
+}
+footer.finale {
+  --load: 0;
+  --reveal: 1;
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  row-gap: clamp(36px, 4.3vw, 94px);
+  padding-top: clamp(48px, 6.3vw, 122px);
+}
+.finale .signature {
+  position: relative;
+  perspective: 90vw;
+  aspect-ratio: 1500/408;
+  transition: scale 0.55s var(--glide);
+  scale: calc(1 - var(--load) * 0.045);
+}
+.finale .exposure {
+  position: absolute;
+  inset: 0;
+  display: block;
+  filter: invert(1);
+  transform-origin: center bottom;
+}
+.finale .exposure:not(:last-child) {
+  opacity: 0;
+  pointer-events: none;
+}
+.finale .launch-link {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: clamp(14px, 1.45vw, 32px);
+  color: white;
+  translate: 0 calc((1 - var(--reveal)) * 26px);
+  opacity: var(--reveal);
+}
+.finale .launch-link:focus-visible {
+  opacity: 1;
+}
+.launch-label {
+  text-transform: uppercase;
+  font: clamp(10px, 0.8vw, 15px) / 1.2 var(--mono);
+  letter-spacing: 0.12em;
+  color: #e7edff;
+}
+.launch-label b {
+  font-weight: 400;
+}
+.launch-label b:nth-child(2) {
+  display: none;
+}
+@media (pointer: coarse) {
+  .launch-label b:first-child {
+    display: none;
+  }
+  .launch-label b:nth-child(2) {
+    display: block;
+  }
+}
+.launch-host {
+  display: flex;
+  align-items: center;
+  margin-top: 0.2em;
+  font-size: clamp(18px, 2.3vw, 50px);
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+  font-weight: 700;
+}
+.launch-host .arrow {
+  margin-left: 0.28em;
+  height: 0.88em;
+  width: 0.88em;
+  transition: translate 0.4s var(--glide);
+}
+.launch-link:hover .launch-host .arrow {
+  translate: 13% -13%;
+}
+.launch-ring {
+  position: relative;
+  width: clamp(48px, 5vw, 106px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #ffffff77;
+  overflow: hidden;
+  transition:
+    background 0.35s,
+    color 0.35s;
+}
+.launch-ring .arrow {
+  width: 43%;
+  height: 43%;
+  transition: transform 0.5s var(--glide);
+  transform: rotate(calc(var(--load) * -135deg));
+}
+.launch-link:is(:hover, :focus-visible) .launch-ring {
+  background: white;
+  color: var(--blue);
+}
+.launch-ring .meter {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  transform: rotate(-90deg);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--load));
+  transition: stroke-dashoffset 0.22s var(--glide);
+}
+.departure {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: none;
+  pointer-events: none;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(18px, 2vw, 34px);
+  color: var(--blue);
+  background: white;
+  font: clamp(11px, 1vw, 18px) var(--mono);
+}
+.departure img {
+  width: min(50vw, 56vh, 650px);
+  height: auto;
+  filter: brightness(0) saturate(100%) invert(24%) sepia(83%) saturate(4221%)
+    hue-rotate(228deg) brightness(95%);
+}
+.departure div {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.finale[data-opening] .departure {
+  display: grid;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .finale[data-opening] .departure {
+    animation: open-iris 0.62s var(--curtain) both;
+  }
+  .finale[data-opening] .departure img {
+    animation: mark-pop 0.68s var(--glide) 0.08s both;
+  }
+  .finale[data-opening] .departure div {
+    animation: rise-domain 0.36s var(--glide) 0.35s both;
+  }
+  .launch-link:hover .launch-ring .arrow {
+    animation: down-cut 0.6s var(--glide);
+  }
+  @keyframes down-cut {
+    40% {
+      translate: 0 180%;
+    }
+    41% {
+      translate: 0 -180%;
+    }
+    100% {
+      translate: 0 0;
+    }
+  }
+  @keyframes open-iris {
+    from {
+      clip-path: circle(0 at 50% 76%);
+    }
+    to {
+      clip-path: circle(134vmax at 50% 76%);
+    }
+  }
+  @keyframes mark-pop {
+    from {
+      transform: perspective(700px) translateY(32%) rotateX(-56deg) scale(0.65);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes rise-domain {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  footer.finale {
+    padding-top: clamp(50px, 8svh, 90px);
+    row-gap: clamp(42px, 7svh, 78px);
+  }
+  .finale .signature {
+    width: 104%;
+  }
+  .launch-host {
+    font-size: clamp(17px, 5.5vw, 30px);
+  }
+  .departure img {
+    width: 72vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finale .signature {
+    scale: none;
+  }
+  .launch-ring .arrow {
+    transform: none;
+  }
+}

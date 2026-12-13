@@ -1,0 +1,22 @@
+{
+  "name": "string-theory-context",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "next build --webpack",
+    "dev": "next dev",
+    "offline": "node scripts/offline.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}

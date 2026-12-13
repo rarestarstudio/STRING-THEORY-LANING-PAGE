@@ -1,0 +1,94 @@
+{
+  "gym": {
+    "width": 1560,
+    "height": 878,
+    "quad": [
+      [
+        0.6381,
+        0.0846
+      ],
+      [
+        0.77524,
+        0.06091
+      ],
+      [
+        0.77619,
+        0.47377
+      ],
+      [
+        0.6381,
+        0.47208
+      ]
+    ],
+    "alt": "An athlete catches her breath between sets, holding a steel bottle beside a wall display."
+  },
+  "cafe": {
+    "width": 1536,
+    "height": 1024,
+    "quad": [
+      [
+        0.55729,
+        0.04844
+      ],
+      [
+        0.65312,
+        0.0875
+      ],
+      [
+        0.65312,
+        0.41719
+      ],
+      [
+        0.55833,
+        0.40781
+      ]
+    ],
+    "alt": "Two caf\u00e9 guests chat beside a wall display as a steel cup lifts off a wet ring on the table."
+  },
+  "market": {
+    "width": 1536,
+    "height": 1024,
+    "quad": [
+      [
+        0.64222,
+        0.08
+      ],
+      [
+        0.86556,
+        0.05167
+      ],
+      [
+        0.86667,
+        0.68333
+      ],
+      [
+        0.64444,
+        0.67167
+      ]
+    ],
+    "alt": "A supermarket shopper compares a bottle of oil to the shelf beside a portrait display."
+  },
+  "campus": {
+    "width": 1088,
+    "height": 1360,
+    "quad": [
+      [
+        0.70139,
+        0.11
+      ],
+      [
+        0.85139,
+        0.06889
+      ],
+      [
+        0.85417,
+        0.37889
+      ],
+      [
+        0.70417,
+        0.39333
+      ]
+    ],
+    "alt": "An adult student looks at his phone after collecting a parcel in a campus breezeway beside a digital poster."
+  }
+}
