@@ -219,3 +219,8 @@ footer.finale {
     transform: none;
   }
 }
+
+/* Keep every animated wordmark exposure inside the full logo bounds. */
+.finale .exposure {
+  object-fit: contain;
+}
