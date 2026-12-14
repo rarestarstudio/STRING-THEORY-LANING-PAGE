@@ -617,7 +617,7 @@ export default function Reel({ onTry }) {
                 key={v.id}
                 aria-pressed={active === i}
                 onClick={() => go(i)}
-                aria-label={v.name + " — " + modes[i]}
+                aria-label={v.name + ", " + modes[i]}
               >
                 <Icon name={v.id} size={24} />
                 {v.name}

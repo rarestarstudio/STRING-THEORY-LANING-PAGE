@@ -22,7 +22,7 @@
   .intro-loader-wordmark {
     position: relative;
     width: clamp(148px, 35vw, 480px);
-    aspect-ratio: 1500 / 408;
+    aspect-ratio: 1500 / 424;
   }
 
   .intro-loader-wordmark img {

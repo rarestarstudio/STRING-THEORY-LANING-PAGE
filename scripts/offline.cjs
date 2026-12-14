@@ -45,7 +45,7 @@ const bundle = esbuild.buildSync({
   define: { "process.env.NODE_ENV": '"production"' },
 }).outputFiles[0].text;
 const html =
-  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>String Theory — Digital Ambient Media</title><link rel="icon" href="' +
+  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>String Theory | Digital Ambient Media</title><link rel="icon" href="' +
   media["/brand/icon.png"] +
   '"><style>' +
   css +

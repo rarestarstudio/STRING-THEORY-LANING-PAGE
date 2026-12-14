@@ -8,7 +8,7 @@ import "./preloader.css";
 import "./network.css";
 import { Preloader, startPreloader } from "./preloader";
 export const metadata = {
-  title: "String Theory — Digital Ambient Media Network",
+  title: "String Theory | Digital Ambient Media Network",
   description:
     "String Theory is a digital ambient media network. Put your brand on indoor screens in cafés, gyms, supermarkets and campuses, right where people decide what to buy.",
   icons: { icon: "/brand/icon.png" },

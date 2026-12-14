@@ -5,6 +5,7 @@ import { BOOK_URL } from "./shared";
 import { url } from "./venues";
 
 const host = new URL(BOOK_URL).hostname;
+const bookingAddress = BOOK_URL.replace(/\/$/, "");
 const clamp = (n) => Math.max(0, Math.min(1, n));
 
 // Reaching the end only reveals the invitation. It takes another gesture
@@ -227,7 +228,7 @@ export function Finale() {
             key={i}
             src={src}
             width="1500"
-            height="408"
+            height="424"
             className="exposure"
             alt={i === 4 ? "String Theory" : ""}
             loading="lazy"
@@ -247,6 +248,7 @@ export function Finale() {
             <b>Swipe up to open</b>
           </div>
           <div className="launch-host">
+            <span className="launch-scheme">https://</span>
             {host}
             <Arrow />
           </div>
@@ -260,9 +262,9 @@ export function Finale() {
         Back to top <Arrow>↑</Arrow>
       </a>
       <div className="departure" aria-hidden="true">
-        <img src={src} width="1500" height="408" alt="" />
+        <img src={src} width="1500" height="424" alt="" />
         <div>
-          Opening {host} <Arrow />
+          Opening {bookingAddress} <Arrow />
         </div>
       </div>
     </footer>

@@ -1,4 +1,4 @@
-/* Campaign reporting — a weekly chart paired with one event from the selected day. */
+/* Campaign reporting pairs a weekly chart with one event from the selected day. */
 #measurement {
   --signal: #173cda;
   --book: #55575e;

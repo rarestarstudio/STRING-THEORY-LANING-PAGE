@@ -14,7 +14,7 @@ footer.finale {
 .finale .signature {
   position: relative;
   perspective: 90vw;
-  aspect-ratio: 1500/408;
+  aspect-ratio: 1500/424;
   transition: scale 0.55s var(--glide);
   scale: calc(1 - var(--load) * 0.045);
 }
@@ -71,6 +71,13 @@ footer.finale {
   letter-spacing: -0.05em;
   line-height: 1.12;
   font-weight: 700;
+}
+.launch-scheme {
+  align-self: flex-start;
+  margin: 0.27em 0.14em 0 0;
+  font-size: 0.45em;
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
 .launch-host .arrow {
   margin-left: 0.28em;
