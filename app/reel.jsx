@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { CampaignLink } from "./shared";
+import { CampaignLink, BOOK_URL, Icon } from "./shared";
 import { Ad, Arrow, Logo, aperture } from "./room";
 import { venues, url } from "./venues";
 const clamp = (n) => Math.max(0, Math.min(1, n));
@@ -453,6 +453,7 @@ export default function Reel({ onTry }) {
           </div>
         ))}
         <div className="shade" />
+        <div className="horizon" aria-hidden="true" />
         <div className="iris" aria-hidden="true" />
         <div className="burst" aria-hidden="true">
           {[0, 1, 2].map((i) => (
@@ -478,14 +479,19 @@ export default function Reel({ onTry }) {
             <Logo />
           </a>
           <nav>
-            <a href="#why">Why context</a>
+            <a href="#why">Network</a>
             <a href="#preview" onClick={tryIt}>
               Ad preview
             </a>
             <a href="#how">How it works</a>
             <a href="#measurement">Reporting</a>
           </nav>
-          <CampaignLink variant="nav-cta" />
+          <div className="account">
+            <a className="login" href={BOOK_URL + "signin"}>
+              Log in
+            </a>
+            <CampaignLink variant="nav-cta" label="Book a campaign" />
+          </div>
           <button
             className="mobile-nav"
             aria-label="Open menu"
@@ -504,7 +510,7 @@ export default function Reel({ onTry }) {
             <Arrow>×</Arrow>
           </button>
           <a href="#why" onClick={() => menu.current.close()}>
-            Why context <Arrow />
+            Network <Arrow />
           </a>
           <a
             href="#preview"
@@ -520,6 +526,9 @@ export default function Reel({ onTry }) {
           </a>
           <a href="#measurement" onClick={() => menu.current.close()}>
             Reporting <Arrow />
+          </a>
+          <a href={BOOK_URL + "signin"}>
+            Log in <Arrow />
           </a>
           <CampaignLink
             variant="mobile-book"
@@ -537,9 +546,7 @@ export default function Reel({ onTry }) {
           </a>
         </dialog>
         <div className="intro-copy">
-          <div className="tag">
-            Digital ambient media network
-          </div>
+          <div className="tag">Digital ambient media network</div>
           <div aria-live="polite" aria-atomic="true">
             {venues.map((v, i) => (
               <div key={i} className="message" hidden={i !== active}>
@@ -557,11 +564,33 @@ export default function Reel({ onTry }) {
           </div>
         </div>
         <div className="hero-actions">
-          <a href="#preview" className="pill blue" onClick={tryIt}>
-            Preview your ad <Arrow>↓</Arrow>
+          <CampaignLink label="Run a campaign" />
+          <a className="pill explore" href="#why">
+            Explore network
           </a>
+        </div>
+        <VenueNote
+          index={active}
+          onTry={tryIt}
+          stop={() => control.current.stop?.()}
+        />
+        <div className="scene-info" aria-hidden="true">
+          <span>0{active + 1}</span> / 04 <i /> {venues[active].name}{" "}
+          &nbsp;·&nbsp; {venues[active].moment}
+          <span className="phone-scroll">
+            <Arrow>↓</Arrow> Scroll
+          </span>
+        </div>
+        <div className="timeline">
           <button
             className="play"
+            aria-label={
+              playing
+                ? "Pause reel"
+                : active === 3
+                  ? "Replay reel"
+                  : "Play reel"
+            }
             aria-pressed={playing}
             onClick={() => control.current.toggle?.()}
           >
@@ -582,32 +611,6 @@ export default function Reel({ onTry }) {
                 ? "Replay reel"
                 : "Play reel"}
           </button>
-        </div>
-        <VenueNote
-          index={active}
-          onTry={tryIt}
-          stop={() => control.current.stop?.()}
-        />
-        <div className="scene-info" aria-hidden="true">
-          <span>0{active + 1}</span> / 04 <i /> {venues[active].name}{" "}
-          &nbsp;·&nbsp; {venues[active].moment}
-          <span className="phone-scroll">
-            <Arrow>↓</Arrow> Scroll
-          </span>
-        </div>
-        <div className="timeline">
-          <button
-            className="scroll-note tag"
-            onClick={() => {
-              if (active < NUM) go(active + 1);
-              else
-                document
-                  .querySelector(".intertitle")
-                  .scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
-            }}
-          >
-            <Arrow>↓</Arrow> Scroll to explore
-          </button>
           <div className="track" role="group" aria-label="Choose a venue">
             {venues.map((v, i) => (
               <button
@@ -616,7 +619,7 @@ export default function Reel({ onTry }) {
                 onClick={() => go(i)}
                 aria-label={v.name + " — " + modes[i]}
               >
-                <span>0{i + 1}</span>
+                <Icon name={v.id} size={24} />
                 {v.name}
                 <i>
                   <b />

@@ -41,7 +41,13 @@ const { chromium } = require("playwright");
       );
       await page.locator(".track").getByRole("button", { name: /Gym/ }).click();
       await page.getByRole("heading", { name: /The last rep/ }).waitFor();
-      await page.getByRole("link", { name: "Preview your ad" }).click();
+      await page.locator(".hero-actions .explore").click();
+      await page.waitForURL("**/#why");
+      await page.locator(".network-controls button").last().click();
+      await page.waitForFunction(
+        () => document.querySelector(".network-row").scrollLeft > 0,
+      );
+      await page.locator(".room-card").nth(1).click();
       await page.locator("#preview").waitFor();
       assert(
         (await page
@@ -126,10 +132,12 @@ const { chromium } = require("playwright");
         .locator("a")
         .evaluateAll((a) =>
           a
-            .filter((el) => el.textContent.includes("Plan a campaign"))
+            .filter((el) =>
+              /(?:Plan|Run|Book) a campaign/i.test(el.textContent),
+            )
             .map((el) => el.getAttribute("href")),
         );
-      assert.equal(links.length, 6);
+      assert.equal(links.length, 7);
       assert(links.every((h) => h === "https://book.stringtheoryads.in/"));
       if (width === 390) {
         await page.locator(".mobile-nav").click();

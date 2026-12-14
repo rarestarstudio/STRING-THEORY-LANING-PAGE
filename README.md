@@ -5,11 +5,11 @@ A private Next.js 16.5.1 website revision for Rarestar Creative Studio LLP.
 ## Review the experience
 
 - Scroll the opening or press Play reel. A wheel or touch gesture interrupts playback. Each venue can also be selected directly.
-- After the fourth venue, two coffees and two spoons illustrate the connection between a message and a buying occasion.
-- In Ad preview, hold the poster constant and change the setting. Choose a second sample for the same wall, type a brand name, or add a local image or muted video up to 10 seconds and 40 MB.
+- Select At the table to switch from the café ad to the shared dessert. In The network, choose a venue to see its sample campaign or compare a single ad in a café and gym. The venue photographs are concepts.
+- In Ad placements, select a poster or Preview your ad. Hold the poster constant and change the setting. Choose a second sample for the same wall, type a brand name, or add a local image or muted video up to 10 seconds and 40 MB.
 - How it works is an automatic, one-screen demonstration. Use the chapter names to inspect an individual frame or replay the entire sequence.
 - Reporting has three weekly totals. Select one and then a day to inspect an example event. Sample CSV exports the seven daily rows. These are illustrative figures for a fictional café campaign and are independent of anything added in the preview.
-- Each Plan a campaign action opens https://book.stringtheoryads.in/ in the same tab. The external product handles booking. No local data, venue, brand or files are forwarded.
+- Run a campaign, Book a campaign and Plan a campaign all open https://book.stringtheoryads.in/ in the same tab. The external product handles booking. No local data, venue, brand or files are forwarded.
 
 ## Run
 
@@ -34,7 +34,8 @@ View http://localhost:3000. The self-contained HTML is built with esbuild from t
 
 - app/reel.jsx and app/venues.js handle scene selection, playback, copy and measured display coordinates.
 - app/shared.jsx defines BOOK_URL and the shared campaign link. Change the link once here.
-- app/experience.jsx holds the main page, café story, local creative handling, enlarged view and closing sequence.
+- app/experience.jsx holds the main page, local creative handling, enlarged view and closing sequence.
+- app/dessert.jsx handles the café scene. app/network.jsx contains the venue carousel and placement gallery. app/network.css defines their layout and the site’s campaign styling.
 - app/room.jsx renders campaign art on each venue. Each screen rectangle is measured against its own 1672 × 941 source plate.
 - app/walkthrough.jsx sets the four 3.2-second chapters. The storyboard is illustrative, independent of the booking service.
 - app/report.jsx contains the seven-day sample series, totals, chart, sample events and CSV download.

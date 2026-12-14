@@ -6,7 +6,7 @@ import { flyPoster, viewSwipe } from "./gesture";
 import { ChapterRail } from "./chapters";
 import { Dessert } from "./dessert";
 import { Perspective } from "./perspective";
-import { ContextTest } from "./context";
+import { Network, Placements } from "./network";
 import { Signet } from "./thread";
 import { Finale } from "./finale";
 import Walkthrough from "./walkthrough";
@@ -77,6 +77,7 @@ function VenueButtons({ venue, choose }) {
 }
 
 export default function Experience() {
+  const [expanded, setExpanded] = useState(false);
   const [creative, setCreative] = useState(sample);
   const [brand, setBrand] = useState("");
   const [tone, setTone] = useState("Blue");
@@ -263,6 +264,26 @@ export default function Experience() {
     </button>
   );
 
+  function showPlacement(where, product = where) {
+    setExpanded(true);
+    setAlternate(false);
+    choose(where);
+    if (!creative || creative.kind === "sample") preset(product);
+  }
+  function switchStudio(open, index) {
+    if (index != null) {
+      setExpanded(true);
+      setAlternate(false);
+      choose(index);
+      preset(index);
+    } else setExpanded(open);
+    requestAnimationFrame(() => {
+      const section = document.getElementById("preview");
+      section.focus({ preventScroll: true });
+      section.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+
   return (
     <>
       <a className="skip" href="#preview">
@@ -270,30 +291,25 @@ export default function Experience() {
       </a>
       <ChapterRail />
       <main>
-        <Reel
-          onTry={(i) => {
-            setAlternate(false);
-            choose(i);
-            if (!creative || creative.kind === "sample") {
-              setCreative({
-                ...sample,
-                index: i,
-                name: venues[i].campaign + " · sample",
-              });
-            }
-          }}
-        />
+        <Reel onTry={showPlacement} />
         <Dessert />
-        <ContextTest
-          onTry={(where, product) => {
-            setAlternate(false);
-            choose(where);
-            if (!creative || creative.kind === "sample") preset(product);
-          }}
-        />
-        <section id="preview" tabIndex={-1} className="preview">
+        <Network onTry={showPlacement} />
+        <section
+          id="preview"
+          tabIndex={-1}
+          className="preview"
+          data-expanded={expanded}
+        >
+          {!expanded && (
+            <Placements
+              onTry={(i) => switchStudio(true, i)}
+              venue={venue}
+              expand={() => switchStudio(true)}
+            />
+          )}
           <div
             className="wrap lab"
+            hidden={!expanded}
             data-dragging={drop}
             onDragOver={(e) => {
               if (
@@ -320,8 +336,13 @@ export default function Experience() {
           >
             <div className="lead">
               <div className="eyeline studio-name">
-                <Logo />
-                <i aria-hidden="true" /> Ad preview
+                Ad preview
+                <button
+                  className="exit-studio"
+                  onClick={() => switchStudio(false)}
+                >
+                  All placements <Arrow>×</Arrow>
+                </button>
               </div>
               <h2>
                 Your ad, <em>in place.</em>
@@ -576,6 +597,7 @@ export default function Experience() {
             loading="lazy"
             src={url("/stills/street.webp")}
           />
+          <div className="horizon" aria-hidden="true" />
           <div className="close-copy">
             <Logo />
             <h2>
@@ -583,7 +605,7 @@ export default function Experience() {
               <br />
               <em>in its element.</em>
             </h2>
-            <CampaignLink />
+            <CampaignLink label="Run a campaign" />
           </div>
         </section>
       </main>

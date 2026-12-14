@@ -29,13 +29,14 @@ const assert = require("node:assert/strict");
             el.scrollIntoView({ block: "center", behavior: "instant" }),
           );
       await visit(".intertitle");
+      await p.locator('.intertitle[data-table="false"]').waitFor();
+      await p.locator(".story-links button").click();
       await p.locator('.intertitle[data-table="true"]').waitFor();
-      const cuts = p.locator(".take-control button");
-      await cuts.first().click();
-      assert.equal(await cuts.first().getAttribute("aria-pressed"), "true");
-      await cuts.last().click();
-      assert.equal(await cuts.last().getAttribute("aria-pressed"), "true");
+      await p.locator(".reveal-dessert").click();
+      await p.locator('.intertitle[data-table="false"]').waitFor();
       await visit("#why");
+      await p.locator(".network-aside button").click();
+      await visit(".compare");
       await p.waitForFunction(
         () => document.querySelector(".fader input").value === "100",
       );
@@ -45,6 +46,9 @@ const assert = require("node:assert/strict");
         "cafe",
       );
       await visit("#preview");
+      await p.locator(".lineup button").first().click();
+      await p.locator(".exit-studio").click();
+      await p.locator(".placements button.pill").click();
       const monitor = p.locator(".monitor");
       const camera = monitor.locator(".camera-switch");
       for (let i = 0; i < 4; i++) {
@@ -90,11 +94,14 @@ const assert = require("node:assert/strict");
       await monitor.locator(".expand").click();
       const theater = p.locator(".theater");
       await theater.locator(".camera-switch").click();
-      await theater.locator(".negative").waitFor();
+      await theater.locator(".alternate").waitFor();
       await p.keyboard.press("Escape");
-      await p.locator(".monitor .negative").waitFor();
+      await p.locator(".monitor .alternate").waitFor();
       await visit("footer");
-      await p.locator(".signature img").evaluate((el) => el.decode());
+      await p
+        .locator(".signature img")
+        .first()
+        .evaluate((el) => el.decode());
       assert.equal(
         await p.evaluate(() => document.documentElement.scrollWidth),
         width,

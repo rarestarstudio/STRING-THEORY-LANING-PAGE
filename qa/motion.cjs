@@ -111,7 +111,11 @@ const { chromium } = require("playwright"),
           .getAttribute("aria-pressed") === "true",
     );
     await p.waitForTimeout(950);
-    await p.locator(".hero-actions .blue").click();
+    await p.locator('header a[href="#preview"]').click();
+    await p.waitForURL("**/#preview");
+    await p.waitForFunction(
+      () => !document.documentElement.matches(":active-view-transition"),
+    );
     await p.locator("#brand-text").fill("Test Brand");
     await p.locator('[aria-label="Plum"]').click();
     assert.equal(

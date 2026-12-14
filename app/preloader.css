@@ -15,7 +15,8 @@
 
   /* Keep keyboard navigation available while the page opens. */
   .with-intro:has(:focus-visible) .intro-loader {
-    display: none;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .intro-loader-wordmark {

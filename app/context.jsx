@@ -116,7 +116,7 @@ export function ContextTest({ onTry }) {
   }
   return (
     <section
-      id="why"
+      id="comparison"
       tabIndex={-1}
       className="match"
       aria-labelledby="match-title"
@@ -153,7 +153,7 @@ export function ContextTest({ onTry }) {
           </button>
         </div>
         <div className="match-head">
-          <h2 id="match-title">
+          <h2 id="match-title" className="sr-only">
             Same <span key={headline}>{headline}.</span>{" "}
             <em>Different pull.</em>
           </h2>

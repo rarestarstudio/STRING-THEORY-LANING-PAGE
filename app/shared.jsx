@@ -1,6 +1,10 @@
 import { Arrow } from "./room";
 export const BOOK_URL = "https://book.stringtheoryads.in/";
-export function CampaignLink({ variant = "blue", onClick }) {
+export function CampaignLink({
+  variant = "blue",
+  label = "Plan a campaign",
+  onClick,
+}) {
   return (
     <a
       href={BOOK_URL}
@@ -8,12 +12,17 @@ export function CampaignLink({ variant = "blue", onClick }) {
       onClick={onClick}
       referrerPolicy="no-referrer"
     >
-      Plan a campaign <Arrow />
+      {label} <Arrow>→</Arrow>
     </a>
   );
 }
 export function Icon({ name, size = 22 }) {
   const shapes = {
+    cafe: "M3 6h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 8h2a3 3 0 0 1 0 6h-2M2 21h18M7 2v1m5-1v1",
+    gym: "M2 10v4m20-4v4M4 6h4v12H4zM16 6h4v12h-4zM8 12h8",
+    market:
+      "M2 3h3l3 13h11l3-9H6M11 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0m8 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0",
+    campus: "M1 9l11-6 11 6-11 6zM5 11v6q7 5 14 0v-6M22 10v7",
     expand: "M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5",
     upload: "M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6",
     download: "M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5",

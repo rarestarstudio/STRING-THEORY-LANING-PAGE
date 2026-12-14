@@ -18,7 +18,16 @@ for (const folder of ["brand", "art", "stills"])
     const key = "/" + folder + "/" + name;
     media[key] = data(key);
   }
-const css = ["style", "polish", "booking", "evidence", "interaction", "finale", "preloader"]
+const css = [
+  "style",
+  "polish",
+  "booking",
+  "evidence",
+  "interaction",
+  "finale",
+  "preloader",
+  "network",
+]
   .map((sheet) => fs.readFileSync("app/" + sheet + ".css", "utf8"))
   .join("\n")
   .replace(/url\((\/fonts\/[^)]+)\)/g, (_, name) => "url(" + data(name) + ")");

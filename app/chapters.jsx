@@ -6,7 +6,7 @@ import { motionAllowed } from "./gesture";
 const chapters = [
   ["top", "Venues", "cafe"],
   ["story", "At the table", "brownie"],
-  ["why", "The context test", "pair-gym"],
+  ["why", "The network", "pair-gym"],
   ["preview", "Ad preview", "second-cafe"],
   ["how", "How it works", "street"],
   ["measurement", "Reporting", "brownie"],
@@ -48,7 +48,9 @@ export function ChapterRail() {
       const destination = document.getElementById(a.hash.slice(1));
       if (
         !destination ||
-        !a.closest(".chapter-rail,.to-lab,.see-steps,.toplink,.signature")
+        !a.closest(
+          ".chapter-rail,.to-lab,.see-steps,.toplink,.signature,.explore,.stage header,.room-card,.story-links",
+        )
       )
         return;
       e.preventDefault();

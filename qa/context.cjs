@@ -52,6 +52,7 @@ async function run(browser, width, height) {
     await page.locator(".mobile-nav").click();
     await page.locator('.navmenu a[href="#why"]').click();
   } else await page.locator('nav a[href="#why"]').click();
+  await page.locator(".network-aside button").click();
   const slider = page.locator(".fader input");
   const location = () => slider.getAttribute("aria-valuetext");
   await slider.focus();

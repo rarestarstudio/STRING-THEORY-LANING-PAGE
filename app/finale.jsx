@@ -215,7 +215,7 @@ export function Finale() {
   }, []);
   const src = url("/brand/wordmark.svg");
   return (
-    <footer className="finale" ref={footer}>
+    <footer id="footer" className="finale" ref={footer}>
       <a
         className="signature"
         href={BOOK_URL}
