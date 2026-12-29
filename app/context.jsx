@@ -83,7 +83,8 @@ export function ContextTest({ onTry }) {
     drag.current = {
       x: e.clientX,
       y: e.clientY,
-      start: value,
+      start: split && matchMedia("(min-width: 961px)").matches ? 50 : value,
+      split: split && matchMedia("(min-width: 961px)").matches,
       moved: false,
       width: e.currentTarget.clientWidth,
     };
@@ -96,6 +97,7 @@ export function ContextTest({ onTry }) {
     if (!pointer.moved && (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(dy)))
       return;
     pointer.moved = true;
+    setSplit(false);
     setDragging(true);
     setValue(
       Math.min(100, Math.max(0, pointer.start + (dx / pointer.width) * 100)),
@@ -109,7 +111,11 @@ export function ContextTest({ onTry }) {
     setDragging(false);
     if (e.type === "pointercancel") return setValue(pointer.start);
     if (!pointer.moved) {
-      if (Math.abs(e.clientY - pointer.y) < 7) show(1 - selected);
+      if (Math.abs(e.clientY - pointer.y) < 7) {
+        setSplit(false);
+        const side = pointer.x < e.currentTarget.getBoundingClientRect().left + pointer.width / 2 ? 0 : 1;
+        show(pointer.split ? side : 1 - selected);
+      }
     } else if (Math.abs(dx) > pointer.width * 0.12) {
       show(dx > 0 ? 1 : 0);
     } else show(selected);
@@ -130,6 +136,7 @@ export function ContextTest({ onTry }) {
           <p className="room-credit">Bengaluru · Concept placements</p>
           <h2 id="match-title">The room is<br /><em>half the ad.</em></h2>
           <p className="room-question">{question}</p>
+          <p className="comparison-hint">Drag to change the room.</p>
           <button
             type="button"
             className="swap-spot"
@@ -148,8 +155,7 @@ export function ContextTest({ onTry }) {
         <figure
           className="compare"
           data-split={split}
-          onPointerDownCapture={() => setSplit(false)}
-          onKeyDownCapture={() => setSplit(false)}
+          onKeyDownCapture={(e) => { if (e.key !== "Tab") setSplit(false); }}
           onFocusCapture={() => {
             touched.current = true;
           }}
@@ -201,7 +207,7 @@ export function ContextTest({ onTry }) {
               <span>↔</span>
             </div>
           </div>
-          <div className="compare-controls">
+          <div className="compare-controls" onPointerDownCapture={() => setSplit(false)}>
             <button
               type="button"
               aria-pressed={selected === 0}

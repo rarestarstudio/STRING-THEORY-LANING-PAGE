@@ -64,8 +64,8 @@ export function Dessert() {
         <div className="story-voice" key={"copy" + table}>
           <p>
             {table
-              ? "One brownie lands between the coffee cups. Two spoons."
-              : "The coffee is almost gone. A brownie sundae appears on the screen beside the table."}
+              ? "The brownie arrives with two spoons. There’s your offer, right there on the table."
+              : "The coffee is almost gone. A sundae appears on the café screen just before the bill."}
           </p>
         </div>
         <div className="story-links">

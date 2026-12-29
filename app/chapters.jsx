@@ -11,7 +11,8 @@ const chapters = [
   ["preview", "Ad preview", "second-cafe"],
   ["how", "How it works", "street"],
   ["measurement", "Reporting", "brownie"],
-  ["book", "Get started", "street"],
+  ["guides", "Field guides", "pavilion-table"],
+  ["book", "Get started", "pavilion-end"],
 ];
 
 export function ChapterRail() {
@@ -89,7 +90,7 @@ export function ChapterRail() {
       role="navigation"
       aria-label="Story chapters"
       data-active={current}
-      data-ink={["comparison", "why", "measurement"].includes(chapters[current][0])}
+      data-ink={["comparison", "why", "guides"].includes(chapters[current][0])}
     >
       {chapters.map(([id, label, img], i) => (
         <a

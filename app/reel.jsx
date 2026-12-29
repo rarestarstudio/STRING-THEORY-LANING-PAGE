@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CampaignLink, BOOK_URL } from "./shared";
 import { Ad, Arrow, Logo, aperture } from "./room";
+import { GuideLinks } from "./guide-links";
 import { venues, url } from "./venues";
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const mix = (a, b, f) => a + (b - a) * f;
@@ -484,6 +485,7 @@ export default function Reel({ onTry }) {
             </a>
             <a href="#how">How it works</a>
             <a href="#measurement">Reporting</a>
+            <a href="#guides">Guides</a>
           </nav>
           <div className="account">
             <a className="login" href={BOOK_URL + "signin"}>
@@ -526,6 +528,7 @@ export default function Reel({ onTry }) {
           <a href="#measurement" onClick={() => menu.current.close()}>
             Reporting <Arrow />
           </a>
+          <GuideLinks />
           <a href={BOOK_URL + "signin"}>
             Log in <Arrow />
           </a>

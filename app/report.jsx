@@ -237,7 +237,7 @@ export default function Report() {
               Campaign reporting <span>Illustrative data</span>
             </div>
             <h2 id="reporttitle">
-              What happened after your ad ran<span>?</span>
+              What ran<span>?</span> What followed<span>?</span>
             </h2>
           </div>
           <div className="week-meta">
@@ -269,7 +269,7 @@ export default function Report() {
           </div>
           <div className="chart-caption">
             <b>{m.label} by day</b>
-            <span>Choose a day</span>
+            <span>Select a day to see its record</span>
           </div>
           <div
             className="bars"
@@ -355,7 +355,7 @@ export default function Report() {
           <p>
             Scans and redemptions require tracking.
             <br />
-            Concept photo shown.
+            Plays confirm delivery, not attention.
           </p>
           <a
             className="export"

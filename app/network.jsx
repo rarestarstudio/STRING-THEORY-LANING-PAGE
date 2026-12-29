@@ -74,7 +74,7 @@ export function Network({ onTry }) {
           ))}
         </div>
         <div className="network-aside">
-          <p>Choose a photo to try your ad.</p>
+          <p>Pick a room to see your ad on its wall.</p>
           <div className="network-controls" role="group" aria-label="Browse venues">
             <button
               type="button"

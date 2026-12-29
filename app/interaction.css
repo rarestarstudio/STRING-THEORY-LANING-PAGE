@@ -23,7 +23,7 @@
     color: #142b84;
   }
   .chapter-rail[data-active="0"],
-  .chapter-rail[data-active="7"] {
+  .chapter-rail[data-active="8"] {
     opacity: 0;
     visibility: hidden;
   }

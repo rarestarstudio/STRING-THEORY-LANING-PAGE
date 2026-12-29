@@ -25,4 +25,4 @@ export function Preloader() {
 }
 
 export const startPreloader =
-  'if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash) document.documentElement.classList.add("with-intro")';
+  'if (location.pathname === "/" && !matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash) document.documentElement.classList.add("with-intro")';

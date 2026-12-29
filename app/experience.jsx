@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Reel from "./reel";
+import { Directory } from "./guide-links";
 import { flyPoster, viewSwipe } from "./gesture";
 import { ChapterRail } from "./chapters";
 import { Dessert } from "./dessert";
@@ -82,6 +83,14 @@ export default function Experience() {
   const [tone, setTone] = useState("Blue");
   const [venue, setVenue] = useState(0);
   const [alternate, setAlternate] = useState(true);
+  // Carry only a known venue key across pages. Files and draft text stay local.
+  useEffect(() => {
+    const key = new URLSearchParams(window.location.search).get("venue");
+    const index = venues.findIndex((place) => place.id === key);
+    if (index < 0) return;
+    setVenue(index);
+    setCreative({ ...sample, index });
+  }, []);
   const Shot = alternate ? Perspective : Room;
   const changeView = (
     <button
@@ -314,7 +323,7 @@ export default function Experience() {
           >
             <div className="lead">
               <h2 id="studio-title">Put your brand <em>here.</em></h2>
-              <p>Type a name to see it on the wall.</p>
+              <p>Type a name, choose a poster or drop in your own ad.</p>
             </div>
             <div className="preview-figure">
               <div
@@ -402,7 +411,7 @@ export default function Experience() {
                   <span>
                     {creative?.kind === "sample"
                       ? "A line for this room"
-                      : "A thought for your ad"}
+                      : "A question for your brief"}
                   </span>
                   <em key={copyIdea(visibleCreative, venue)}>
                     {copyIdea(visibleCreative, venue)}
@@ -474,7 +483,7 @@ export default function Experience() {
                   />
                 </label>
                 <small>
-                  Image or video ≤ 10s
+                  Image or video up to 10s
                   <br />
                   9:16 ideal · 40 MB max
                 </small>
@@ -556,6 +565,7 @@ export default function Experience() {
           alternate={alternate}
         />
         <Report />
+        <Directory />
       </main>
       <Finale />
     </>

@@ -30,6 +30,8 @@ const css = [
   "comparison",
   "studio",
   "pavilion",
+  "guides",
+  "edition",
 ]
   .map((sheet) => fs.readFileSync("app/" + sheet + ".css", "utf8"))
   .join("\n")

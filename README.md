@@ -1,6 +1,6 @@
 # String Theory • The room is half the ad
 
-A private Next.js 16.5.1 landing page for the String Theory digital ambient media network.
+String Theory is a digital ambient media network. This repository contains its Next.js 16.5.1 marketing site and field guides.
 
 Read the [art direction prompt](design/ART-DIRECTION.md) and [design rationale](design/DESIGN-NOTES.md) for the decisions behind the edit.
 
@@ -13,6 +13,14 @@ Read the [art direction prompt](design/ART-DIRECTION.md) and [design rationale](
 - How it works is an automatic, one-screen demonstration. Use the chapter names to inspect an individual frame or replay the entire sequence.
 - Reporting has three weekly totals. Select one and then a day to inspect an example event. Sample CSV exports the seven daily rows. These are illustrative figures for a fictional café campaign and are independent of anything added in the preview.
 - Run a campaign, Book a campaign and Plan a campaign all open https://book.stringtheoryads.in/ in the same tab. The external product handles booking. No local data, venue, brand or files are forwarded.
+
+## Field guides
+
+- /advertisers/ pairs products with four example settings. Edit a three-line brief and download it as text. Each product keeps its own draft while the page remains open.
+- /venue-partners/ walks a venue team through sightlines, lighting, screen fit and permissions. Mark items reviewed for each setting and download a local checklist.
+- /how-it-works/ follows one illustrative café campaign. The desktop images change as you scroll. On small screens the photographs sit between the steps.
+- Only the public venue identifier can pass from a guide to the homepage preview. Use /?venue=gym#preview for a gym example. The other supported identifiers are cafe, market and campus. Drafts, checklist selections and files remain local.
+- The closing artwork uses the approved hill and portrait display between the original sky and foreground. The footer labels and links are HTML. Scrolling past the footer never opens the booking site.
 
 ## Run
 
@@ -31,13 +39,13 @@ npm run offline -- String-Theory.html
 python3 -m http.server 3000 --bind 127.0.0.1 --directory out
 ```
 
-View http://localhost:3000. The self-contained HTML is built with esbuild from the same React experience for local review. A network connection is needed to visit the external booking site.
+View http://localhost:3000. The self-contained HTML is built with esbuild from the same React experience for local review. The standalone file contains the landing page. Its guide and booking links require a network connection.
 
 ## Change the experience
 
 - app/reel.jsx and app/venues.js handle scene selection, playback, copy and measured display coordinates.
 - app/shared.jsx defines BOOK_URL and the shared campaign link. Change the link once here.
-- app/experience.jsx holds the main page, local creative handling, enlarged view and closing sequence.
+- app/experience.jsx holds the main page, local creative handling and enlarged view. app/finale.jsx contains the closing section. app/guide-links.jsx handles the field guide index and links.
 - app/dessert.jsx handles the café scene. app/network.jsx contains the venue index and carousel. app/context.jsx holds the room comparison. app/network.css defines their layout and the site’s campaign styling.
 - app/room.jsx renders campaign art on each venue. Each front view uses its own 1672 × 941 source plate. app/perspective.jsx and app/second.json place the ad inside the four measured corners of each oblique display.
 - app/walkthrough.jsx sets the four 3.2-second chapters. The storyboard is illustrative, independent of the booking service.
