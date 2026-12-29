@@ -146,7 +146,7 @@ const { chromium } = require("playwright");
             )
             .map((el) => el.getAttribute("href")),
         );
-      assert.equal(links.length, 7);
+      assert.equal(links.length, 8);
       assert(links.every((h) => h === "https://book.stringtheoryads.in/"));
       if (width === 390) {
         await page.locator(".mobile-nav").click();

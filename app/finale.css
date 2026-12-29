@@ -1,273 +1,212 @@
-.closing .mark {
-  display: block;
-  margin: 0 0 clamp(20px, 3svh, 42px);
-}
+/* Section 07. All desktop measurements follow the 1586 by 992 artboard. */
 footer.finale {
-  --load: 0;
-  --reveal: 1;
+  --edge: 4.1%;
   position: relative;
-  overflow: clip;
-  isolation: isolate;
-  row-gap: clamp(36px, 4.3vw, 94px);
-  padding-top: clamp(48px, 6.3vw, 122px);
-}
-.finale .signature {
-  position: relative;
-  perspective: 90vw;
-  aspect-ratio: 1524/432;
-  transition: scale 0.55s var(--glide);
-  scale: calc(1 - var(--load) * 0.045);
-}
-.finale .exposure {
-  position: absolute;
-  inset: 0;
   display: block;
-  filter: invert(1);
-  transform-origin: center bottom;
-}
-.finale .exposure:not(:last-child) {
-  opacity: 0;
-  pointer-events: none;
-}
-.finale .footer-actions {
-  grid-column: 1 / -1;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px;
-  border-bottom: 1px solid #ffffff50;
-  padding-bottom: clamp(24px, 3vw, 58px);
-  margin-bottom: clamp(-56px, -2.2vw, -12px);
-}
-.footer-index {
-  display: flex;
-  gap: clamp(16px, 2.25vw, 46px);
-  font: 600 clamp(14px, 1.12vw, 22px)/1.3 var(--display);
-}
-.footer-index a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  position: relative;
-}
-.footer-index a:after {
-  content: "";
-  height: 1px;
-  background: currentColor;
-  position: absolute;
-  inset: auto 0 12% 0;
-  transform-origin: left;
-  scale: 0 1;
-  transition: scale .28s var(--glide);
-}
-.footer-index a:is(:hover,:focus-visible):after { scale: 1; }
-.finale .launch-link {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 1.45vw, 32px);
+  isolation: isolate;
+  overflow: clip;
+  padding: 0;
+  background: #074b81;
   color: white;
-  translate: 0 calc((1 - var(--reveal)) * 26px);
-  opacity: var(--reveal);
+  font: 600 max(14px, .98vw)/1.35 var(--display);
+  letter-spacing: -.025em;
 }
-.finale .launch-link:focus-visible {
-  opacity: 1;
-}
-.launch-label {
-  text-transform: uppercase;
-  font: clamp(10px, 0.8vw, 15px) / 1.2 var(--mono);
-  letter-spacing: 0.12em;
-  color: #e7edff;
-}
-.launch-label b {
-  font-weight: 400;
-}
-.launch-label b:nth-child(2) {
-  display: none;
-}
-@media (pointer: coarse) {
-  .launch-label b:first-child {
-    display: none;
-  }
-  .launch-label b:nth-child(2) {
-    display: block;
-  }
-}
-.launch-host {
-  display: flex;
-  align-items: center;
-  margin-top: 0.2em;
-  font-size: clamp(18px, 2.3vw, 50px);
-  letter-spacing: -0.05em;
-  line-height: 1.12;
-  font-weight: 700;
-}
-.launch-host .arrow {
-  margin-left: 0.28em;
-  height: 0.88em;
-  width: 0.88em;
-  transition: translate 0.4s var(--glide);
-}
-.launch-link:hover .launch-host .arrow {
-  translate: 13% -13%;
-}
-.launch-ring {
+#footer #book {
   position: relative;
-  width: clamp(48px, 5vw, 106px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px #ffffff77;
-  overflow: hidden;
-  transition:
-    background 0.35s,
-    color 0.35s;
-}
-.launch-ring .arrow {
-  width: 43%;
-  height: 43%;
-  transition: transform 0.5s var(--glide);
-  transform: rotate(calc(var(--load) * -135deg));
-}
-.launch-link:is(:hover, :focus-visible) .launch-ring {
-  background: white;
-  color: var(--blue);
-}
-.launch-ring .meter {
-  position: absolute;
-  inset: 0;
-  height: 100%;
+  display: block;
   width: 100%;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 3;
-  transform: rotate(-90deg);
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--load));
-  transition: stroke-dashoffset 0.22s var(--glide);
+  height: 62.54729vw;
+  min-height: 560px;
+  background: none;
+  padding: 0;
+  container-type: size;
 }
-.departure {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  display: none;
+#footer #book:after { content: none; }
+
+/* Keep the original display, S and hill together. Only the artwork between
+   rows 380 and 920 of the approved image is used, with no embedded UI. */
+#footer .horizon {
+  position: absolute;
+  width: max(100cqw, 159.879cqh);
+  left: 50%;
+  translate: -50% 0;
+  inset-block: 0;
   pointer-events: none;
-  align-content: center;
-  justify-items: center;
-  gap: clamp(18px, 2vw, 34px);
-  color: var(--blue);
-  background: white;
-  font: clamp(11px, 1vw, 18px) var(--mono);
+  z-index: -1;
 }
-.departure img {
-  width: min(50vw, 56vh, 650px);
-  height: auto;
-  filter: brightness(0) saturate(100%) invert(24%) sepia(83%) saturate(4221%)
-    hue-rotate(228deg) brightness(95%);
+#footer .horizon img:first-child {
+  width: 100%;
+  height: 100%;
+  filter: saturate(.89) brightness(.943);
 }
-.departure div {
+#footer .hill {
+  position: absolute;
+  width: 100%;
+  height: 54.4355%;
+  top: 38.30645%;
+  mask-image: linear-gradient(transparent, black 16%, black 93%, transparent);
+}
+#footer .signature {
+  position: absolute;
+  top: 5.2%;
+  left: 4.93%;
+  width: max(100px, 8.12%);
+}
+#footer .signature .mark {
+  width: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+#footer .footer-index {
+  position: absolute;
+  right: var(--edge);
+  top: 4.48%;
+  display: grid;
+  grid-template-columns: 8.35vw 8.35vw auto;
+  line-height: max(29px, 1.93vw);
+}
+#footer .footer-index > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+#footer .footer-index strong { font-weight: inherit; }
+#footer .launch-link {
   display: flex;
   align-items: center;
-  gap: 0.6em;
+  align-self: center;
+  gap: .35em;
+  padding-left: 2.6vw;
+  translate: 0 -4px;
+  height: 3.34vw;
+  min-height: 44px;
+  border-left: 1px solid #ffffff80;
 }
-.finale[data-opening] .departure {
+#footer .launch-link .arrow { width: 1.08em; }
+#footer #book .close-copy {
+  position: absolute;
+  top: 20.25%;
+  left: 4.98%;
+  padding: 0;
+  text-align: left;
+}
+#footer #book h2 {
+  font: 670 max(32px, 2.48vw)/1.17 var(--display);
+  letter-spacing: -.045em;
+}
+#footer #book h2 em {
+  font: italic 400 1.11em/1 Editorial, Georgia, serif;
+  letter-spacing: -.006em;
+  margin-left: .042em;
+  color: inherit;
+  white-space: nowrap;
+}
+#footer #book p {
+  font: 500 max(17px, 1.225vw)/1.45 var(--display);
+  letter-spacing: -.01em;
+  margin: .94vw 0 0;
+}
+#footer #book .pill {
+  margin-top: 1.75vw;
+  width: max(166px, 12vw);
+  min-height: max(46px, 3.23vw);
+  padding: 0;
+  gap: .6em;
+  font: 650 max(14px, .91vw)/1 var(--display);
+  background: #073ce9;
+}
+#footer #book .pill:hover { background: #002fc8; }
+#footer .close-copy .pill .arrow {
+  width: 1.16em;
+  height: 1.16em;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+#footer .footer-baseline {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: 5.62%;
+  translate: 0 50%;
   display: grid;
-  pointer-events: auto;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-size: max(13px, .955vw);
+  letter-spacing: -.012em;
+  font-weight: 500;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .finale[data-opening] .departure {
-    animation: open-iris 0.62s var(--curtain) both;
-  }
-  .finale[data-opening] .departure img {
-    animation: mark-pop 0.68s var(--glide) 0.08s both;
-  }
-  .finale[data-opening] .departure div {
-    animation: rise-domain 0.36s var(--glide) 0.35s both;
-  }
-  .launch-link:hover .launch-ring .arrow {
-    animation: down-cut 0.6s var(--glide);
-  }
-  @keyframes down-cut {
-    40% {
-      translate: 0 180%;
-    }
-    41% {
-      translate: 0 -180%;
-    }
-    100% {
-      translate: 0 0;
-    }
-  }
-  @keyframes open-iris {
-    from {
-      clip-path: circle(0 at 50% 76%);
-    }
-    to {
-      clip-path: circle(134vmax at 50% 76%);
-    }
-  }
-  @keyframes mark-pop {
-    from {
-      transform: perspective(700px) translateY(32%) rotateX(-56deg) scale(0.65);
-    }
-    to {
-      transform: none;
-    }
-  }
-  @keyframes rise-domain {
-    from {
-      opacity: 0;
-      translate: 0 18px;
-    }
-    to {
-      opacity: 1;
-      translate: none;
-    }
-  }
+#footer .footer-baseline small { font: inherit; }
+#footer .toplink {
+  justify-self: end;
+  min-height: 44px;
+  align-items: center;
+  gap: .48em;
+  font: inherit;
+  font-weight: 600;
 }
-@media (max-width: 900px), (max-aspect-ratio: 4/5) {
-  .finale .footer-actions {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: clamp(16px, 4.5vw, 32px);
-    padding-bottom: 10px;
-    margin-bottom: -18px;
-  }
-  .footer-index {
-    width: 100%;
-    gap: 6px;
-    font-size: clamp(12px, 3.4vw, 17px);
-    justify-content: space-between;
-  }
+#footer .toplink .arrow {
+  border: 0;
+  padding: 0;
+  width: 1.24em;
+  height: 1.24em;
+  color: inherit;
+  background: transparent;
 }
-@media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  footer.finale {
-    padding-top: clamp(50px, 8svh, 90px);
-    row-gap: clamp(32px, 4.7svh, 56px);
+#footer a:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+#footer .footer-index a:hover, #footer .toplink:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  #footer .footer-index { grid-template-columns: 110px 115px auto; }
+  #footer #book .close-copy { top: 25%; }
+  #footer #book { min-height: 620px; }
+}
+@media (max-width: 760px) {
+  #footer { --edge: 6%; }
+  #footer #book { height: clamp(730px, 100svh, 980px); }
+  #footer .horizon:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#03192c14, #051f3d47 36%, transparent 54%);
   }
-  .finale .signature {
-    width: 104%;
+  #footer .signature { left: var(--edge); top: 4%; width: clamp(88px, 24vw, 128px); }
+  #footer .footer-index {
+    inset: 4% var(--edge) auto;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 59px;
+    pointer-events: none;
+    line-height: 36px;
   }
-  .launch-host {
-    font-size: clamp(13px, 4.2vw, 30px);
+  #footer .footer-index > * { pointer-events: auto; }
+  #footer .footer-index strong { font-weight: 750; }
+  #footer .footer-index a { min-height: 38px; }
+  #footer .launch-link {
+    position: absolute;
+    translate: none;
+    top: -6px;
+    right: 0;
+    padding: 0;
+    border: 0;
+    height: 44px;
+    font-size: clamp(13px, 3.5vw, 16px);
   }
-  .departure img {
-    width: 72vw;
+  #footer #book .close-copy { top: 31%; left: var(--edge); right: var(--edge); }
+  #footer #book h2 { font-size: min(7.75vw, 38px); }
+  #footer #book p { margin-top: 11px; font-size: clamp(15px, 4vw, 18px); }
+  #footer #book .pill { margin-top: 21px; }
+  #footer .footer-baseline {
+    grid-template-columns: auto 1fr;
+    bottom: 5%;
+    translate: none;
+    font-size: clamp(11px, 3.1vw, 14px);
+    row-gap: 6px;
   }
+  #footer .footer-baseline small { grid-column: 1; }
+  #footer .toplink { grid-area: 1 / 2 / 3 / 3; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .footer-index a:after { transition: none; }
-  .finale .signature {
-    scale: none;
-  }
-  .launch-ring .arrow {
-    transform: none;
-  }
-}
-
-/* Keep every animated wordmark exposure inside the full logo bounds. */
-.finale .exposure {
-  object-fit: contain;
+  #footer a, #footer .arrow { transition: none; }
 }
