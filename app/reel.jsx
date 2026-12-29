@@ -135,6 +135,7 @@ export default function Reel({ onTry }) {
       raf = 0,
       player = 0,
       paused = true,
+      cafeChosen = false,
       lastFrame = 0;
     const measure = () => {
       W = stage.clientWidth;
@@ -179,6 +180,7 @@ export default function Reel({ onTry }) {
       }
       lastFrame = now || 0;
       progress = p;
+      stage.dataset.inside = String(cafeChosen || p > 0.045 || !paused);
       if (mq.matches) p = Math.round(p);
       if (
         p >= NUM &&
@@ -303,8 +305,10 @@ export default function Reel({ onTry }) {
         behavior: "instant",
       });
     }
-    function jump(i) {
+    function jump(i, home = false) {
       stop();
+      cafeChosen = !home && (i === 0 || i === NUM + 1);
+      draw();
       i = (i + NUM + 1) % (NUM + 1);
       const start = performance.now(),
         initial = progress;
@@ -406,8 +410,8 @@ export default function Reel({ onTry }) {
       mq.removeEventListener("change", measure);
     };
   }, []);
-  function go(index) {
-    control.current.jump?.(index);
+  function go(index, home = false) {
+    control.current.jump?.(index, home);
   }
   function tryIt() {
     onTry(active);
@@ -456,13 +460,19 @@ export default function Reel({ onTry }) {
             <Ad index={i} />
           </div>
         ))}
+        <div className="prologue" aria-hidden="true">
+          <div>
+            <img src={url("/stills/pavilion-opening.webp")} fetchPriority="high" alt="" />
+            <img className="screen-mark" src={url("/brand/icon.png")} alt="" />
+          </div>
+        </div>
         <header>
           <a
             href="#top"
             aria-label="String Theory home"
             onClick={(e) => {
               e.preventDefault();
-              go(0);
+              go(0, true);
             }}
           >
             <Logo />
@@ -528,7 +538,7 @@ export default function Reel({ onTry }) {
             onClick={(e) => {
               e.preventDefault();
               menu.current.close();
-              go(0);
+              go(0, true);
             }}
           >
             <Logo />
@@ -540,7 +550,7 @@ export default function Reel({ onTry }) {
             {venues.map((v, i) => (
               <div key={i} className="message" hidden={i !== active}>
                 <h1>
-                  <span>{v.title}</span>
+                  <span>{v.title}</span>{" "}
                   <br />
                   <span>
                     {v.follow}
@@ -618,6 +628,7 @@ export default function Reel({ onTry }) {
               </button>
             ))}
           </div>
+          <em className="location">Concept placement · Bengaluru</em>
           <div className="arrows">
             <button
               className="round"

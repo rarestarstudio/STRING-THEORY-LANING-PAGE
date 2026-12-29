@@ -2,8 +2,7 @@
 import { useState } from "react";
 import { Icon } from "./shared";
 import { Arrow } from "./room";
-import { Perspective } from "./perspective";
-import { url, venues, sample } from "./venues";
+import { url } from "./venues";
 
 export function Dessert() {
   const [table, setTable] = useState(false);
@@ -24,7 +23,7 @@ export function Dessert() {
         aria-label={
           table
             ? "A sundae and two spoons by the café window."
-            : "Two friends having coffee beside a screen advertising the sundae."
+            : "Two cups of coffee and a brownie sundae on the café table."
         }
       >
         <img
@@ -35,18 +34,18 @@ export function Dessert() {
           alt="A brownie sundae, two spoons and coffee cups by the café window."
           loading="lazy"
         />
-        <Perspective venue={venues[0]} creative={sample} className="cafe-shot" />
+        <img className="cafe-shot" src={url("/stills/pavilion-table.webp")} loading="lazy" alt="" />
       </div>
       <button
         type="button"
         className="reveal-dessert"
         aria-label={
-          table ? "Show the original sundae ad" : "See the sundae at the table"
+          table ? "Return to the café table" : "See the sundae at the table"
         }
         onClick={toggle}
       >
         <span>
-          {table ? "See the ad" : "See the dessert"} <b><Arrow>→</Arrow></b>
+          {table ? "See the table" : "See the dessert"} <b><Arrow>→</Arrow></b>
         </span>
       </button>
       <div className="story">
@@ -54,15 +53,11 @@ export function Dessert() {
         <h2 id="context" key={table} aria-live="polite">
           {table ? (
             <>
-              “Shall we
-              <br />
-              split one?”
+              “Shall we split one?”
             </>
           ) : (
             <>
-              “Anything
-              <br />
-              else?”
+              “Anything else?”
             </>
           )}
         </h2>

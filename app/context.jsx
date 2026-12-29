@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Ad, Arrow } from "./room";
-import { url } from "./venues";
+import { Perspective } from "./perspective";
+import { url, venues } from "./venues";
 
 const choices = [
   {
@@ -30,6 +31,7 @@ export function ContextTest({ onTry }) {
   const touched = useRef(false);
   const drag = useRef(null);
   const [value, setValue] = useState(0);
+  const [split, setSplit] = useState(true);
   const [product, setProduct] = useState(1);
   const [dragging, setDragging] = useState(false);
   const selected = value >= 50 ? 1 : 0;
@@ -145,6 +147,9 @@ export function ContextTest({ onTry }) {
         </div>
         <figure
           className="compare"
+          data-split={split}
+          onPointerDownCapture={() => setSplit(false)}
+          onKeyDownCapture={() => setSplit(false)}
           onFocusCapture={() => {
             touched.current = true;
           }}
@@ -181,6 +186,17 @@ export function ContextTest({ onTry }) {
                 <Ad index={product} key={product} />
               </div>
             </div>
+            {split && (
+              <div className="duet" aria-hidden="true">
+                {choices.map((place, i) => (
+                  <Perspective
+                    key={place.id}
+                    venue={venues[i]}
+                    creative={{ kind: "sample", index: product }}
+                  />
+                ))}
+              </div>
+            )}
             <div aria-hidden="true" className="wipe-line">
               <span>↔</span>
             </div>
@@ -262,6 +278,12 @@ export function ContextTest({ onTry }) {
             </button>
           </div>
           <figcaption className="room-caption" aria-live="polite" aria-atomic="true">
+            {split && choices.map((place, i) => (
+              <div className="duet-caption" key={place.id}>
+                <span className="room-time">{place.time} IST · {place.label}</span>
+                <p>{dessert ? ["There’s time to split a sundae.", "One more set. Dessert can wait."][i] : ["Nobody’s reaching for the shaker.", "A cold shake sounds good."][i]}</p>
+              </div>
+            ))}
             <span className="room-time">{moment.time} IST</span>
             <div>
               <strong>{moment.label}</strong>

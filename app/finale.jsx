@@ -1,11 +1,10 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { Arrow } from "./room";
-import { BOOK_URL } from "./shared";
+import { Arrow, Logo } from "./room";
+import { BOOK_URL, CampaignLink } from "./shared";
 import { url } from "./venues";
 
 const host = new URL(BOOK_URL).hostname;
-const bookingAddress = new URL(BOOK_URL).origin;
 const clamp = (n) => Math.max(0, Math.min(1, n));
 
 // Reaching the end only reveals the invitation. It takes another gesture
@@ -217,6 +216,21 @@ export function Finale() {
   const src = url("/brand/wordmark.svg");
   return (
     <footer id="footer" className="finale" ref={footer}>
+      <section id="book" tabIndex={-1} className="closing">
+        <div className="horizon" aria-hidden="true">
+          <img src={url("/stills/pavilion-end.webp")} loading="lazy" alt="" />
+          <img className="screen-mark" src={url("/brand/icon.png")} loading="lazy" alt="" />
+        </div>
+        <div className="close-copy">
+          <Logo />
+          <h2>
+            Put your ad{" "}
+            <em>in its element.</em>
+          </h2>
+          <p>Real attention never fades.</p>
+          <CampaignLink label="Run a campaign" />
+        </div>
+      </section>
       <a
         className="signature"
         href={BOOK_URL}
@@ -249,7 +263,7 @@ export function Finale() {
               <b>Swipe up to open</b>
             </div>
             <div className="launch-host">
-              {bookingAddress}
+              {host}
               <Arrow />
             </div>
           </div>
@@ -271,7 +285,7 @@ export function Finale() {
       <div className="departure" aria-hidden="true">
         <img src={src} width="1524" height="432" alt="" />
         <div>
-          Opening {bookingAddress} <Arrow />
+          Opening {host} <Arrow />
         </div>
       </div>
     </footer>

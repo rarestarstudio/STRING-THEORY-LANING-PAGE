@@ -29,9 +29,11 @@ const css = [
   "network",
   "comparison",
   "studio",
+  "pavilion",
 ]
   .map((sheet) => fs.readFileSync("app/" + sheet + ".css", "utf8"))
   .join("\n")
+  .replace(/url\((\/stills\/[^)]+)\)/g, (_, name) => "url(" + media[name] + ")")
   .replace(/url\((\/fonts\/[^)]+)\)/g, (_, name) => "url(" + data(name) + ")");
 const bundle = esbuild.buildSync({
   stdin: {

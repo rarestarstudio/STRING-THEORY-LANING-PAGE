@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Arrow, Room } from "./room";
+import { Ad, Arrow, Room } from "./room";
 import { Perspective } from "./perspective";
 import { venues, sample } from "./venues";
 import { motionAllowed } from "./gesture";
@@ -19,13 +19,11 @@ export function Network({ onTry }) {
 
   function updateActive() {
     const el = row.current;
-    const cards = Array.from(el.children);
-    const nearest = cards.reduce((best, card, index) => {
-      const distance = Math.abs(card.offsetLeft - el.scrollLeft);
-      const bestDistance = Math.abs(cards[best].offsetLeft - el.scrollLeft);
-      return distance < bestDistance ? index : best;
-    }, 0);
-    setActive(nearest);
+    // The same four stops pan a wide panorama or a phone carousel.
+    const travel = el.scrollWidth - el.clientWidth;
+    if (!travel) return;
+    const position = Math.max(0, Math.min(1, el.scrollLeft / travel));
+    setActive(Math.round(position * (places.length - 1)));
   }
 
   useEffect(() => {
@@ -47,10 +45,9 @@ export function Network({ onTry }) {
 
   function select(index) {
     const el = row.current;
-    const card = el.children[index];
-    if (!card) return;
+    if (!places[index]) return;
     el.scrollTo({
-      left: card.offsetLeft,
+      left: (el.scrollWidth - el.clientWidth) * index / (places.length - 1),
       behavior: motionAllowed() ? "smooth" : "instant",
     });
   }
@@ -60,7 +57,7 @@ export function Network({ onTry }) {
       <div className="network-head">
         <div>
           <div className="kicker">The network</div>
-          <h2 id="network-title">Where your<br />brand belongs.</h2>
+          <h2 id="network-title">Where your brand <em>belongs.</em></h2>
         </div>
         <div className="venue-index" role="group" aria-label="Jump to a placement">
           {places.map(([name], i) => (
@@ -108,6 +105,7 @@ export function Network({ onTry }) {
             href="#preview" onClick={() => onTry(i, i, Shot === Perspective)}
             aria-label={name + ". " + moment + " Preview " + venues[i].campaign}>
             <div className="place-photo" aria-hidden="true">
+              <div className="facade-screen screen"><Ad index={i} /></div>
               <Shot
                 venue={venues[i]}
                 creative={{ ...sample, index: i }}
@@ -115,7 +113,7 @@ export function Network({ onTry }) {
               />
             </div>
             <div className="venue-caption">
-              <div><small>{name}</small><strong>{moment}</strong></div>
+              <div><small>{name}</small><strong>{moment}</strong><span className="placement-link">Try this placement →</span></div>
               <Arrow />
             </div>
           </a>

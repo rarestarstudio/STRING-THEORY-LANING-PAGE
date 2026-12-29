@@ -13,7 +13,7 @@ import Walkthrough from "./walkthrough";
 import Report from "./report";
 import { CampaignLink, Icon } from "./shared";
 import { Room, Ad, Arrow, Logo } from "./room";
-import { url, sample, venues, copyIdea } from "./venues";
+import { sample, venues, copyIdea } from "./venues";
 
 function checkMedia(kind, url) {
   return new Promise((resolve, reject) => {
@@ -556,25 +556,6 @@ export default function Experience() {
           alternate={alternate}
         />
         <Report />
-        <section id="book" tabIndex={-1} className="closing">
-          <img
-            className="street"
-            width="1672"
-            height="941"
-            alt="A warm café on a wet Bengaluru street at dusk."
-            loading="lazy"
-            src={url("/stills/street.webp")}
-          />
-          <div className="close-copy">
-            <Logo />
-            <h2>
-              Put your ad
-              <br />
-              <em>in its element.</em>
-            </h2>
-            <CampaignLink label="Run a campaign" />
-          </div>
-        </section>
       </main>
       <Finale />
     </>

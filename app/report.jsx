@@ -128,7 +128,7 @@ function SampleRecord({ metric, day }) {
     >
       <img
         className="record-backdrop"
-        src={url("/stills/brownie.webp")}
+        src={url("/stills/pavilion-niche.webp")}
         alt=""
         loading="lazy"
       />

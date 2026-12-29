@@ -632,8 +632,7 @@ export default function Walkthrough({
             How booking works
           </div>
           <h2 id="how-title">
-            From brief <br />
-            to screen.
+            From brief to <em>screen.</em>
           </h2>
         </div>
         <div className="movie">
@@ -697,7 +696,7 @@ export default function Walkthrough({
               <p>{frames[frame][2]}</p>
             </div>
           </div>
-          <CampaignLink variant="light" />
+          <CampaignLink />
         </div>
       </div>
     </section>
