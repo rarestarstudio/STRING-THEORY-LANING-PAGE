@@ -6,8 +6,8 @@ import { flyPoster, viewSwipe } from "./gesture";
 import { ChapterRail } from "./chapters";
 import { Dessert } from "./dessert";
 import { Perspective } from "./perspective";
-import { Network, Placements } from "./network";
-import { Signet } from "./thread";
+import { Network } from "./network";
+import { ContextTest } from "./context";
 import { Finale } from "./finale";
 import Walkthrough from "./walkthrough";
 import Report from "./report";
@@ -77,7 +77,6 @@ function VenueButtons({ venue, choose }) {
 }
 
 export default function Experience() {
-  const [expanded, setExpanded] = useState(false);
   const [creative, setCreative] = useState(sample);
   const [brand, setBrand] = useState("");
   const [tone, setTone] = useState("Blue");
@@ -138,7 +137,7 @@ export default function Experience() {
     ? ["With friends", "Between sets", "In the aisle", "After class"][venue]
     : activeVenue.context;
   const shotTime = alternate
-    ? ["16:10", "09:30", "12:25", "16:15"][venue]
+    ? ["19:46", "09:30", "12:25", "16:15"][venue]
     : activeVenue.moment;
 
   useEffect(() => {
@@ -222,6 +221,7 @@ export default function Experience() {
 
   function makeSample(value, colour) {
     uploadVersion.current += 1;
+    setTeaser(null);
     setBrand(value);
     setTone(colour);
     const label = value.trim();
@@ -264,26 +264,11 @@ export default function Experience() {
     </button>
   );
 
-  function showPlacement(where, product = where) {
-    setExpanded(true);
-    setAlternate(false);
+  function showPlacement(where, product = where, sideView = false) {
+    setAlternate(sideView);
     choose(where);
     if (!creative || creative.kind === "sample") preset(product);
   }
-  function switchStudio(open, index) {
-    if (index != null) {
-      setExpanded(true);
-      setAlternate(false);
-      choose(index);
-      preset(index);
-    } else setExpanded(open);
-    requestAnimationFrame(() => {
-      const section = document.getElementById("preview");
-      section.focus({ preventScroll: true });
-      section.scrollIntoView({ block: "start", behavior: "instant" });
-    });
-  }
-
   return (
     <>
       <a className="skip" href="#preview">
@@ -292,24 +277,17 @@ export default function Experience() {
       <ChapterRail />
       <main>
         <Reel onTry={showPlacement} />
+        <ContextTest onTry={showPlacement} />
         <Dessert />
         <Network onTry={showPlacement} />
         <section
           id="preview"
           tabIndex={-1}
           className="preview"
-          data-expanded={expanded}
+          aria-labelledby="studio-title"
         >
-          {!expanded && (
-            <Placements
-              onTry={(i) => switchStudio(true, i)}
-              venue={venue}
-              expand={() => switchStudio(true)}
-            />
-          )}
           <div
             className="wrap lab"
-            hidden={!expanded}
             data-dragging={drop}
             onDragOver={(e) => {
               if (
@@ -335,25 +313,13 @@ export default function Experience() {
             }}
           >
             <div className="lead">
-              <div className="eyeline studio-name">
-                Ad preview
-                <button
-                  className="exit-studio"
-                  onClick={() => switchStudio(false)}
-                >
-                  All placements <Arrow>×</Arrow>
-                </button>
-              </div>
-              <h2>
-                Your ad, <em>in place.</em>
-              </h2>
-              <p>
-                Try a sample, type your brand name or bring your own creative.
-              </p>
+              <h2 id="studio-title">Put your brand <em>here.</em></h2>
+              <p>Type a name to see it on the wall.</p>
             </div>
-            <figure className="preview-figure" ref={studio}>
+            <div className="preview-figure">
               <div
                 className="monitor"
+                ref={studio}
                 {...viewSwipe(touchStart, choose, venue)}
               >
                 {drop && (
@@ -370,7 +336,7 @@ export default function Experience() {
                 />
                 <div className="view-label" key={venue + "-" + alternate}>
                   <small>
-                    Concept &nbsp; / &nbsp; View 0{alternate ? "1" : "2"}
+                    Concept placement
                   </small>
                   <strong>{activeVenue.name}</strong>
                   <span>
@@ -393,9 +359,45 @@ export default function Experience() {
                 </div>
                 {playbackControl}
               </div>
+              <div className="brand-entry">
+                <label htmlFor="brand-text">Brand name</label>
+                <div className="brand-tools">
+                  <input
+                    id="brand-text"
+                    autoComplete="organization"
+                    placeholder="Type your brand name"
+                    maxLength={24}
+                    enterKeyHint="go"
+                    onKeyDown={(e) => {
+                      if (
+                        e.key === "Enter" &&
+                        brand.trim() &&
+                        !e.nativeEvent.isComposing
+                      ) {
+                        e.preventDefault();
+                        openTheater(e);
+                      }
+                    }}
+                    value={brand}
+                    onChange={(e) => makeSample(e.target.value, tone)}
+                  />
+                  <div className="tones" role="group" aria-label="Brand colour">
+                    {["Blue", "Plum", "Lime"].map((c) => (
+                      <button
+                        type="button"
+                        key={c}
+                        aria-pressed={tone === c}
+                        data-tone={c}
+                        aria-label={c}
+                        disabled={!brand.trim()}
+                        onClick={() => makeSample(brand, c)}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
               <VenueButtons venue={venue} choose={choose} />
-              <figcaption className="cue" aria-live="polite" aria-atomic="true">
-                <Signet />
+              <div className="cue" aria-live="polite" aria-atomic="true">
                 <div>
                   <span>
                     {creative?.kind === "sample"
@@ -406,8 +408,8 @@ export default function Experience() {
                     {copyIdea(visibleCreative, venue)}
                   </em>
                 </div>
-              </figcaption>
-            </figure>
+              </div>
+            </div>
             <div className="editor">
               <div className="swipe-label">
                 <b>Sample campaigns</b>
@@ -458,40 +460,6 @@ export default function Experience() {
                     </i>
                   </button>
                 ))}
-              </div>
-              <div className="brand-tools">
-                <input
-                  id="brand-text"
-                  aria-label="Your brand name"
-                  placeholder="Your brand name"
-                  maxLength={24}
-                  enterKeyHint="go"
-                  onKeyDown={(e) => {
-                    if (
-                      e.key === "Enter" &&
-                      brand.trim() &&
-                      !e.nativeEvent.isComposing
-                    ) {
-                      e.preventDefault();
-                      openTheater(e);
-                    }
-                  }}
-                  value={brand}
-                  onChange={(e) => makeSample(e.target.value, tone)}
-                />
-                <div className="tones" role="group" aria-label="Brand colour">
-                  {["Blue", "Plum", "Lime"].map((c) => (
-                    <button
-                      type="button"
-                      key={c}
-                      aria-pressed={tone === c}
-                      data-tone={c}
-                      aria-label={c}
-                      disabled={!brand.trim()}
-                      onClick={() => makeSample(brand, c)}
-                    />
-                  ))}
-                </div>
               </div>
               <div className="file-row">
                 <label className="file-drop">
@@ -597,7 +565,6 @@ export default function Experience() {
             loading="lazy"
             src={url("/stills/street.webp")}
           />
-          <div className="horizon" aria-hidden="true" />
           <div className="close-copy">
             <Logo />
             <h2>

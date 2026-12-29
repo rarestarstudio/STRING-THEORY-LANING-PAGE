@@ -5,7 +5,7 @@ import { BOOK_URL } from "./shared";
 import { url } from "./venues";
 
 const host = new URL(BOOK_URL).hostname;
-const bookingAddress = BOOK_URL.replace(/\/$/, "");
+const bookingAddress = new URL(BOOK_URL).origin;
 const clamp = (n) => Math.max(0, Math.min(1, n));
 
 // Reaching the end only reveals the invitation. It takes another gesture
@@ -165,7 +165,7 @@ export function Finale() {
         e.metaKey ||
         e.shiftKey ||
         e.defaultPrevented ||
-        e.target.closest?.("button, input, select, textarea, [contenteditable]")
+        e.target.closest?.("a, button, input, select, textarea, [contenteditable]")
       )
         return;
       if (["PageDown", "ArrowDown"].includes(e.key) && ready()) open();
@@ -227,33 +227,40 @@ export function Finale() {
           <img
             key={i}
             src={src}
-            width="1500"
-            height="424"
+            width="1524"
+            height="432"
             className="exposure"
             alt={i === 4 ? "String Theory" : ""}
             loading="lazy"
           />
         ))}
       </a>
-      <a className="launch-link" href={BOOK_URL} referrerPolicy="no-referrer">
-        <div className="launch-ring" aria-hidden="true">
-          <svg viewBox="0 0 64 64" className="meter">
-            <circle cx="32" cy="32" r="30" pathLength="1" />
-          </svg>
-          <Arrow>↓</Arrow>
-        </div>
-        <div className="launch-copy">
-          <div className="launch-label">
-            <b>Scroll again to open</b>
-            <b>Swipe up to open</b>
+      <div className="footer-actions">
+        <a className="launch-link" href={BOOK_URL} referrerPolicy="no-referrer">
+          <div className="launch-ring" aria-hidden="true">
+            <svg viewBox="0 0 64 64" className="meter">
+              <circle cx="32" cy="32" r="30" pathLength="1" />
+            </svg>
+            <Arrow>↓</Arrow>
           </div>
-          <div className="launch-host">
-            <span className="launch-scheme">https://</span>
-            {host}
-            <Arrow />
+          <div className="launch-copy">
+            <div className="launch-label">
+              <b>Scroll again to open</b>
+              <b>Swipe up to open</b>
+            </div>
+            <div className="launch-host">
+              {bookingAddress}
+              <Arrow />
+            </div>
           </div>
+        </a>
+        <div className="footer-index" role="navigation" aria-label="Footer">
+          <a href="#why">Venues</a>
+          <a href="#preview">Try your ad</a>
+          <a href="#how">How it works</a>
+          <a href="#measurement">Reporting</a>
         </div>
-      </a>
+      </div>
       <div className="colophon">
         <div>Digital ambient media network</div>
         <span>© 2026 Rarestar Creative Studio LLP</span>
@@ -262,7 +269,7 @@ export function Finale() {
         Back to top <Arrow>↑</Arrow>
       </a>
       <div className="departure" aria-hidden="true">
-        <img src={src} width="1500" height="424" alt="" />
+        <img src={src} width="1524" height="432" alt="" />
         <div>
           Opening {bookingAddress} <Arrow />
         </div>

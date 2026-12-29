@@ -347,7 +347,10 @@
   place-items: center;
 }
 #how .st-strip img {
+  position: absolute;
   width: 100%;
+  height: 100%;
+  object-fit: contain;
   transform: scale(calc(2.2 - var(--frame) * 0.31));
   translate: 0 calc(18% - var(--frame) * 3%);
 }
@@ -825,4 +828,15 @@
       scale: 1;
     }
   }
+}
+
+/* The campaign stays in view as the example moves from venue to review. */
+#how .caption-body .stamp span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  text-align: right;
+  letter-spacing: .025em;
+  text-transform: none;
 }

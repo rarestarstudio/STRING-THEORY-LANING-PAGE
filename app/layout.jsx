@@ -6,6 +6,8 @@ import "./interaction.css";
 import "./finale.css";
 import "./preloader.css";
 import "./network.css";
+import "./comparison.css";
+import "./studio.css";
 import { Preloader, startPreloader } from "./preloader";
 export const metadata = {
   title: "String Theory | Digital Ambient Media Network",

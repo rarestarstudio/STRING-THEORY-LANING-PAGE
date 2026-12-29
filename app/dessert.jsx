@@ -1,26 +1,32 @@
 "use client";
 import { useState } from "react";
-import { positionLight, settleLight } from "./gesture";
 import { Icon } from "./shared";
-import { Ad } from "./room";
-import { url } from "./venues";
+import { Arrow } from "./room";
+import { Perspective } from "./perspective";
+import { url, venues, sample } from "./venues";
 
 export function Dessert() {
   const [table, setTable] = useState(false);
   function toggle() {
-    setTable(!table);
+    setTable((current) => !current);
   }
   return (
     <section
       className="intertitle"
       id="story"
       tabIndex={-1}
-      onPointerMove={positionLight}
-      onPointerLeave={settleLight}
       aria-labelledby="context"
       data-table={table}
     >
-      <div className="dessert-image">
+      <div
+        className="dessert-image"
+        role="img"
+        aria-label={
+          table
+            ? "A sundae and two spoons by the café window."
+            : "Two friends having coffee beside a screen advertising the sundae."
+        }
+      >
         <img
           width="1672"
           height="941"
@@ -29,9 +35,7 @@ export function Dessert() {
           alt="A brownie sundae, two spoons and coffee cups by the café window."
           loading="lazy"
         />
-        <div className="scoop-poster" aria-hidden="true">
-          <Ad index={0} />
-        </div>
+        <Perspective venue={venues[0]} creative={sample} className="cafe-shot" />
       </div>
       <button
         type="button"
@@ -42,11 +46,11 @@ export function Dessert() {
         onClick={toggle}
       >
         <span>
-          {table ? "See the ad" : "See the dessert"} <b>↗</b>
+          {table ? "See the ad" : "See the dessert"} <b><Arrow>→</Arrow></b>
         </span>
       </button>
       <div className="story">
-        <div className="story-shot">In action</div>
+        <div className="story-shot">After Hours · Café concept</div>
         <h2 id="context" key={table} aria-live="polite">
           {table ? (
             <>
@@ -65,19 +69,15 @@ export function Dessert() {
         <div className="story-voice" key={"copy" + table}>
           <p>
             {table
-              ? "One brownie. Two spoons. The room is half the ad."
-              : "Two coffees almost gone. A sundae appears on the café screen."}
+              ? "One brownie lands between the coffee cups. Two spoons."
+              : "The coffee is almost gone. A brownie sundae appears on the screen beside the table."}
           </p>
         </div>
         <div className="story-links">
           <button className="pill" onClick={toggle} aria-pressed={table}>
             <Icon name={table ? "replay" : "play"} size={17} />{" "}
-            {table ? "See the ad" : "At the table"}
+            {table ? "Replay the scene" : "See the dessert"}
           </button>
-          <a href="#how" className="pill explore">
-            <Icon name="screen" size={18} />
-            How it works
-          </a>
         </div>
       </div>
     </section>

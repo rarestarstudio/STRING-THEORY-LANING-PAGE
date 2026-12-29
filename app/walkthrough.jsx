@@ -20,9 +20,9 @@ const venuesByArea = [
         "Run the ad from 6 to 9 pm, while there’s still time to order dessert.",
       ],
       [
-        15,
-        "Afternoon",
-        "Try 3 to 6 pm, when friends stop for coffee and one more thing to share.",
+        18,
+        "Evening",
+        "Try 6 to 9 pm, when friends stop for coffee and something to share.",
       ],
     ],
   },
@@ -624,7 +624,7 @@ export default function Walkthrough({
     select((drag.frame + (dx < 0 ? 1 : -1) + frames.length) % frames.length);
   }
   return (
-    <section id="how" className="how" ref={section} aria-labelledby="how-title">
+    <section id="how" tabIndex={-1} className="how" ref={section} aria-labelledby="how-title">
       <div className="wrap film-grid">
         <div className="film-heading">
           <div className="eyeline">
@@ -691,7 +691,7 @@ export default function Walkthrough({
           <div aria-live={playing ? "off" : "polite"} aria-atomic="true">
             <div key={frame} className="caption-body">
               <div className="stamp">
-                {plan.stamp} <span>0{frame + 1} / 04</span>
+                {plan.stamp} <span>{plan.name} · {plan.venue.name}</span>
               </div>
               <h3>{frames[frame][1]}</h3>
               <p>{frames[frame][2]}</p>

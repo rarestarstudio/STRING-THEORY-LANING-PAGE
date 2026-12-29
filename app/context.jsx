@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Ad, Arrow } from "./room";
-import { Signet } from "./thread";
 import { url } from "./venues";
 
 const choices = [
@@ -11,7 +10,7 @@ const choices = [
     name: "Café",
     time: "16:10",
     label: "Over coffee",
-    copy: "Everyone’s just ordered coffee. A protein shake can wait.",
+    copy: "Three coffees have just arrived. Nobody’s reaching for the shaker.",
     photo: "Three friends chatting over coffee beside a protein shake ad.",
   },
   {
@@ -19,7 +18,7 @@ const choices = [
     name: "Gym",
     time: "07:15",
     label: "After a workout",
-    copy: "Weights down. Shaker empty. That same drink is waiting at reception.",
+    copy: "The weights are back on the rack. A cold shake sounds good.",
     photo: "A gym member resting after a set beside the same protein shake ad.",
   },
 ];
@@ -36,14 +35,13 @@ export function ContextTest({ onTry }) {
   const selected = value >= 50 ? 1 : 0;
   const moment = choices[selected];
   const dessert = product === 0;
-  const headline = dessert ? "sundae" : "shake";
   const question = dessert
     ? "When would you order a hot fudge sundae?"
     : "When would you reach for a protein shake?";
   const line = dessert
     ? [
-        "The cups are almost empty. Two spoons make it easy to say yes.",
-        "There’s another set to go. Dessert can wait until the coffee break.",
+        "The coffee is nearly gone. There’s time to split a sundae.",
+        "One more set to go. Dessert can wait.",
       ][selected]
     : moment.copy;
 
@@ -125,39 +123,25 @@ export function ContextTest({ onTry }) {
         className="wrap match-grid"
         data-room={moment.id}
         data-pulling={dragging}
-        style={{ "--amount": value / 100 }}
       >
-        <div className="match-eyeline">
-          <Signet /> The context test
+        <div className="room-intro">
+          <p className="room-credit">Bengaluru · Concept placements</p>
+          <h2 id="match-title">The room is<br /><em>half the ad.</em></h2>
+          <p className="room-question">{question}</p>
           <button
+            type="button"
             className="swap-spot"
             onClick={() => {
               setProduct(1 - product);
               show(product === 1 ? 0 : 1);
             }}
           >
-            <svg
-              viewBox="0 0 24 24"
-              width="17"
-              height="17"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none"
+              stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
               <path d="M3 8h17l-4-4M21 16H4l4 4" />
             </svg>
             {dessert ? "Try the shake" : "Try the sundae"}
           </button>
-        </div>
-        <div className="match-head">
-          <h2 id="match-title" className="sr-only">
-            Same <span key={headline}>{headline}.</span>{" "}
-            <em>Different pull.</em>
-          </h2>
-          <p key={headline}>{question}</p>
         </div>
         <figure
           className="compare"
@@ -199,10 +183,6 @@ export function ContextTest({ onTry }) {
             </div>
             <div aria-hidden="true" className="wipe-line">
               <span>↔</span>
-            </div>
-            <div className="pair-time" aria-hidden="true">
-              <i />
-              {moment.name} &nbsp; / &nbsp; Bengaluru
             </div>
           </div>
           <div className="compare-controls">
@@ -281,44 +261,14 @@ export function ContextTest({ onTry }) {
               {choices[1].name}
             </button>
           </div>
-          <figcaption>Slide to switch rooms</figcaption>
-        </figure>
-        <div className="match-answer">
-          <div className="time-study" aria-hidden="true">
-            <svg viewBox="0 0 200 200" fill="none" stroke="currentColor">
-              {Array.from({ length: 60 }, (_, i) => (
-                <path
-                  key={i}
-                  d={i % 5 === 0 ? "M100 4v17" : "M100 4v7"}
-                  strokeWidth={i % 5 === 0 ? 2 : 1}
-                  transform={"rotate(" + 6 * i + " 100 100)"}
-                />
-              ))}
-              <path
-                className="hour"
-                d="M100 100V53"
-                strokeWidth="5"
-                strokeLinecap="round"
-              />
-              <path
-                className="minute"
-                d="M100 100V27"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-              <circle cx="100" cy="100" r="5" fill="currentColor" />
-            </svg>
-            <span>
-              {moment.time} <small>IST</small>
-            </span>
-          </div>
-          <div aria-live="polite" aria-atomic="true">
-            <div className="answer-line" key={selected}>
+          <figcaption className="room-caption" aria-live="polite" aria-atomic="true">
+            <span className="room-time">{moment.time} IST</span>
+            <div>
               <strong>{moment.label}</strong>
               <p>{line}</p>
             </div>
-          </div>
-        </div>
+          </figcaption>
+        </figure>
         <a
           className="to-lab"
           href="#preview"

@@ -16,9 +16,7 @@
   --display: Jakarta, Manrope, sans-serif;
   --night: #06080c;
   --ice: #608dff;
-  --sheet: clamp(10px, 1.65vw, 38px);
-  --rounding: clamp(21px, 3vw, 68px);
-  --paper: #faf9f7;
+  --paper: #f5f3ee;
 }
 main,
 .chapter-rail {
@@ -32,8 +30,7 @@ main :is(h1, h2),
 .stage header,
 .track,
 .play,
-.room-card,
-.lineup {
+.room-card {
   font-family: var(--display);
 }
 main :is(h1, h2) {
@@ -57,9 +54,9 @@ main
     .film-heading .eyeline,
     .week-title .eyeline
   ) {
-  font: 750 clamp(10px, 0.93vw, 17px) / 1.38 var(--display);
+  font: 400 clamp(11px, .92vw, 17px) / 1.38 var(--mono);
   text-transform: uppercase;
-  letter-spacing: 0.265em;
+  letter-spacing: .12em;
   margin-bottom: clamp(18px, 2.05vw, 41px);
 }
 main .pill,
@@ -75,7 +72,7 @@ main .editor > .pill {
 }
 main .pill.blue,
 main .pill.nav-cta {
-  background: linear-gradient(112deg, #0745ff, #2044eb 75%, #1855ff);
+  background: var(--blue);
 }
 main .pill.blue .arrow,
 main .stage .hero-actions .blue .arrow,
@@ -97,47 +94,13 @@ main .close-copy .pill:hover .arrow {
   transform: none;
   rotate: none;
 }
-main .pill.explore,
-.account .login {
-  border: 1px solid #ffffff55;
-  background: #10121646;
-  backdrop-filter: blur(12px);
+main .pill.explore {
+  border: 1px solid #ffffff75;
+  background: transparent;
 }
-main .pill.explore:hover,
-.account .login:hover {
-  color: #111;
+main .pill.explore:hover {
+  color: var(--ink);
   background: white;
-}
-.horizon {
-  position: absolute;
-  pointer-events: none;
-  top: 0;
-  left: 0;
-  width: 42vw;
-  height: 24vw;
-  mask-image: radial-gradient(
-    ellipse 90% 90% at 0 0,
-    black 25%,
-    transparent 93%
-  );
-  opacity: var(--legible, 1);
-}
-.horizon:before {
-  content: "";
-  position: absolute;
-  left: -20%;
-  top: 21%;
-  width: 150%;
-  height: 150%;
-  border-radius: 50%;
-  border: 2px solid #90b8ff;
-  box-shadow:
-    0 -2px 11px #357bff,
-    0 -10px 45px #004cff,
-    0 -25px 75px 35px #073dda,
-    0 -140px 150px 120px #00175f,
-    inset 0 8px 40px #0048ff4d;
-  transform: rotate(-9deg);
 }
 .stage header {
   font-weight: 650;
@@ -150,9 +113,9 @@ main .pill.explore:hover,
   width: clamp(120px, 11vw, 236px);
 }
 .stage header nav {
-  left: 44%;
+  left: 47%;
   font-size: clamp(13px, 1.07vw, 20px);
-  gap: clamp(20px, 3vw, 54px);
+  gap: clamp(20px, 2.8vw, 54px);
 }
 .account {
   display: flex;
@@ -174,12 +137,20 @@ main .pill.explore:hover,
     box-shadow 0.25s;
 }
 .account .login {
-  padding: 0 2.15vw;
-  background: #ffffff13;
-  border-color: #ffffff38;
+  padding-inline: .5vw;
+}
+.account .login:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.stage header .pill.nav-cta {
+  border: 1px solid #ffffff99;
+  border-radius: 99px;
+  background: #06080c66;
 }
 .stage header .pill.nav-cta:hover {
-  box-shadow: 0 0 28px #2044eb88;
+  color: var(--ink);
+  background: white;
 }
 .stage .intro-copy h1 {
   font-size: min(5.95vw, 10svh);
@@ -189,7 +160,6 @@ main .pill.explore:hover,
 }
 .stage .message p,
 .story .story-voice p,
-.placements p,
 .network-aside p {
   font-family: var(--display);
   font-size: clamp(16px, 1.52vw, 32px);
@@ -199,7 +169,7 @@ main .pill.explore:hover,
   text-wrap: pretty;
 }
 .stage .message p {
-  max-width: min(37.5vw, 26em);
+  max-width: min(38vw, 26em);
   margin-top: 3svh;
 }
 .stage .intro-copy {
@@ -220,7 +190,7 @@ main .pill.explore:hover,
 }
 .stage .timeline {
   bottom: 0;
-  border-top: 1px solid #ffffff2e;
+  border-top: 1px solid #ffffff4a;
   height: 14.6%;
   gap: 4vw;
 }
@@ -245,9 +215,9 @@ main .pill.explore:hover,
   gap: 0.62em;
   padding: 8px 0;
   text-align: center;
-  font-size: clamp(14px, 1.45vw, 28px);
+  font-size: clamp(14px, 1.32vw, 26px);
   letter-spacing: -0.035em;
-  opacity: 0.7;
+  opacity: .8;
 }
 .stage .track button + button {
   border-left: 1px solid #ffffff40;
@@ -255,19 +225,28 @@ main .pill.explore:hover,
 .stage .track button:is([aria-pressed="true"], :hover) {
   opacity: 1;
 }
-.stage .track button[aria-pressed="true"] svg {
-  color: #7ca7ff;
+.scene-label {
+  text-align: left;
+}
+.scene-label small {
+  display: block;
+  margin-top: .42em;
+  color: #dfdfdc;
+  font: 400 clamp(11px, .92vw, 16px) / 1.25 var(--mono);
+  letter-spacing: -.02em;
+}
+.stage .track button[aria-pressed="true"] small {
+  color: var(--periwinkle);
 }
 .stage .track button i {
-  left: 22%;
-  right: 22%;
-  bottom: -9px;
-  height: 2px;
+  inset: auto 16% -8px;
   background: transparent;
 }
-.stage .track button svg {
-  width: 1.36em;
-  height: 1.36em;
+.stage .track button[aria-pressed="true"] i {
+  background: #ffffff75;
+}
+@media (max-aspect-ratio: 11/10), (max-width: 980px), (max-height: 560px) {
+  .scene-label small { display: none; }
 }
 @media (min-aspect-ratio: 11/10) and (max-width: 1110px) {
   .stage header nav {
@@ -282,9 +261,6 @@ main .pill.explore:hover,
   }
   .stage .track button {
     font-size: 13px;
-  }
-  .stage .track button svg {
-    width: 1.25em;
   }
 }
 @media (min-aspect-ratio: 11/10) and (max-height: 680px) {
@@ -306,6 +282,9 @@ main .pill.explore:hover,
   .stage header {
     gap: 10px;
     top: 2svh;
+  }
+  .stage header .account .pill.nav-cta {
+    padding-inline: 3vw;
   }
   .stage header .mark {
     width: clamp(87px, 25vw, 144px);
@@ -331,7 +310,7 @@ main .pill.explore:hover,
     line-height: 1.07;
   }
   .stage .intro-copy .tag {
-    font-size: clamp(9px, 1.26svh, 13px);
+    font-size: clamp(10px, 1.26svh, 13px);
     letter-spacing: 0.195em;
     margin-bottom: 1.6svh;
   }
@@ -352,15 +331,12 @@ main .pill.explore:hover,
     min-height: clamp(42px, 5.7svh, 59px);
     gap: 1.7vw;
   }
-  .horizon {
-    width: 91vw;
-    height: 51vw;
-  }
   .stage .timeline {
     height: 11.8%;
     gap: 3vw;
   }
   .stage .timeline .play {
+    min-height: 44px;
     font-size: 0;
     gap: 0;
   }
@@ -374,9 +350,10 @@ main .pill.explore:hover,
     justify-content: space-between;
   }
   .stage .track button {
+    min-width: 39px;
     flex: 0 0 auto;
     flex-direction: column;
-    font-size: clamp(10px, 2.9vw, 15px);
+    font-size: clamp(11px, 3.2vw, 16px);
     gap: 4px;
   }
   .stage .track button + button {
@@ -386,10 +363,6 @@ main .pill.explore:hover,
     bottom: 0;
     left: 0;
     right: 0;
-  }
-  .stage .track button svg {
-    width: 1.65em;
-    height: 1.65em;
   }
 }
 @media (max-aspect-ratio: 11/10) and (max-height: 695px) {
@@ -401,23 +374,47 @@ main .pill.explore:hover,
     line-height: 1.36;
   }
   .stage .intro-copy .tag {
-    font-size: 8px;
+    font-size: 9px;
   }
   .stage .hero-actions {
     top: 77%;
   }
 }
 #story {
-  min-height: 44vw;
-  border-top: 1px solid #ffffff19;
+  background: #101620;
+  min-height: 39vw;
+  border-top: 1px solid #ffffff25;
 }
+#story .dessert-image {
+  left: 47%;
+}
+#story .table-still {
+  height: 100%;
+  object-position: 84% center;
+  mask-image: none;
+}
+.cafe-shot {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  transition: opacity .74s var(--glide), transform .85s var(--glide);
+}
+#story[data-table="true"] .cafe-shot {
+  opacity: 0;
+  transform: scale(1.025);
+}
+#story .reveal-dessert {
+  inset: 0 0 0 47%;
+}
+#story:after { content: none; }
 #story .story {
-  padding-block: 6vw;
+  padding-block: 5vw;
 }
 #story .story h2 {
-  font: italic 800 min(5vw, 110px) / 1.062 var(--display);
-  letter-spacing: -0.05em;
-  margin-left: -0.11em;
+  font: italic 400 min(7.2vw, 156px) / .96 Editorial, Georgia, serif;
+  letter-spacing: -.044em;
+  margin-left: -.28em;
 }
 #story .story-voice {
   min-height: 0;
@@ -426,36 +423,14 @@ main .pill.explore:hover,
 }
 #story .story-voice p {
   font-size: clamp(16px, 1.54vw, 30px);
-}
-#story .scoop-poster {
-  height: 72%;
-  border-radius: 4%;
-  box-shadow:
-    6px 10px 0 #06175f,
-    0 32px 60px #0009,
-    0 12px 130px #004cff80;
-}
-.scoop-poster .ad {
-  border-radius: inherit;
-}
-#story:after {
-  background:
-    radial-gradient(
-      ellipse 32% 42% at 103% 105%,
-      #0455ff 3%,
-      #0639df8a 35%,
-      transparent 80%
-    ),
-    linear-gradient(90deg, #020509ba, transparent 70%);
-  pointer-events: none;
+  min-height: 3lh;
 }
 .story-links {
   margin-top: 3.15vw;
   display: flex;
   gap: 1.55vw;
 }
-.story-links .pill,
-.placements .pill.explore {
+.story-links .pill {
   padding: 0 1.85vw;
   min-height: clamp(44px, 4vw, 78px);
 }
@@ -467,13 +442,11 @@ main .pill.explore:hover,
   color: var(--blue);
 }
 .story-links button:hover {
-  box-shadow: 0 0 30px #ffffff47;
+  background: var(--periwinkle);
 }
 .network,
 #how,
 #measurement {
-  margin-inline: var(--sheet);
-  border-radius: var(--rounding);
   overflow: clip;
 }
 .network,
@@ -481,256 +454,227 @@ main .pill.explore:hover,
   background: var(--paper);
 }
 .network {
-  --inside: calc(var(--gutter) - var(--sheet));
-  padding: 4.1vw 0 3.3vw var(--inside);
+  --inside: var(--gutter);
+  --card-width: 80%;
+  --gallery-gap: clamp(12px, 1.5vw, 28px);
+  padding: clamp(60px, 6.5vw, 120px) 0 clamp(40px, 4.6vw, 88px) var(--inside);
+  display: grid;
+  grid-template-columns: minmax(0, 27%) minmax(0, 1fr);
+  column-gap: clamp(24px, 4vw, 76px);
+  align-items: start;
+  color: var(--ink);
 }
-.network-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-right: var(--inside);
-}
-.network-head h2,
-.placements h2,
-#how .film-heading h2,
-#book .close-copy h2 {
-  font: 800 clamp(42px, 4.98vw, 110px) / 1.035 var(--display);
-  letter-spacing: -0.048em;
-}
-.network-head h2 em {
-  color: var(--blue);
-}
-.network-head .kicker {
-  margin-bottom: 1vw;
-}
-.network-aside {
-  width: 24vw;
-}
-.network-aside button,
-.exit-studio {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--blue);
-  font: 700 clamp(13px, 1.1vw, 22px) var(--display);
-  padding-block: 12px;
-  letter-spacing: -0.03em;
-}
-.network-aside button:hover .arrow {
-  translate: 3px 0;
-}
-.network-row {
-  display: flex;
-  position: relative;
-  gap: 1.65vw;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin-block: 3.45vw 2.5vw;
-  scroll-snap-type: x mandatory;
-  padding-right: var(--inside);
-}
-.network-row::-webkit-scrollbar {
-  display: none;
-}
-.room-card {
-  position: relative;
-  flex: none;
-  width: 26.25%;
-  aspect-ratio: 1.48;
+.network .network-head {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 1.6vw;
-  color: white;
-  padding: 1.6vw;
-  scroll-snap-align: start;
-  background: #121625;
+  align-items: flex-start;
+  justify-content: space-between;
 }
-.room-card:focus-visible {
-  outline-offset: -4px;
+.network .network-head h2 {
+  font: 730 clamp(38px, 3.7vw, 78px)/1.02 var(--display);
+  letter-spacing: -.062em;
 }
-.place-photo,
-.room-card:after {
-  position: absolute;
-  inset: -2%;
-  z-index: -2;
-  background-size: 200% 200%;
-  transition: transform 0.72s var(--glide);
+.network .kicker {
+  margin-bottom: clamp(18px, 2vw, 34px);
 }
-.room-card:after {
-  content: "";
-  z-index: -1;
-  background: linear-gradient(transparent 29%, #0003 50%, #000c 99%);
+.venue-index { display: none; }
+@media (min-width: 1080px) and (min-aspect-ratio: 4/5) {
+  .venue-index {
+    display: grid;
+    width: 88%;
+    margin: clamp(20px, 2.4vw, 52px) 0 0;
+    border-top: 1px solid #13151a38;
+  }
+  .venue-index button {
+    border-bottom: 1px solid #13151a38;
+    min-height: clamp(44px, 3.8vw, 80px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #505158;
+    font: 550 clamp(17px, 1.4vw, 29px)/1.25 var(--display);
+    letter-spacing: -.03em;
+  }
+  .venue-index .arrow {
+    width: 1.05em;
+    height: 1.05em;
+    opacity: 0;
+    translate: -.35em;
+    transition: opacity .2s, translate .35s var(--glide);
+  }
+  .venue-index button:is(:hover, :focus-visible) {
+    color: var(--ink);
+    border-color: currentColor;
+  }
+  .venue-index button[aria-pressed="true"] {
+    color: var(--blue);
+    font-weight: 700;
+  }
+  .venue-index button[aria-pressed="true"] .arrow {
+    opacity: 1;
+    translate: 0;
+  }
+  .network .network-head .network-aside {
+    max-width: none;
+    width: 88%;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .network .network-aside p { max-width: 17ch; }
+  .network .network-controls { margin: 0; }
 }
-.room-card div:last-of-type,
-.room-card span {
-  display: flex;
-  gap: 0.55em;
-  align-items: center;
-  font-size: clamp(16px, 1.68vw, 36px);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  transition:
-    transform 0.5s var(--glide),
-    opacity 0.5s;
+.network .network-aside {
+  width: auto;
+  max-width: 21ch;
+  margin: 24px 0 0;
 }
-.room-card span {
-  position: absolute;
-  bottom: 1.45vw;
-  opacity: 0;
-  transform: translateY(120%);
-  font-size: clamp(12px, 1vw, 20px);
-  font-weight: 500;
-  letter-spacing: 0;
-}
-.room-card:is(:hover, :focus-visible) .place-photo {
-  transform: scale(1.09);
-}
-.room-card:is(:hover, :focus-visible) div:last-of-type {
-  transform: translateY(-1.28em);
-}
-.room-card:is(:hover, :focus-visible) span {
-  opacity: 1;
-  transform: none;
+.network .network-aside p {
+  margin: 0;
+  font: 500 clamp(16px, 1.24vw, 23px)/1.45 var(--display);
+  letter-spacing: -.02em;
 }
 .network-controls {
-  margin-right: var(--inside);
+  margin-top: 18px;
   display: flex;
-  align-items: center;
-  gap: 1.2vw;
-}
-.network-progress {
-  margin-right: 1.4vw;
-  flex: 1;
-  height: 3px;
-  background: #d6daeb;
-}
-.network-progress i {
-  display: block;
-  height: 100%;
-  width: 25%;
-  background: var(--blue);
+  gap: 8px;
 }
 .network-controls button {
   display: grid;
   place-items: center;
-  width: clamp(40px, 3.7vw, 78px);
-  aspect-ratio: 1;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  border: 1px solid var(--blue);
-  color: white;
+  border: 1px solid currentColor;
+  color: var(--blue);
+  background: transparent;
+  transition: color .18s, background .18s;
+}
+.network-controls button:enabled:is(:hover,:focus-visible) {
   background: var(--blue);
-  transition:
-    opacity 0.3s,
-    scale 0.3s;
+  color: white;
 }
 .network-controls button:disabled {
-  color: var(--blue);
-  opacity: 0.3;
-  background: none;
+  color: #858580;
+  cursor: default;
 }
-.network-controls button:enabled:hover {
-  scale: 1.08;
-}
-.network .match {
-  padding: 3vw var(--inside) 0 0;
-}
-.network .match-grid {
-  width: 100%;
+.network-controls .arrow { width: 19px; height: 19px; }
+.network .network-row {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  position: relative;
+  min-width: 0;
+  gap: var(--gallery-gap);
+  overflow-x: auto;
+  scrollbar-width: none;
   margin: 0;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
 }
-.network .match-eyeline .signet {
-  display: none;
+/* Leave exactly the space needed to align the last venue with the first. */
+.network-row::after {
+  content: "";
+  flex: 0 0 calc(100% - var(--card-width) - var(--gallery-gap));
 }
-.network .match-head p {
-  max-width: none;
+.network-row::-webkit-scrollbar { display: none; }
+.network .room-card {
+  position: relative;
+  flex: 0 0 var(--card-width);
+  width: var(--card-width);
+  min-width: 0;
+  display: block;
+  color: var(--ink);
+  scroll-snap-align: start;
+}
+.room-card:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.place-photo { overflow: hidden; }
+.place-photo .room {
+  width: 100%;
+  aspect-ratio: 1.65;
+}
+.place-photo .angle { right: 0; }
+.room-card[data-place="market"] .angle { top: 0; }
+.venue-caption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 16px 3px 6px;
+  gap: 10px;
+}
+/* The next photograph can peek in, but never a chopped sentence. */
+.room-card[data-current="false"]:not(:focus-visible) .venue-caption { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .venue-caption { transition: opacity .2s ease; }
+}
+.venue-caption strong, .venue-caption small { display: block; }
+.venue-caption small {
+  font-size: clamp(13px, 1.05vw, 19px);
+  margin-bottom: .35em;
+  color: #53544d;
+}
+.venue-caption strong {
+  font: 650 clamp(22px, 2.3vw, 48px)/1.12 var(--display);
+  letter-spacing: -.045em;
+}
+.venue-caption .arrow {
+  color: var(--blue);
+  width: clamp(20px, 1.7vw, 32px);
+  height: auto;
+  flex-shrink: 0;
+}
+.network-credit {
+  grid-column: 2;
+  font: 400 12px/1.5 var(--mono);
+  color: #55564e;
+  margin-top: 20px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .place-photo .room { transition: transform .65s var(--glide); }
+  .room-card:hover .room { transform: scale(1.018); }
+  .venue-caption .arrow { transition: transform .18s; }
+  .room-card:is(:hover,:focus-visible) .arrow { transform: translate(2px,-2px); }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .network {
+    --card-width: 87%;
+    --gallery-gap: 12px;
+    display: block;
+  }
+  .network .network-head {
+    display: block;
+    padding-right: var(--inside);
+  }
+  .network .network-head h2 { font-size: clamp(38px, 10vw, 69px); }
+  .network .network-aside {
+    max-width: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 16px 0 20px;
+  }
+  .network .network-aside p { max-width: 18ch; }
+  .network .network-controls { margin: 0; gap: 6px; }
+  .network .network-controls button { width: 44px; height: 44px; }
+  .place-photo .room { aspect-ratio: 1.3; }
+  .network-credit { margin-top: 16px; }
+}
+#how .film-heading h2,
+#book .close-copy h2 {
+  font: 800 clamp(42px, 4.98vw, 110px)/1.035 var(--display);
+  letter-spacing: -.048em;
 }
 #preview {
   padding: 6.2vw 0;
-  background:
-    radial-gradient(ellipse at 64% 38%, #0c1222, transparent 48%), var(--night);
+  background: #101620;
 }
 #preview [hidden] {
   display: none;
-}
-.placements {
-  display: grid;
-  grid-template-columns: 35% 61%;
-  gap: 4%;
-  align-items: center;
-}
-.placements p {
-  margin: 1.85vw 0 2vw;
-  max-width: 21em;
-  color: #e5e7ef;
-}
-.lineup {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.55vw;
-}
-.lineup button {
-  display: grid;
-  gap: 1.9vw;
-  justify-items: center;
-  align-items: center;
-}
-.lineup .print {
-  width: 83%;
-  aspect-ratio: 9/16;
-  border-radius: 1vw;
-  overflow: hidden;
-  position: relative;
-  outline: 2px solid transparent;
-  outline-offset: 0.6vw;
-  transition:
-    box-shadow 0.4s,
-    scale 0.4s var(--glide),
-    outline-color 0.4s;
-}
-.lineup button span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55em;
-  font-weight: 600;
-  font-size: clamp(12px, 1vw, 20px);
-  width: 100%;
-  min-height: clamp(40px, 3.6vw, 78px);
-  border: 1px solid #fff6;
-  border-radius: 99px;
-  transition:
-    background 0.32s,
-    border-color 0.32s;
-}
-.lineup button[data-active="true"] .print,
-.lineup button:is(:hover, :focus-visible) .print {
-  outline-color: #6da2ff;
-  box-shadow:
-    0 0 8px 10px #004dff80,
-    0 0 38px #063bff;
-  scale: 1.04;
-}
-.lineup button[data-active="true"] span,
-.lineup button:is(:hover, :focus-visible) span {
-  background: var(--blue);
-  border-color: transparent;
-}
-.lineup:has(button:hover) button:not(:hover) .print {
-  outline-color: transparent;
-  box-shadow: none;
-  scale: 1;
-}
-.lineup:has(button:hover) button:not(:hover) span {
-  background: none;
-  border-color: #fff6;
-}
-.exit-studio {
-  margin-left: auto;
-  color: white;
-  text-transform: none;
 }
 #preview .lead h2 {
   font-size: clamp(38px, 4.4vw, 105px);
@@ -738,14 +682,7 @@ main .pill.explore:hover,
 #how {
   min-height: 0;
   padding-block: 4vw;
-  background:
-    radial-gradient(
-      ellipse 105% 155% at 107% 156%,
-      #0734dc 42%,
-      #165bfd 80%,
-      transparent 80.3%
-    ),
-    linear-gradient(123deg, #0d36e9, #004bff 58%, #397aff);
+  background: var(--blue);
 }
 #how .film-heading .eyeline,
 #measurement .week-title .eyeline {
@@ -759,13 +696,12 @@ main .pill.explore:hover,
 }
 #how .film-grid,
 #measurement > .wrap {
-  width: calc(100% - 2 * (var(--gutter) - var(--sheet)));
+  width: calc(100% - 2 * var(--gutter));
 }
 #how .picture {
-  border-radius: 1.7vw;
+  border-radius: 4px;
 }
 #measurement {
-  margin-top: var(--sheet);
   padding-block: 4vw;
 }
 #measurement .week-title .eyeline {
@@ -775,13 +711,13 @@ main .pill.explore:hover,
   letter-spacing: 0.05em;
 }
 #measurement .record {
-  border-radius: clamp(15px, 1.8vw, 34px);
+  border-radius: 4px;
 }
 #measurement .bar {
-  border-radius: 6px 6px 2px 2px;
+  border-radius: 0;
 }
 #measurement .bar:before {
-  background: linear-gradient(#fff4, transparent);
+  background: none;
 }
 #measurement .totals button strong {
   font-family: var(--display);
@@ -794,7 +730,6 @@ main .pill.explore:hover,
 }
 #book {
   min-height: 32vw;
-  margin-top: var(--sheet);
 }
 #book .close-copy {
   padding-block: 4vw;
@@ -805,58 +740,46 @@ main .pill.explore:hover,
 #book .street {
   object-position: 68% 65%;
 }
-#book .horizon {
-  inset: auto 0 0 auto;
-  rotate: 180deg;
-  width: 33vw;
-  height: 21vw;
-}
 #book:after {
   background: linear-gradient(90deg, #03060bec, transparent 69%);
 }
 @media (max-width: 1000px) {
   .network-aside {
-    width: 32vw;
+    width: 36vw;
   }
   .room-card {
-    width: 32%;
+    width: 42%;
   }
-  .lineup button span {
-    gap: 0.32em;
-    font-size: 11px;
-  }
-  .lineup button span svg {
-    width: 15px;
-  }
-  .placements {
-    grid-template-columns: 32% 64%;
-  }
-  .placements h2 {
-    font-size: 4.45vw;
-  }
-  .story-links .pill,
-  .placements .pill.explore {
+  .story-links .pill {
     font-size: 13px;
   }
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   #story {
-    min-height: clamp(640px, 174vw, 990px);
+    display: block;
+    min-height: 0;
+  }
+  #story .dessert-image {
+    position: relative;
+    left: auto;
+    aspect-ratio: 1.4;
+  }
+  #story .reveal-dessert {
+    inset: 0 0 auto;
+    width: 100%;
+    aspect-ratio: 1.4;
   }
   #story .story {
-    padding-block: 0 9vw;
-  }
-  #story .scoop-poster {
-    height: 39%;
-    top: 25%;
+    padding: 8vw var(--gutter) 10vw;
   }
   #story .story h2 {
-    font-size: clamp(44px, 10.9vw, 78px);
+    font-size: clamp(54px, 15vw, 96px);
+    margin-left: -.19em;
   }
   #story .story-voice {
-    max-width: 20em;
+    max-width: 22em;
     margin-top: 4.5vw;
-    min-height: 46px;
+    min-height: 0;
   }
   #story .story-voice p {
     font-size: 16px;
@@ -868,8 +791,7 @@ main .pill.explore:hover,
     margin-top: 5vw;
     gap: 3vw;
   }
-  .story-links .pill,
-  .placements .pill.explore {
+  .story-links .pill {
     padding-inline: 4vw;
     font-size: clamp(11px, 3.25vw, 16px);
     gap: 2vw;
@@ -884,7 +806,6 @@ main .pill.explore:hover,
     display: block;
   }
   .network-head h2,
-  .placements h2,
   #how .film-heading h2,
   #book .close-copy h2 {
     font-size: clamp(38px, 10.2vw, 72px);
@@ -902,55 +823,17 @@ main .pill.explore:hover,
     max-width: 24em;
   }
   .room-card {
-    width: 73%;
-    border-radius: 16px;
-    padding: 18px;
+    width: 82%;
   }
   .network-row {
     gap: 3.5vw;
     margin-block: 4vw 6vw;
-  }
-  .room-card div:last-of-type {
-    font-size: 20px;
-  }
-  .room-card span {
-    bottom: 16px;
   }
   .network-controls {
     gap: 3vw;
   }
   #preview {
     padding-block: 12vw;
-  }
-  .placements {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 9vw;
-  }
-  .placements p {
-    margin: 4vw 0 5vw;
-    max-width: 23em;
-  }
-  .lineup {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 7vw 5vw;
-  }
-  .lineup button {
-    gap: 4vw;
-  }
-  .lineup button span {
-    font-size: 13px;
-    gap: 9px;
-  }
-  .lineup button span svg {
-    width: 19px;
-  }
-  .lineup .print {
-    width: 71%;
-    max-width: 148px;
-    border-radius: 3vw;
-    outline-offset: 1vw;
   }
   #how .film-grid,
   #measurement > .wrap {
@@ -964,14 +847,6 @@ main .pill.explore:hover,
   }
   #how .film-heading h2 br {
     display: inline;
-  }
-  #story[data-table="false"]:after {
-    background: radial-gradient(
-      ellipse 48% 27% at 103% 105%,
-      #0455ff 3%,
-      #0639df8a 35%,
-      transparent 80%
-    );
   }
   .stage .track button {
     min-height: 44px;
@@ -1003,10 +878,6 @@ main .pill.explore:hover,
   #book .pill {
     margin-top: 6vw;
   }
-  #book .horizon {
-    width: 63vw;
-    height: 53vw;
-  }
 }
 @media (min-aspect-ratio: 11/10) and (max-width: 760px),
   (max-height: 540px) and (orientation: landscape) {
@@ -1032,6 +903,7 @@ main .pill.explore:hover,
     background: white;
   }
   .stage .timeline .play {
+    min-height: 44px;
     font-size: 0;
     gap: 0;
   }
@@ -1051,9 +923,6 @@ main .pill.explore:hover,
     font-size: 12px;
     line-height: 1.32;
   }
-  .stage .horizon {
-    height: 31vw;
-  }
   .stage header .mark {
     width: 100px;
   }
@@ -1066,9 +935,6 @@ main .pill.explore:hover,
   }
 }
 @media (max-width: 370px) {
-  .stage .horizon {
-    height: 62vw;
-  }
   #story .story-links .pill {
     padding-inline: 3vw;
   }
@@ -1086,14 +952,11 @@ main .pill.explore:hover,
 }
 @media (prefers-reduced-motion: no-preference) {
   #story h2,
-  .lab:not([hidden]),
-  .placements,
-  .network .match {
+  .lab:not([hidden]) {
     animation: soft-entrance 0.58s var(--glide) both;
   }
   @supports (animation-timeline: view()) {
     .network-head,
-    .placements > div:first-child,
     .network-row,
     #how .film-heading,
     #book .close-copy {
@@ -1136,5 +999,60 @@ main .pill.explore:hover,
   }
   #how {
     padding-block: 4svh;
+  }
+}
+
+
+main .stage .hero-actions .explore {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding-inline: 4px;
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+main .stage .hero-actions .explore:hover {
+  color: var(--periwinkle);
+}
+@media (min-width: 761px) and (min-aspect-ratio: 4/5) {
+  #story .story-links .pill {
+    padding-inline: 1.45vw;
+  }
+}
+@media (max-width: 370px) {
+  main .stage .hero-actions .explore { padding-inline: 0; }
+  .story-links { gap: 2vw; }
+}
+@media (max-width: 480px) and (max-height: 735px) and (orientation: portrait) {
+  #how { padding-block: 4vw; }
+  #how .film-heading h2 { font-size: 8.5vw; }
+  #how .film-heading h2 br { display: none; }
+}
+#story .reveal-dessert:focus-visible {
+  outline-offset: -5px;
+  outline-color: white;
+}
+.stage :focus-visible {
+  outline-color: white;
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  #story .table-still {
+    transform: none;
+    filter: none;
+    transition: transform .8s var(--glide);
+  }
+  #story[data-table="false"] .table-still { transform: scale(1.025); }
+  .with-intro .intro-loader { animation-delay: 2s; }
+  .with-intro .intro-loader-water { animation-duration: 1.65s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #story .cafe-shot, #story .table-still {
+    transition: none;
+    transform: none;
   }
 }

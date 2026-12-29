@@ -55,6 +55,11 @@ const { chromium } = require("playwright");
           .getByRole("button", { name: "Gym" })
           .getAttribute("aria-pressed")) === "true",
       );
+      assert.equal(
+        await page.locator(".monitor .room.alternate[data-place=gym]").count(),
+        1,
+        "Keep the gym camera angle from the venue gallery",
+      );
       if (width !== 390 && width !== 1440) {
         await page.close();
         continue;
@@ -110,6 +115,10 @@ const { chromium } = require("playwright");
         ),
       );
       await theater.getByRole("button", { name: "Campus" }).click();
+      await theater
+        .getByRole("heading", { name: "Campus · After class" })
+        .waitFor();
+      await theater.getByRole("button", { name: "Switch view" }).click();
       await theater
         .getByRole("heading", { name: "Campus · Between classes" })
         .waitFor();

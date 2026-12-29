@@ -1,19 +1,22 @@
 # String Theory • The room is half the ad
 
-A private Next.js 16.5.1 website revision for Rarestar Creative Studio LLP.
+A private Next.js 16.5.1 landing page for the String Theory digital ambient media network.
+
+Read the [art direction prompt](design/ART-DIRECTION.md) and [design rationale](design/DESIGN-NOTES.md) for the decisions behind the edit.
 
 ## Review the experience
 
 - Scroll the opening or press Play reel. A wheel or touch gesture interrupts playback. Each venue can also be selected directly.
-- Select At the table to switch from the café ad to the shared dessert. In The network, choose a venue to see its sample campaign or compare a single ad in a café and gym. The venue photographs are concepts.
-- In Ad placements, select a poster or Preview your ad. Hold the poster constant and change the setting. Choose a second sample for the same wall, type a brand name, or add a local image or muted video up to 10 seconds and 40 MB.
+- Below the opening, move between the café and gym while the ad stays fixed. Switch products to try the same experiment with a dessert.
+- Select See the dessert to cut from the screen to the table. In The network, choose a venue photo to open the same view in the ad preview. The venue photographs are concepts.
+- In Ad preview, type a brand name to make a monogram poster. Try the poster in different rooms, choose a sample or add a local image or muted video up to 10 seconds and 40 MB. Press Enter in the name field to enlarge the result.
 - How it works is an automatic, one-screen demonstration. Use the chapter names to inspect an individual frame or replay the entire sequence.
 - Reporting has three weekly totals. Select one and then a day to inspect an example event. Sample CSV exports the seven daily rows. These are illustrative figures for a fictional café campaign and are independent of anything added in the preview.
 - Run a campaign, Book a campaign and Plan a campaign all open https://book.stringtheoryads.in/ in the same tab. The external product handles booking. No local data, venue, brand or files are forwarded.
 
 ## Run
 
-Use Node.js 24 and npm. This archive includes a prebuilt static export in out, the editable application, browser checks and the portable HTML.
+Use Node.js 24 and npm. The production build creates the static export in `out/`. The portable HTML uses the same editable source.
 
 ```sh
 npm ci
@@ -24,7 +27,7 @@ For a production check, stop the development process and run the following.
 
 ```sh
 npm run build
-npm run offline
+npm run offline -- String-Theory.html
 python3 -m http.server 3000 --bind 127.0.0.1 --directory out
 ```
 
@@ -35,12 +38,12 @@ View http://localhost:3000. The self-contained HTML is built with esbuild from t
 - app/reel.jsx and app/venues.js handle scene selection, playback, copy and measured display coordinates.
 - app/shared.jsx defines BOOK_URL and the shared campaign link. Change the link once here.
 - app/experience.jsx holds the main page, local creative handling, enlarged view and closing sequence.
-- app/dessert.jsx handles the café scene. app/network.jsx contains the venue carousel and placement gallery. app/network.css defines their layout and the site’s campaign styling.
-- app/room.jsx renders campaign art on each venue. Each screen rectangle is measured against its own 1672 × 941 source plate.
+- app/dessert.jsx handles the café scene. app/network.jsx contains the venue index and carousel. app/context.jsx holds the room comparison. app/network.css defines their layout and the site’s campaign styling.
+- app/room.jsx renders campaign art on each venue. Each front view uses its own 1672 × 941 source plate. app/perspective.jsx and app/second.json place the ad inside the four measured corners of each oblique display.
 - app/walkthrough.jsx sets the four 3.2-second chapters. The storyboard is illustrative, independent of the booking service.
 - app/report.jsx contains the seven-day sample series, totals, chart, sample events and CSV download.
 - app/style.css holds responsive styles and motion rules. Fonts and compressed imagery live under public.
-- PLAN.md contains 500 numbered review and implementation notes. The PDF is arranged in 20 chapters.
+- PLAN.md contains the original numbered review and implementation notes. The design folder covers the changes in this revision.
 
 ## Browser checks
 
@@ -53,10 +56,10 @@ npx playwright install chromium
 npm test
 ```
 
-CHROMIUM_PATH may specify a local Chromium executable. TEST_URL can select another server. The tests check focus, local uploads, keyboard control, screen alignment, reduced motion, workflow timing, report selections, CSV totals, external booking addresses and unintended outbound requests. They do not submit a booking.
+CHROMIUM_PATH may specify a local Chromium executable. TEST_URL can select another server. The tests check focus, local uploads, keyboard control, screen alignment, reduced motion, workflow timing, report selections, CSV totals, external booking addresses and unintended outbound requests. They do not submit a booking. The editorial flow and pixel tests also support `TEST_BROWSER=firefox` and `TEST_BROWSER=webkit`. Run `node editorial.cjs` and `node panels.cjs` from the qa folder with the corresponding Playwright engine installed.
 
 For the walkthrough footage, run node qa/capture.cjs or node qa/capture.cjs mobile from the app root. The script captures 30 seconds at 24 fps under /tmp/context-wide or /tmp/context-mobile starting at the fourth venue. The marketing page has no audio playback. The optional preview soundtrack is synthesised by qa/score.py with NumPy and SciPy, then slowed by FFmpeg to accompany the screen recording.
 
 ## Before public use
 
-The photographs are generated concepts, not evidence of installed hardware or venue permission. Review actual locations, physical dimensions and rights before release. Verify the walkthrough with the booking product owner. Confirm playback, QR tracking and checkout validation capabilities before presenting reporting as live. No visitor tracking, payment, upload service or real campaign reporting runs in this project.
+The photographs are generated concepts. They do not establish installed hardware or venue permission. Review actual locations, physical dimensions and rights before release. Verify the walkthrough with the booking product owner. Confirm playback, QR tracking and checkout validation capabilities before presenting reporting as live. No visitor tracking, payment, upload service or real campaign reporting runs in this project.

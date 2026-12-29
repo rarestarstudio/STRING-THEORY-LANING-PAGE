@@ -5,8 +5,9 @@ import { motionAllowed } from "./gesture";
 
 const chapters = [
   ["top", "Venues", "cafe"],
+  ["comparison", "Compare rooms", "pair-gym"],
   ["story", "At the table", "brownie"],
-  ["why", "The network", "pair-gym"],
+  ["why", "The network", "market"],
   ["preview", "Ad preview", "second-cafe"],
   ["how", "How it works", "street"],
   ["measurement", "Reporting", "brownie"],
@@ -49,7 +50,7 @@ export function ChapterRail() {
       if (
         !destination ||
         !a.closest(
-          ".chapter-rail,.to-lab,.see-steps,.toplink,.signature,.explore,.stage header,.room-card,.story-links",
+          ".chapter-rail,.to-lab,.see-steps,.toplink,.footer-index,.signature,.explore,.stage header,.room-card,.story-links",
         )
       )
         return;
@@ -88,7 +89,7 @@ export function ChapterRail() {
       role="navigation"
       aria-label="Story chapters"
       data-active={current}
-      data-ink={current === 2 || current === 5}
+      data-ink={["comparison", "why", "measurement"].includes(chapters[current][0])}
     >
       {chapters.map(([id, label, img], i) => (
         <a
@@ -99,13 +100,15 @@ export function ChapterRail() {
         >
           <i />
           <span aria-hidden="true">
-            <img
-              loading="lazy"
-              alt=""
-              width={48}
-              height={40}
-              src={url("/stills/" + img + ".webp")}
-            />
+            {current > 0 && (
+              <img
+                loading="lazy"
+                alt=""
+                width={48}
+                height={40}
+                src={url("/stills/" + img + ".webp")}
+              />
+            )}
             <b>0{i + 1}</b>
             {label}
           </span>

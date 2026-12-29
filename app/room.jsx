@@ -42,39 +42,50 @@ export function Ad({ index }) {
   const v = venues[index];
   return (
     <div className={"ad " + v.id} aria-hidden="true">
-      <div className="disc"></div>
-      <div className="ad-type">
-        {
-          [
-            <>
-              After
-              <br />
-              <i>Hours</i>
-            </>,
-            <>RE:FUEL</>,
-            <>
-              Gold
-              <br />
-              <i>Press</i>
-            </>,
-            <>
-              NEW
-              <br />
-              DROP
-            </>,
-          ][index]
-        }
+      <div className="ad-print">
+        <div className="disc"></div>
+        <div className="ad-type">
+          {
+            [
+              <>
+                After
+                <br />
+                <i>Hours</i>
+              </>,
+              <>RE:FUEL</>,
+              <>
+                Gold
+                <br />
+                <i>Press</i>
+              </>,
+              <>
+                NEW
+                <br />
+                DROP
+              </>,
+            ][index]
+          }
+        </div>
+        <div className="ad-caption">{v.product}</div>
       </div>
       <img alt="" className="cutout" src={url("/art/" + v.id + ".webp")} />
-      <div className="ad-caption">{v.product}</div>
     </div>
   );
+}
+// Keep combining marks together when the advertiser enters a local name.
+const letters = typeof Intl.Segmenter === "function"
+  ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
+  : null;
+function initialOf(name) {
+  const first = letters?.segment(name).containing(0)?.segment || Array.from(name)[0];
+  return /^[a-z]$/.test(first) ? first.toUpperCase() : first;
 }
 export function Creative({ creative, play = false, still = false }) {
   if (!creative) return null;
   if (creative.kind === "sample")
     return <Ad key={creative.index} index={creative.index} />;
   if (creative.kind === "brand") {
+    const initial = initialOf(creative.brand);
     const size = Math.min(
       24,
       100 /
@@ -85,33 +96,14 @@ export function Creative({ creative, play = false, still = false }) {
     );
     return (
       <div className="brand-art" data-tone={creative.tone}>
-        <svg
-          className="brand-ribbon"
-          viewBox="0 0 360 440"
-          fill="none"
-          stroke="var(--accent)"
-          strokeWidth="3.5"
+        <div
+          className="brand-initial"
+          key={initial}
           aria-hidden="true"
+          data-wide={!/^[A-LN-VXYZ0-9]$/.test(initial)}
         >
-          {Array.from({ length: 30 }, (_, i) => (
-            <ellipse
-              key={i}
-              cx={110 + i * 5}
-              cy={178 + i * 3.1}
-              rx="186"
-              ry={80 + i}
-              transform={
-                "rotate(" +
-                (i * 4.9 - 55) +
-                " " +
-                (110 + i * 5) +
-                " " +
-                (178 + i * 3.1) +
-                ")"
-              }
-            />
-          ))}
-        </svg>
+          {initial}
+        </div>
         <strong style={{ fontSize: size + "cqw" }} dir="auto">
           {creative.brand}
         </strong>

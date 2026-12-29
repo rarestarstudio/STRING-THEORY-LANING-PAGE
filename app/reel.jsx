@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { CampaignLink, BOOK_URL, Icon } from "./shared";
+import { CampaignLink, BOOK_URL } from "./shared";
 import { Ad, Arrow, Logo, aperture } from "./room";
 import { venues, url } from "./venues";
 const clamp = (n) => Math.max(0, Math.min(1, n));
@@ -142,37 +142,16 @@ export default function Reel({ onTry }) {
       const bounds = host.getBoundingClientRect();
       origin = window.scrollY + bounds.top;
       limit = Math.max(1, bounds.height - H);
-      const slim = matchMedia(
-        "(max-aspect-ratio:11/10), (max-width:700px) and (orientation:portrait)",
-      ).matches;
-      const width = slim
-        ? Math.min(W * 2.1, Math.max(W * 1.6, H * 0.99))
-        : Math.max(W, Math.min((H * 1672) / 941, W * 1.13));
-      const height = (width * 941) / 1672;
-      geometry = venues.map((v, i) => {
-        let [x, y, w, h] = v.screen;
-        const left = W - width;
-        const top = slim
-          ? H * 0.275 - ((y + h * 0.5) * height) / 941
-          : height < H
-            ? (H - height) * 0.5
-            : Math.max(
-                H - height,
-                Math.min(0, H * 0.445 - ((y + h * 0.5) * height) / 941),
-              );
-        Object.assign(photos[i].style, {
-          width: px(width),
-          height: px(height),
-          left: px(left),
-          top: px(top),
-          transformOrigin:
-            ((x + w / 2) / 1672) * 100 + "% " + ((y + h / 2) / 941) * 100 + "%",
-        });
+      geometry = venues.map(({ screen: [x, y, w, h] }, i) => {
+        // Computed layout stays in unscaled CSS pixels even during a camera push.
+        const style = getComputedStyle(photos[i]);
+        const width = parseFloat(style.width);
+        const height = parseFloat(style.height);
         return {
           cw: (w * width) / 1672,
           ch: (h * height) / 941,
-          cx: left + ((x + w * 0.5) * width) / 1672,
-          cy: top + ((y + h * 0.5) * height) / 941,
+          cx: W - width + ((x + w / 2) * width) / 1672,
+          cy: parseFloat(style.top) + ((y + h / 2) * height) / 941,
         };
       });
       const diameter = 2.25 * Math.hypot(W, H);
@@ -223,8 +202,8 @@ export default function Reel({ onTry }) {
         : 1 - ease(t, 0.66, 0.925);
       const showType = ease(t, 0.215, 0.345) * (1 - ease(t, 0.635, 0.797));
       const textOpacity = old
-        ? 1 - ease(t, 0.03, 0.235)
-        : ease(t, 0.755, 0.945);
+        ? 1 - ease(t, 0.03, 0.19)
+        : ease(t, 0.84, 0.96);
       if (last !== current) {
         last = current;
         setActive(current);
@@ -236,8 +215,9 @@ export default function Reel({ onTry }) {
       }
       if (burst.dataset.key !== String(current)) {
         burst.dataset.key = String(current);
-        words.forEach((el) => {
-          el.textContent = venues[current].flash;
+        burst.dataset.venue = venues[current].id;
+        words.forEach((el, i) => {
+          el.textContent = venues[current].flash[i];
         });
       }
       const g = geometry[current],
@@ -259,8 +239,8 @@ export default function Reel({ onTry }) {
         const visible = i === current;
         el.style.visibility = visible ? "visible" : "hidden";
         if (!visible) return;
-        const shift = (isOut ? -cut : 1 - cut) * 0.2;
-        const spin = (isOut ? -1 : 1) * lift;
+        const shift = (isOut ? -cut : 1 - cut) * 0.075;
+        const spin = (isOut ? -1 : 1) * lift * (1 - 0.6 * showType);
         el.style.transform =
           "translate3d(" +
           px(x - 270 + shift * sw * 1.23) +
@@ -277,6 +257,7 @@ export default function Reel({ onTry }) {
           ")";
         el.style.opacity = 1;
         el.style.setProperty("--pop", lift);
+        el.style.setProperty("--spot", showType);
       });
       iris.style.visibility = apertureSize ? "visible" : "hidden";
       iris.style.transform =
@@ -292,7 +273,7 @@ export default function Reel({ onTry }) {
       if (showType)
         words.forEach((el, i) => {
           el.style.transform =
-            "translate3d(" + (i === 1 ? -1 : 1) * (t - 0.515) * 115 + "vw,0,0)";
+            "translate3d(" + (i === 1 ? -1 : 1) * (t - 0.515) * 14 + "vw,0,0)";
         });
       intro.style.opacity = textOpacity;
       intro.style.transform =
@@ -434,13 +415,22 @@ export default function Reel({ onTry }) {
   return (
     <section
       id="top"
+      tabIndex={-1}
       className="reel"
       ref={rail}
       aria-label="Explore indoor advertising"
     >
       <div className="stage">
         {venues.map((v, i) => (
-          <div className="still" key={v.id} aria-hidden="true">
+          <div
+            className="still"
+            key={v.id}
+            aria-hidden="true"
+            style={{
+              "--cx": (v.screen[0] + v.screen[2] / 2) / 1672,
+              "--cy": (v.screen[1] + v.screen[3] / 2) / 941,
+            }}
+          >
             <img
               alt=""
               className="photo"
@@ -453,12 +443,11 @@ export default function Reel({ onTry }) {
           </div>
         ))}
         <div className="shade" />
-        <div className="horizon" aria-hidden="true" />
         <div className="iris" aria-hidden="true" />
         <div className="burst" aria-hidden="true">
-          {[0, 1, 2].map((i) => (
+          {venues[0].flash.map((word, i) => (
             <span key={i} className="big-word">
-              Refuel
+              {word}
             </span>
           ))}
         </div>
@@ -566,7 +555,7 @@ export default function Reel({ onTry }) {
         <div className="hero-actions">
           <CampaignLink label="Run a campaign" />
           <a className="pill explore" href="#why">
-            Explore network
+            Explore venues <Arrow>↓</Arrow>
           </a>
         </div>
         <VenueNote
@@ -619,8 +608,10 @@ export default function Reel({ onTry }) {
                 onClick={() => go(i)}
                 aria-label={v.name + ", " + modes[i]}
               >
-                <Icon name={v.id} size={24} />
-                {v.name}
+                <div className="scene-label">
+                  {v.name}
+                  <small>{modes[i]}</small>
+                </div>
                 <i>
                   <b />
                 </i>

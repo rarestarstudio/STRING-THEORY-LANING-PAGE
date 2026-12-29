@@ -23,7 +23,7 @@
     color: #142b84;
   }
   .chapter-rail[data-active="0"],
-  .chapter-rail[data-active="6"] {
+  .chapter-rail[data-active="7"] {
     opacity: 0;
     visibility: hidden;
   }
@@ -106,8 +106,8 @@
 }
 .reveal-dessert span {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: 24px;
+  bottom: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -122,7 +122,6 @@
   color: #141519;
   border-radius: 30px;
   box-shadow: 0 5px 28px #0509123b;
-  translate: -50% -50%;
   opacity: 0;
   scale: 0.9;
   transition:
@@ -143,7 +142,7 @@
   opacity: 1;
   scale: 1;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
   .reveal-dessert:hover span {
     opacity: 1;
     scale: 1;
@@ -168,32 +167,6 @@
     to {
       clip-path: circle(144vmax at 99% 50%);
     }
-  }
-  .reveal-dessert span {
-    left: clamp(20%, calc((var(--mx, 0) - 0.06) * 245% + 7%), 80%);
-    top: clamp(10%, calc(var(--my, 0) * 120% + 50%), 90%);
-    transition:
-      left 0.23s ease-out,
-      top 0.23s ease-out,
-      opacity 0.27s,
-      scale 0.38s var(--glide);
-  }
-  .intertitle .scoop-poster .ad {
-    transform: perspective(1080px)
-      rotateY(calc((var(--mx, 0.22) - 0.22) * 26deg))
-      rotateX(calc(var(--my, 0) * -12deg));
-    transition: transform 0.42s var(--glide);
-  }
-  .intertitle .scoop-poster .ad:after {
-    background: linear-gradient(
-      110deg,
-      transparent 25%,
-      #fff3 48%,
-      transparent 67%
-    );
-    background-size: 240% 100%;
-    background-position: calc(55% + var(--mx, 0) * 95%) 0;
-    transition: background-position 0.5s var(--glide);
   }
   .intertitle[data-table="true"] .table-still {
     scale: 1.04;

@@ -118,6 +118,8 @@ function SampleRecord({ metric, day }) {
   const minute = (7 + day * 7 + metric * 5) % 60;
   return (
     <div
+      id="sample-record"
+      tabIndex={-1}
       className="record"
       onPointerMove={positionLight}
       onPointerLeave={settleLight}
@@ -225,6 +227,7 @@ export default function Report() {
     <section
       className="evidence"
       id="measurement"
+      tabIndex={-1}
       aria-labelledby="reporttitle"
     >
       <div className="wrap">
@@ -234,7 +237,7 @@ export default function Report() {
               Campaign reporting <span>Illustrative data</span>
             </div>
             <h2 id="reporttitle">
-              A week in numbers<span>.</span>
+              What happened after your ad ran<span>?</span>
             </h2>
           </div>
           <div className="week-meta">
@@ -266,7 +269,7 @@ export default function Report() {
           </div>
           <div className="chart-caption">
             <b>{m.label} by day</b>
-            <span>Select a day for details</span>
+            <span>Choose a day</span>
           </div>
           <div
             className="bars"
@@ -344,6 +347,9 @@ export default function Report() {
             ))}
           </div>
         </div>
+        <a className="record-jump" href="#sample-record">
+          See {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][visibleDay]}’s record <span aria-hidden="true">↓</span>
+        </a>
         <SampleRecord metric={metric} day={visibleDay} />
         <div className="report-credit">
           <p>

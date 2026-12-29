@@ -27,6 +27,8 @@ const css = [
   "finale",
   "preloader",
   "network",
+  "comparison",
+  "studio",
 ]
   .map((sheet) => fs.readFileSync("app/" + sheet + ".css", "utf8"))
   .join("\n")
@@ -54,4 +56,4 @@ const html =
   ";" +
   bundle.replace(/<\/script/gi, "<\\/script") +
   "</script></body></html>";
-fs.writeFileSync("String-Theory-Context.html", html);
+fs.writeFileSync(process.argv[2] || "String-Theory-Context.html", html);

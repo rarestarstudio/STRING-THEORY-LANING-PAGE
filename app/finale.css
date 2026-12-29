@@ -14,7 +14,7 @@ footer.finale {
 .finale .signature {
   position: relative;
   perspective: 90vw;
-  aspect-ratio: 1500/424;
+  aspect-ratio: 1524/432;
   transition: scale 0.55s var(--glide);
   scale: calc(1 - var(--load) * 0.045);
 }
@@ -29,12 +29,43 @@ footer.finale {
   opacity: 0;
   pointer-events: none;
 }
-.finale .launch-link {
-  position: relative;
+.finale .footer-actions {
   grid-column: 1 / -1;
+  width: 100%;
   display: flex;
   align-items: center;
-  justify-self: center;
+  justify-content: space-between;
+  gap: 22px;
+  border-bottom: 1px solid #ffffff50;
+  padding-bottom: clamp(24px, 3vw, 58px);
+  margin-bottom: clamp(-56px, -2.2vw, -12px);
+}
+.footer-index {
+  display: flex;
+  gap: clamp(16px, 2.25vw, 46px);
+  font: 600 clamp(14px, 1.12vw, 22px)/1.3 var(--display);
+}
+.footer-index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  position: relative;
+}
+.footer-index a:after {
+  content: "";
+  height: 1px;
+  background: currentColor;
+  position: absolute;
+  inset: auto 0 12% 0;
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale .28s var(--glide);
+}
+.footer-index a:is(:hover,:focus-visible):after { scale: 1; }
+.finale .launch-link {
+  position: relative;
+  display: flex;
+  align-items: center;
   gap: clamp(14px, 1.45vw, 32px);
   color: white;
   translate: 0 calc((1 - var(--reveal)) * 26px);
@@ -71,13 +102,6 @@ footer.finale {
   letter-spacing: -0.05em;
   line-height: 1.12;
   font-weight: 700;
-}
-.launch-scheme {
-  align-self: flex-start;
-  margin: 0.27em 0.14em 0 0;
-  font-size: 0.45em;
-  font-weight: 500;
-  letter-spacing: -0.015em;
 }
 .launch-host .arrow {
   margin-left: 0.28em;
@@ -203,22 +227,38 @@ footer.finale {
     }
   }
 }
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .finale .footer-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(16px, 4.5vw, 32px);
+    padding-bottom: 10px;
+    margin-bottom: -18px;
+  }
+  .footer-index {
+    width: 100%;
+    gap: 6px;
+    font-size: clamp(12px, 3.4vw, 17px);
+    justify-content: space-between;
+  }
+}
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   footer.finale {
     padding-top: clamp(50px, 8svh, 90px);
-    row-gap: clamp(42px, 7svh, 78px);
+    row-gap: clamp(32px, 4.7svh, 56px);
   }
   .finale .signature {
     width: 104%;
   }
   .launch-host {
-    font-size: clamp(17px, 5.5vw, 30px);
+    font-size: clamp(13px, 4.2vw, 30px);
   }
   .departure img {
     width: 72vw;
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .footer-index a:after { transition: none; }
   .finale .signature {
     scale: none;
   }

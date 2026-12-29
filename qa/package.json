@@ -2,7 +2,7 @@
   "name": "cinema-qa",
   "private": true,
   "scripts": {
-    "test": "node flow.cjs && node motion.cjs && node timing.cjs && node context.cjs && node story.cjs"
+    "test": "node flow.cjs && node motion.cjs && node timing.cjs && node context.cjs && node story.cjs && node finale.cjs && node editorial.cjs && node panels.cjs"
   },
   "devDependencies": {
     "playwright": "1.66.0",

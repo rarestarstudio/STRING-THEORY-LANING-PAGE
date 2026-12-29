@@ -4,6 +4,24 @@ import plates from "./second.json";
 import { url } from "./venues";
 import { Creative } from "./room";
 
+// Anchor the projection inside the panel. A separate aperture clips the
+// rendered layer even when a browser flattens the 3D transform while painting.
+const panels = Object.fromEntries(
+  Object.entries(plates).map(([id, { quad }]) => {
+    const cx = quad.reduce((sum, [x]) => sum + x / 4, 0);
+    const cy = quad.reduce((sum, [, y]) => sum + y / 4, 0);
+    const outline = quad.map(([x, y]) => x * 100 + "% " + y * 100 + "%");
+    return [
+      id,
+      {
+        origin: { left: cx * 100 + "%", top: cy * 100 + "%" },
+        local: quad.map(([x, y]) => [x - cx, y - cy]),
+        clipPath: "polygon(" + outline.join(",") + ")",
+      },
+    ];
+  }),
+);
+
 // Solve the four corner correspondences as a projective transform. Work in
 // photo space so the bezel remains intact even on the most oblique campus wall.
 function matrix(quad, w, h) {
@@ -39,11 +57,11 @@ function matrix(quad, w, h) {
       }
   }
   const [a, b, c, d, e, f, g, k] = rows.map((r) => r[8]);
-  return (
-    "matrix3d(" +
-    [a, d, 0, g, b, e, 0, k, 0, 0, 1, 0, c, f, 0, 1].join(",") +
-    ")"
-  );
+  // Normalizing the closest corner to w = 1 keeps even a flat rendering
+  // large enough to cover the aperture. Perspective division cancels it.
+  const minW = 1 + Math.min(0, 360 * g) + Math.min(0, 640 * k);
+  const values = [a, d, 0, g, b, e, 0, k, 0, 0, 1, 0, c, f, 0, 1];
+  return "matrix3d(" + values.map((v) => v / minW).join(",") + ")";
 }
 
 export function Perspective({
@@ -51,26 +69,26 @@ export function Perspective({
   creative,
   play,
   still = false,
+  loading = "lazy",
   className = "",
 }) {
   const frame = useRef(null);
   const screen = useRef(null);
   const plate = plates[venue.id];
+  const panel = panels[venue.id];
   useLayoutEffect(() => {
     const element = frame.current,
       ad = screen.current;
-    const place = () => {
-      ad.style.transform = matrix(
-        plate.quad,
-        element.clientWidth,
-        element.clientHeight,
-      );
+    const place = (w, h) => {
+      if (w && h) ad.style.transform = matrix(panel.local, w, h);
     };
-    const resize = new ResizeObserver(place);
+    const resize = new ResizeObserver(([{ contentRect }]) =>
+      place(contentRect.width, contentRect.height),
+    );
     resize.observe(element);
-    place();
+    place(element.clientWidth, element.clientHeight);
     return () => resize.disconnect();
-  }, [plate]);
+  }, [panel]);
   return (
     <div
       className={"room alternate " + className}
@@ -81,11 +99,14 @@ export function Perspective({
         <img
           src={url("/stills/second-" + venue.id + ".webp")}
           alt={plate.alt}
+          loading={loading}
           width={plate.width}
           height={plate.height}
         />
-        <div className="screen" ref={screen}>
-          <Creative creative={creative} play={play} still={still} />
+        <div className="aperture" style={{ clipPath: panel.clipPath }}>
+          <div className="screen" ref={screen} style={panel.origin}>
+            <Creative creative={creative} play={play} still={still} />
+          </div>
         </div>
       </div>
     </div>

@@ -12,8 +12,8 @@ export const venues = [
     accent: "In its element.",
     campaign: "After Hours",
     product: "Brownie sundae",
-    copy: "Put your ad on indoor screens in cafés, gyms, stores and campuses, right where people choose.",
-    flash: "Dessert",
+    copy: "Run ads on screens in cafés, gyms, supermarkets and campuses, right where people decide what to buy.",
+    flash: ["After", "Hours"],
     shade: "#2044eb",
   },
   {
@@ -29,7 +29,7 @@ export const venues = [
     campaign: "Refuel",
     product: "Protein shake",
     copy: "Show your protein shake in the gym as the weights go back on the rack.",
-    flash: "Refuel",
+    flash: ["RE:", "FUEL"],
     shade: "#29412f",
   },
   {
@@ -45,7 +45,7 @@ export const venues = [
     campaign: "Gold Press",
     product: "Cold-pressed oil",
     copy: "Show your cooking oil while shoppers are choosing between two bottles.",
-    flash: "Golden",
+    flash: ["Gold", "Press"],
     shade: "#823304",
   },
   {
@@ -61,7 +61,7 @@ export const venues = [
     campaign: "Off Clock",
     product: "The campus edit",
     copy: "Launch your streetwear on campus while friends make plans for the evening.",
-    flash: "Drop",
+    flash: ["Off", "Clock"],
     shade: "#2438be",
   },
 ];
@@ -97,7 +97,7 @@ const lines = [
   [
     "Coffee first. Pop-up next door.",
     "From the gym to the street.",
-    "Pick up a fresh tee on your way out.",
+    "Pick up a hoodie on your way out.",
     "Lecture over. Drop starts now.",
   ],
 ];

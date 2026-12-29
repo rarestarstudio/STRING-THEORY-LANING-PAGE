@@ -1,173 +1,132 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Icon } from "./shared";
-import { Arrow, Ad } from "./room";
-import { venues, url } from "./venues";
-import { ContextTest } from "./context";
+import { Arrow, Room } from "./room";
+import { Perspective } from "./perspective";
+import { venues, sample } from "./venues";
 import { motionAllowed } from "./gesture";
 
 const places = [
-  [3, "Campuses", "Between classes"],
-  [1, "Gyms", "After the last rep"],
-  [0, "Cafés", "Over coffee"],
-  [2, "Supermarkets", "At the shelf"],
+  ["Cafés", "Just before the bill.", Room],
+  ["Gyms", "After the last set.", Perspective],
+  ["Supermarkets", "Between two bottles.", Perspective],
+  ["Campuses", "Between classes.", Room],
 ];
 
 export function Network({ onTry }) {
   const row = useRef(null);
-  const [progress, setProgress] = useState(0);
-  const [compare, setCompare] = useState(false);
-  function updateProgress() {
+  const [active, setActive] = useState(0);
+  const [nearby, setNearby] = useState(false);
+
+  function updateActive() {
     const el = row.current;
-    if (!el || !el.clientWidth) return;
-    setProgress(
-      Math.max(
-        0,
-        Math.min(
-          1,
-          el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth),
-        ),
-      ),
-    );
+    const cards = Array.from(el.children);
+    const nearest = cards.reduce((best, card, index) => {
+      const distance = Math.abs(card.offsetLeft - el.scrollLeft);
+      const bestDistance = Math.abs(cards[best].offsetLeft - el.scrollLeft);
+      return distance < bestDistance ? index : best;
+    }, 0);
+    setActive(nearest);
   }
+
   useEffect(() => {
-    const observer = new ResizeObserver(updateProgress);
+    const observer = new ResizeObserver(updateActive);
     observer.observe(row.current);
-    return () => observer.disconnect();
+    // Preload the horizontally hidden angles once the visitor approaches
+    // the gallery. A jump straight to the supermarket should have a photo.
+    const warm = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNearby(true);
+      warm.disconnect();
+    }, { rootMargin: "75% 0px" });
+    warm.observe(row.current);
+    return () => {
+      observer.disconnect();
+      warm.disconnect();
+    };
   }, []);
-  function step(dir) {
+
+  function select(index) {
     const el = row.current;
-    const distance = el.children[1].offsetLeft - el.children[0].offsetLeft;
-    el.scrollBy({
-      left: dir * distance,
+    const card = el.children[index];
+    if (!card) return;
+    el.scrollTo({
+      left: card.offsetLeft,
       behavior: motionAllowed() ? "smooth" : "instant",
     });
   }
+
   return (
-    <section
-      id="why"
-      className="network"
-      tabIndex={-1}
-      aria-labelledby="network-title"
-    >
+    <section id="why" className="network" tabIndex={-1} aria-labelledby="network-title">
       <div className="network-head">
         <div>
           <div className="kicker">The network</div>
-          <h2 id="network-title">
-            Same ad.
-            <br />
-            <em>Different pull.</em>
-          </h2>
+          <h2 id="network-title">Where your<br />brand belongs.</h2>
         </div>
-        <div className="network-aside">
-          <p>What makes a protein shake more tempting? The last rep.</p>
-          <button
-            aria-expanded={compare}
-            aria-controls="compare-panel"
-            onClick={() => setCompare(!compare)}
-          >
-            {compare ? "Show all venues" : "Compare café and gym"}{" "}
-            <Arrow>{compare ? "←" : "→"}</Arrow>
-          </button>
-        </div>
-      </div>
-      <div hidden={compare}>
-        <div
-          className="network-row"
-          role="group"
-          aria-label="Preview an ad in a venue"
-          ref={row}
-          onScroll={updateProgress}
-        >
-          {places.map(([i, name, moment], slot) => (
-            <a
+        <div className="venue-index" role="group" aria-label="Jump to a placement">
+          {places.map(([name], i) => (
+            <button
+              type="button"
               key={name}
-              className="room-card"
-              href="#preview"
-              onClick={() => onTry(i, i)}
-              aria-label={
-                "Preview " + venues[i].campaign + " in " + name.toLowerCase()
-              }
+              aria-pressed={active === i}
+              aria-controls="venue-gallery"
+              onClick={() => select(i)}
             >
-              <div
-                className="place-photo"
-                style={{
-                  backgroundImage: "url(" + url("/stills/network.webp") + ")",
-                  backgroundPosition:
-                    (slot % 2) * 100 + "% " + Math.floor(slot / 2) * 100 + "%",
-                }}
-              />
-              <div>
-                <Icon name={venues[i].id} size={28} />
-                {name}
-              </div>
-              <span>
-                {moment} <Arrow />
-              </span>
-            </a>
+              {name}
+              <Arrow>→</Arrow>
+            </button>
           ))}
         </div>
-        <div className="network-controls">
-          <div className="network-progress">
-            <i style={{ transform: "translateX(" + progress * 300 + "%)" }} />
+        <div className="network-aside">
+          <p>Choose a photo to try your ad.</p>
+          <div className="network-controls" role="group" aria-label="Browse venues">
+            <button
+              type="button"
+              aria-label="Previous venues"
+              aria-controls="venue-gallery"
+              disabled={active === 0}
+              onClick={() => select(active - 1)}
+            >
+              <Arrow>←</Arrow>
+            </button>
+            <button
+              type="button"
+              aria-label="Next venues"
+              aria-controls="venue-gallery"
+              disabled={active === places.length - 1}
+              onClick={() => select(active + 1)}
+            >
+              <Arrow>→</Arrow>
+            </button>
           </div>
-          <button
-            aria-label="Previous venues"
-            disabled={progress < 0.005}
-            onClick={() => step(-1)}
-          >
-            <Arrow>←</Arrow>
-          </button>
-          <button
-            aria-label="Next venues"
-            disabled={progress > 0.995}
-            onClick={() => step(1)}
-          >
-            <Arrow>→</Arrow>
-          </button>
         </div>
       </div>
-      <div id="compare-panel" hidden={!compare}>
-        {compare && <ContextTest onTry={onTry} />}
-      </div>
-    </section>
-  );
-}
-
-export function Placements({ onTry, venue, expand }) {
-  return (
-    <div className="placements wrap">
-      <div>
-        <div className="kicker">Ad placements</div>
-        <h2>
-          Your ad,
-          <br />
-          <em>in place.</em>
-        </h2>
-        <p>Pick a sample to see it on screen, or try your own ad.</p>
-        <button className="pill explore" onClick={expand}>
-          <Icon name="upload" size={18} />
-          Preview your ad
-        </button>
-      </div>
-      <div className="lineup">
-        {venues.map((v, i) => (
-          <button
-            key={v.id}
-            data-active={i === venue}
-            onClick={() => onTry(i, i)}
-            aria-label={"Preview " + v.campaign + " in " + v.name}
-          >
-            <div className="print">
-              <Ad index={i} />
+      <div className="network-row" role="group" id="venue-gallery"
+        aria-label="Concept placements" ref={row} onScroll={updateActive}>
+        {places.map(([name, moment, Shot], i) => (
+          <a key={name} className="room-card" data-place={venues[i].id}
+            data-current={active === i}
+            href="#preview" onClick={() => onTry(i, i, Shot === Perspective)}
+            aria-label={name + ". " + moment + " Preview " + venues[i].campaign}>
+            <div className="place-photo" aria-hidden="true">
+              <Shot
+                venue={venues[i]}
+                creative={{ ...sample, index: i }}
+                loading={nearby ? "eager" : "lazy"}
+              />
             </div>
-            <span>
-              <Icon name={v.id} size={19} />
-              {v.name}
-            </span>
-          </button>
+            <div className="venue-caption">
+              <div><small>{name}</small><strong>{moment}</strong></div>
+              <Arrow />
+            </div>
+          </a>
         ))}
       </div>
-    </div>
+      <div className="network-credit">
+        Concept placements · Bengaluru
+        <span role="status" className="sr-only">
+          {places[active][0]}. {places[active][1]} {active + 1} of {places.length}.
+        </span>
+      </div>
+    </section>
   );
 }

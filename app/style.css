@@ -234,6 +234,7 @@ figcaption,
   color: white;
 }
 .stage {
+  container-type: size;
   position: sticky;
   touch-action: pan-y pinch-zoom;
   top: 0;
@@ -255,8 +256,18 @@ figcaption,
 header {
   position: absolute;
 }
+/* Crop in CSS on the first paint. The reel reads this same geometry when
+   the product moves, so hydration never repositions the café photograph. */
 .still {
-  inset: 0;
+  --photo-w: clamp(100cqw, 100cqh * 1672 / 941, 113cqw);
+  --photo-h: calc(var(--photo-w) * 941 / 1672);
+  --space: calc(100cqh - var(--photo-h));
+  width: var(--photo-w);
+  height: var(--photo-h);
+  right: 0;
+  top: calc(max(0px, var(--space) / 2) +
+    clamp(min(0px, var(--space)), 44.5cqh - var(--cy) * var(--photo-h), 0px));
+  transform-origin: calc(var(--cx) * 100%) calc(var(--cy) * 100%);
   pointer-events: none;
 }
 .still:not(:first-child),
@@ -302,32 +313,72 @@ header {
 .iris {
   border-radius: 50%;
 }
+/* At the cut the product leaves the portrait print. The two halves of the
+   campaign name belong to that print, so each has its own type treatment. */
 .burst {
-  inset: 0;
+  inset: 0 5.5%;
   pointer-events: none;
-  display: flex;
+  display: grid;
+  grid-template-columns: 34% 34%;
   align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  line-height: 0.81;
-  font-size: clamp(150px, min(27vw, 34vh), 600px);
-  font-weight: 700;
-  letter-spacing: -0.084em;
-  text-transform: uppercase;
+  justify-content: space-between;
+  color: #fff9e9;
+  text-align: center;
+  font: 700 min(12vw, 22svh)/.9 Manrope, sans-serif;
+  letter-spacing: -.075em;
 }
-.big-word:first-child,
-.big-word:last-child {
-  color: transparent;
-  -webkit-text-stroke: 1px #ffffff5c;
+.burst:is([data-venue="cafe"], [data-venue="market"]) .big-word:last-child {
+  font: italic 400 1.20em/.84 Editorial, Georgia, serif;
+  letter-spacing: -.06em;
+}
+.burst[data-venue="gym"] {
+  color: #e1fa63;
+  font-style: italic;
+  font-size: min(12.5vw, 23svh);
+  letter-spacing: -.085em;
+}
+.burst[data-venue="gym"] .big-word:first-child {
+  text-align: right;
+  padding-right: .3em;
+}
+.burst[data-venue="campus"] {
+  font-family: var(--display);
+  font-size: min(11.3vw, 21svh);
+  font-weight: 800;
+}
+@media (max-aspect-ratio: 6/5) {
+  .stage .burst {
+    inset: 14% 0 17%;
+    display: flex;
+    flex-direction: column;
+    font-size: min(26vw, 14svh);
+  }
+  .stage .burst .big-word:first-child {
+    padding-right: 0;
+    text-align: center;
+  }
 }
 .flying {
   width: 540px;
   height: 960px;
   transform-origin: center;
-  box-shadow: 0 0 35px #3971ff12;
 }
 .flying .ad {
-  box-shadow: 0 55px 95px rgba(0, 0, 0, calc(var(--pop) * 0.29));
+  overflow: visible;
+}
+.flying .ad-print {
+  box-shadow: 0 55px 95px rgba(0, 0, 0, calc(var(--pop) * .29));
+}
+.flying .ad-print,
+.flying .ad:after {
+  opacity: max(0, 1 - var(--spot) * 1.55);
+}
+.flying .cutout {
+  scale: calc(1 + var(--spot) * var(--zoom, .7));
+  translate: 0 calc(var(--spot) * var(--lift, -20%));
+}
+@media (max-aspect-ratio: 6/5) {
+  .stage .flying .cutout { scale: calc(1 + var(--spot) * .31); }
 }
 header,
 .timeline {
@@ -548,11 +599,17 @@ h1 em {
 }
 .ad {
   container-type: inline-size;
-  background: #193dea;
+  --stock: #193dea;
   color: #fff9e9;
   height: 100%;
   width: 100%;
   text-align: center;
+}
+.ad-print {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--stock);
 }
 .ad:after,
 .screen:after {
@@ -608,7 +665,7 @@ h1 em {
   text-transform: uppercase;
 }
 .gym {
-  background: #d6f342;
+  --stock: #d6f342;
   color: #111c27;
 }
 .gym .ad-type {
@@ -623,12 +680,14 @@ h1 em {
   left: -19%;
 }
 .gym .cutout {
-  top: 23%;
-  width: 111%;
-  left: -6%;
+  --zoom: .58;
+  --lift: -5%;
+  top: 24%;
+  width: 108%;
+  left: -4%;
 }
 .market {
-  background: #fae7b3;
+  --stock: #fae7b3;
   color: #194120;
 }
 .market .disc {
@@ -640,12 +699,17 @@ h1 em {
   top: 7%;
 }
 .market .cutout {
-  top: 31%;
-  width: 104%;
+  --zoom: .8;
+  --lift: -16%;
+  top: 32%;
+  width: 100%;
+  height: 54%;
+  left: 0;
+  object-fit: contain;
   transform: rotate(calc(-10deg + var(--pop, 0) * 15deg));
 }
 .campus {
-  background: #c2d5fb;
+  --stock: #c2d5fb;
   color: #121824;
 }
 .campus .ad-type {
@@ -659,9 +723,11 @@ h1 em {
   left: 6%;
 }
 .campus .cutout {
-  width: 100%;
-  top: 31%;
-  transform: rotate(calc(9deg + var(--pop, 0) * -18deg));
+  --lift: -16%;
+  width: 91%;
+  left: 4.5%;
+  top: 33%;
+  transform: rotate(calc(5deg + var(--pop, 0) * -10deg));
 }
 .intro-copy {
   bottom: calc(38% + 14px);
@@ -685,6 +751,8 @@ h1 em {
   width: 95%;
 }
 .cafe .cutout {
+  width: 90%;
+  left: 5%;
   top: 35%;
 }
 nav {
@@ -792,26 +860,6 @@ nav {
   overflow-wrap: anywhere;
   letter-spacing: -0.06em;
   line-height: 1;
-}
-.brand-orbit {
-  position: absolute;
-  inset: 57% 0 0;
-}
-.brand-orbit i {
-  position: absolute;
-  width: 74%;
-  aspect-ratio: 1;
-  left: 13%;
-  top: 0;
-  border-radius: 50%;
-  border: 4cqw solid var(--accent);
-}
-.brand-orbit i:nth-child(2) {
-  top: 18%;
-}
-.brand-orbit i:nth-child(3) {
-  top: 36%;
-  background: var(--accent);
 }
 footer {
   display: flex;
@@ -975,6 +1023,8 @@ footer span {
     background: #090a0c;
   }
   .still {
+    --photo-w: clamp(160cqw, 99cqh, 210cqw);
+    top: calc(27.5cqh - var(--cy) * var(--photo-h));
     mask-image: linear-gradient(
       0deg,
       transparent 1%,
@@ -1076,9 +1126,6 @@ footer span {
   }
   .timeline {
     bottom: calc(5.6svh + env(safe-area-inset-bottom) * 0.3);
-  }
-  .burst {
-    font-size: 36vw;
   }
 }
 @media (max-height: 720px) and (orientation: portrait) {

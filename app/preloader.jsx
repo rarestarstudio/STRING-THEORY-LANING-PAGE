@@ -9,8 +9,8 @@ export function Preloader() {
       >
         <img
           src={url("/brand/wordmark-outline.svg")}
-          width="1500"
-          height="424"
+          width="1524"
+          height="432"
           alt=""
         />
         <div className="intro-loader-mask">

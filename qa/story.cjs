@@ -34,8 +34,7 @@ const assert = require("node:assert/strict");
       await p.locator('.intertitle[data-table="true"]').waitFor();
       await p.locator(".reveal-dessert").click();
       await p.locator('.intertitle[data-table="false"]').waitFor();
-      await visit("#why");
-      await p.locator(".network-aside button").click();
+      await visit("#comparison");
       await visit(".compare");
       await p.waitForFunction(
         () => document.querySelector(".fader input").value === "100",
@@ -46,9 +45,8 @@ const assert = require("node:assert/strict");
         "cafe",
       );
       await visit("#preview");
-      await p.locator(".lineup button").first().click();
-      await p.locator(".exit-studio").click();
-      await p.locator(".placements button.pill").click();
+      await p.locator("#brand-text").fill("Local Coffee");
+      await p.locator(".preview-figure .brand-art strong").getByText("Local Coffee").waitFor();
       const monitor = p.locator(".monitor");
       const camera = monitor.locator(".camera-switch");
       for (let i = 0; i < 4; i++) {
@@ -93,10 +91,14 @@ const assert = require("node:assert/strict");
       }
       await monitor.locator(".expand").click();
       const theater = p.locator(".theater");
-      await theater.locator(".camera-switch").click();
-      await theater.locator(".alternate").waitFor();
+      const theaterCamera = theater.locator(".camera-switch");
+      const nextAngle = (await theaterCamera.getAttribute("aria-pressed")) !== "true";
+      await theaterCamera.click();
+      assert.equal(await theaterCamera.getAttribute("aria-pressed"), String(nextAngle));
+      assert.equal(await theater.locator(".alternate").count(), Number(nextAngle));
       await p.keyboard.press("Escape");
-      await p.locator(".monitor .alternate").waitFor();
+      assert.equal(await camera.getAttribute("aria-pressed"), String(nextAngle));
+      assert.equal(await monitor.locator(".alternate").count(), Number(nextAngle));
       await visit("footer");
       await p
         .locator(".signature img")
@@ -109,7 +111,7 @@ const assert = require("node:assert/strict");
       assert.deepEqual(errors, []);
       console.log(
         width,
-        "— checked both story frames, context reveal, all eight ad placements, theater sync and signature",
+        "checked both story frames, context reveal, all eight ad placements, theater sync and signature",
       );
       await p.close();
     }
