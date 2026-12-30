@@ -153,7 +153,7 @@ const { chromium } = require("playwright");
             .map((el) => el.getAttribute("href")),
         );
       assert.equal(links.length, 9);
-      assert(links.every((h) => h === "https://book.stringtheoryads.in/"));
+      assert(links.every((h) => h === require("../app/portal-routes.mjs").PORTAL.booking));
       if (width === 390) {
         await page.locator(".mobile-nav").click();
         await page.locator('.navmenu a[href="#how"]').click();

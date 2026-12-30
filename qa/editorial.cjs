@@ -3,7 +3,7 @@ const playwright = require("playwright");
 
 const engine = process.env.TEST_BROWSER || "chromium";
 const url = process.env.TEST_URL || "http://127.0.0.1:3000";
-const booking = "https://book.stringtheoryads.in/";
+const booking = new URL(require("../app/portal-routes.mjs").PORTAL.booking, url).href;
 
 async function check(browser, width, height) {
   const page = await browser.newPage({
@@ -99,7 +99,7 @@ async function check(browser, width, height) {
     await page.locator('.footer-index a[href="#' + id + '"]').click();
     await page.waitForURL("**/#" + id);
   }
-  const actions = page.locator(".signature,.launch-link,.pill[href^=https]");
+  const actions = page.locator(".signature,.launch-link,.pill[href=\"" + require("../app/portal-routes.mjs").PORTAL.booking + "\"]");
   assert(await actions.count() >= 7);
   assert(await actions.evaluateAll((els, host) =>
     els.every((el) => el.href === host && el.referrerPolicy === "no-referrer"), booking));

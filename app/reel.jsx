@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { CampaignLink, BOOK_URL } from "./shared";
+import { CampaignLink, LOGIN_URL } from "./shared";
 import { Ad, Arrow, Logo } from "./room";
 import { GuideLinks } from "./guide-links";
 import { venues, url } from "./venues";
@@ -501,6 +501,7 @@ export default function Reel({ onTry }) {
             <button type="button" className="menu-link" aria-haspopup="dialog" onClick={() => menu.current.showModal()}>Menu</button>
           </nav>
           <div className="account">
+            <a className="login" href={LOGIN_URL} referrerPolicy="no-referrer">Log in</a>
             <CampaignLink variant="nav-cta" label="Book a campaign" />
           </div>
           <button
@@ -545,7 +546,7 @@ export default function Reel({ onTry }) {
             Reporting <Arrow />
           </a>
           <GuideLinks />
-          <a href={BOOK_URL + "signin"}>
+          <a href={LOGIN_URL} referrerPolicy="no-referrer" onClick={() => menu.current.close()}>
             Log in <Arrow />
           </a>
           <CampaignLink

@@ -1,5 +1,7 @@
 import { Arrow } from "./room";
-export const BOOK_URL = "https://book.stringtheoryads.in/";
+import { PORTAL } from "./portal-routes.mjs";
+export const BOOK_URL = PORTAL.booking;
+export const LOGIN_URL = PORTAL.login;
 export function CampaignLink({
   variant = "blue",
   label = "Book a campaign",

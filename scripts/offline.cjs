@@ -51,7 +51,12 @@ const bundle = esbuild.buildSync({
   write: false,
   minify: true,
   jsx: "automatic",
-  define: { "process.env.NODE_ENV": '"production"' },
+  define: {
+    "process.env.NODE_ENV": '"production"',
+    "process.env.NEXT_PUBLIC_BOOKING_ENABLED": JSON.stringify(process.env.NEXT_PUBLIC_BOOKING_ENABLED || ""),
+    "process.env.NEXT_PUBLIC_BOOKING_ORIGIN": JSON.stringify(process.env.NEXT_PUBLIC_BOOKING_ORIGIN || ""),
+    "process.env.NEXT_PUBLIC_BOOKING_OFFLINE": '"true"',
+  },
 }).outputFiles[0].text;
 const html =
   '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>String Theory | Digital Ambient Media</title><link rel="icon" href="' +

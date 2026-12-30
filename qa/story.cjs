@@ -29,7 +29,7 @@ const assert = require("node:assert/strict");
             el.scrollIntoView({ block: "center", behavior: "instant" }),
           );
       assert.equal(await p.locator(".intertitle").count(), 0);
-      assert.equal(await p.locator(".terrace a").getAttribute("href"), "https://book.stringtheoryads.in/");
+      assert.equal(await p.locator(".terrace a").getAttribute("href"), require("../app/portal-routes.mjs").PORTAL.booking);
       await visit("#why");
       const slides = p.locator(".network-row");
       assert(await slides.evaluate(el=>Math.abs(el.scrollWidth - el.clientWidth * 4) <= 3));

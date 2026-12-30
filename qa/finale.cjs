@@ -6,8 +6,9 @@ const assert = require("node:assert/strict");
     executablePath: process.env.CHROMIUM_PATH || undefined,
   });
   try {
-    const host = "https://book.stringtheoryads.in/";
+    const { PORTAL } = require("../app/portal-routes.mjs");
     const url = process.env.TEST_URL || "http://127.0.0.1:3000";
+    const host = new URL(PORTAL.booking, url).href;
     for (const [width, height] of [[1586, 992], [390, 844], [320, 568], [568, 320], [768, 1024]]) {
       const page = await browser.newPage({
         viewport: { width, height },
@@ -16,7 +17,7 @@ const assert = require("node:assert/strict");
       const errors = [];
       const navigations = [];
       page.on("pageerror", (err) => errors.push(err.message));
-      await page.route(host + "**", (route) => {
+      if (PORTAL.enabled) await page.route(host + "**", (route) => {
         navigations.push(route.request().url());
         return route.fulfill({ body: "Booking test" });
       });
@@ -33,7 +34,7 @@ const assert = require("node:assert/strict");
       assert.equal(await footer.locator("h2").textContent(), "Put your ad in its element.");
       const links = footer.locator(".footer-index a, .close-copy a");
       assert.deepEqual(await links.evaluateAll((els) => els.map((el) => el.getAttribute("href"))),
-        ["#why", "#preview", "#how", "#measurement", host, host]);
+        ["#why", "#preview", "#how", "#measurement", PORTAL.booking, PORTAL.booking]);
       const layout = await footer.evaluate((el) => {
         const box = (selector) => el.querySelector(selector).getBoundingClientRect();
         const hero = el.getBoundingClientRect();
@@ -63,7 +64,7 @@ const assert = require("node:assert/strict");
       await page.waitForFunction(() => scrollY < 2);
       await footer.locator(width === 390 ? ".close-copy .pill" : ".launch-link").click();
       await page.waitForURL(host, { timeout: 6000 });
-      assert.deepEqual(navigations, [host]);
+      assert.deepEqual(navigations, PORTAL.enabled ? [host] : []);
       assert.deepEqual(errors, []);
       console.log(width, "footer placement, groups, scroll safety, back to top and direct booking passed");
       await page.close();
