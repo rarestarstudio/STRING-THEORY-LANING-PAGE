@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { CampaignLink, BOOK_URL } from "./shared";
-import { Ad, Arrow, Logo, aperture } from "./room";
+import { Ad, Arrow, Logo } from "./room";
 import { GuideLinks } from "./guide-links";
 import { venues, url } from "./venues";
 const clamp = (n) => Math.max(0, Math.min(1, n));
@@ -18,6 +18,11 @@ const modes = [
   "Between classes",
 ];
 const NUM = venues.length - 1;
+// Both daylight diptychs share one aperture in each 1254 × 627 frame.
+// The same normalized coordinates drive the physical TV and animated ad.
+const tv = { left: 668 / 1254, top: 98 / 627, width: 184 / 1254, height: 299 / 627 };
+const windowBox = Object.fromEntries(Object.entries(tv).map(([k,v]) => [k, v * 100 + "%"]));
+const centerX = tv.left + tv.width / 2, centerY = tv.top + tv.height / 2;
 
 const notes = [
   [
@@ -144,16 +149,16 @@ export default function Reel({ onTry }) {
       const bounds = host.getBoundingClientRect();
       origin = window.scrollY + bounds.top;
       limit = Math.max(1, bounds.height - H);
-      geometry = venues.map(({ screen: [x, y, w, h] }, i) => {
+      geometry = photos.map((photo) => {
         // Computed layout stays in unscaled CSS pixels even during a camera push.
-        const style = getComputedStyle(photos[i]);
+        const style = getComputedStyle(photo);
         const width = parseFloat(style.width);
         const height = parseFloat(style.height);
         return {
-          cw: (w * width) / 1672,
-          ch: (h * height) / 941,
-          cx: W - width + ((x + w / 2) * width) / 1672,
-          cy: parseFloat(style.top) + ((y + h / 2) * height) / 941,
+          cw: tv.width * width,
+          ch: tv.height * height,
+          cx: parseFloat(style.left) + centerX * width,
+          cy: parseFloat(style.top) + centerY * height,
         };
       });
       const diameter = 2.25 * Math.hypot(W, H);
@@ -181,7 +186,8 @@ export default function Reel({ onTry }) {
       }
       lastFrame = now || 0;
       progress = p;
-      stage.dataset.inside = String(cafeChosen || p > 0.045 || !paused);
+      const inside = cafeChosen || p > .022 || !paused;
+      stage.dataset.inside = String(inside);
       if (mq.matches) p = Math.round(p);
       if (
         p >= NUM &&
@@ -224,7 +230,7 @@ export default function Reel({ onTry }) {
         });
       }
       const g = geometry[current],
-        z = 1 + 0.085 * ease(dist, 0, 0.44);
+        z = 1 + 0.04 * ease(dist, 0, 0.44);
       photos[current].style.transform = "scale(" + z + ")";
       const x = mix(g.cx, W * 0.5, lift),
         y = mix(g.cy, H * 0.495, lift);
@@ -314,12 +320,13 @@ export default function Reel({ onTry }) {
       const start = performance.now(),
         initial = progress;
       if (mq.matches || Math.abs(initial - i) > 1.1) {
-        seek(i);
-        draw();
+        const land = () => { seek(i); draw(); };
+        if (!mq.matches && document.startViewTransition) document.startViewTransition(land);
+        else land();
         return;
       }
       function frame(now) {
-        const f = clamp((now - start) / 870);
+        const f = clamp((now - start) / 1280);
         seek(mix(initial, i, ease(f)));
         if (f < 1) player = requestAnimationFrame(frame);
       }
@@ -336,7 +343,7 @@ export default function Reel({ onTry }) {
       const start = performance.now(),
         initial = progress > 2.98 ? 0 : progress;
       function play(now) {
-        const pos = initial + Math.max(0, (now - start - 520) / 4000);
+        const pos = initial + Math.max(0, (now - start - 720) / 5000);
         seek(pos);
         if (pos < NUM && !paused) player = requestAnimationFrame(play);
         else stop();
@@ -431,18 +438,16 @@ export default function Reel({ onTry }) {
             className="still"
             key={v.id}
             aria-hidden="true"
-            style={{
-              "--cx": (v.screen[0] + v.screen[2] / 2) / 1672,
-              "--cy": (v.screen[1] + v.screen[3] / 2) / 941,
-            }}
+            style={{ "--cx": centerX, "--cy": centerY }}
           >
             <img
               alt=""
               className="photo"
-              src={url("/stills/" + v.id + ".webp")}
-              fetchPriority={i === 0 ? "high" : "auto"}
+              src={url(i < 2 ? "/stills/day-cafe-gym.webp" : "/stills/day-market-campus.webp")}
+              fetchPriority={i < 2 ? "auto" : "low"}
+              style={{ top: i % 2 ? "-100%" : "0" }}
             />
-            <div className="screen dock" style={aperture(v.screen)}>
+            <div className="screen dock" style={windowBox}>
               <Ad index={i} />
             </div>
           </div>
@@ -551,6 +556,7 @@ export default function Reel({ onTry }) {
         </dialog>
         <div className="hero-group">
           <div className="intro-copy">
+            <div className="day-location">{venues[active].name}</div>
             <div className="sr-only">Digital ambient media network</div>
             <div aria-live="polite" aria-atomic="true">
               {venues.map((v, i) => (

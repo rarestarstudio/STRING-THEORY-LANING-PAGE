@@ -37,7 +37,8 @@ async function run(browser, width, height) {
     await p.keyboard.press("Escape");
     await p.locator(".navmenu").waitFor({state:"hidden"});
     assert(await p.locator("header .menu-link").evaluate(el => el === document.activeElement));
-    await p.locator("#guides a").first().click();
+    await p.locator("header .menu-link").click();
+    await p.locator(".navmenu .guide-links a").first().click();
   }
   for (const [i, route] of routes.entries()) {
     if (i) await p.locator('.guide-links a[href="' + route + '"]').click();

@@ -2,10 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Reel from "./reel";
-import { Directory } from "./guide-links";
 import { flyPoster, viewSwipe } from "./gesture";
 import { SectionNavigation } from "./chapters";
-import { Dessert } from "./dessert";
 import { Perspective } from "./perspective";
 import { Network } from "./network";
 import { ContextTest } from "./context";
@@ -14,7 +12,7 @@ import Walkthrough from "./walkthrough";
 import Report from "./report";
 import { CampaignLink, Icon } from "./shared";
 import { Room, Ad, Arrow, Logo } from "./room";
-import { sample, venues, copyIdea } from "./venues";
+import { sample, venues, copyIdea, url } from "./venues";
 
 function checkMedia(kind, url) {
   return new Promise((resolve, reject) => {
@@ -290,7 +288,6 @@ export default function Experience() {
       <main>
         <Reel onTry={showPlacement} />
         <ContextTest onTry={showPlacement} />
-        <Dessert />
         <Network onTry={showPlacement} />
         <section
           id="preview"
@@ -570,7 +567,14 @@ export default function Experience() {
           alternate={alternate}
         />
         <Report />
-        <Directory />
+        <section className="terrace" id="campaign" aria-labelledby="campaign-title">
+          <img src={url("/stills/day-terrace.webp")} width="1881" height="836"
+            loading="lazy" alt="A student in a cobalt hoodie walking into the afternoon sun." />
+          <div>
+            <h2 id="campaign-title">Where will they<br /><em>see your ad?</em></h2>
+            <CampaignLink />
+          </div>
+        </section>
       </main>
       <Finale />
     </>

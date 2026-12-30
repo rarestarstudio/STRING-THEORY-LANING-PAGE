@@ -21,7 +21,7 @@ export function SectionNavigation() {
       if (
         !destination ||
         !a.closest(
-          ".to-lab,.see-steps,.toplink,.footer-index,.signature,.explore,.stage header,.room-card,.story-links",
+          ".to-lab,.see-steps,.toplink,.footer-index,.signature,.explore,.stage header,.room-card",
         )
       )
         return;

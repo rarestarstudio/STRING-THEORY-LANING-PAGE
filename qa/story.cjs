@@ -28,12 +28,21 @@ const assert = require("node:assert/strict");
           .evaluate((el) =>
             el.scrollIntoView({ block: "center", behavior: "instant" }),
           );
-      await visit(".intertitle");
-      await p.locator('.intertitle[data-table="false"]').waitFor();
-      await p.locator(".story-links button").click();
-      await p.locator('.intertitle[data-table="true"]').waitFor();
-      await p.locator(".reveal-dessert").click();
-      await p.locator('.intertitle[data-table="false"]').waitFor();
+      assert.equal(await p.locator(".intertitle").count(), 0);
+      assert.equal(await p.locator(".terrace a").getAttribute("href"), "https://book.stringtheoryads.in/");
+      await visit("#why");
+      const slides = p.locator(".network-row");
+      assert(await slides.evaluate(el=>Math.abs(el.scrollWidth - el.clientWidth * 4) <= 3));
+      await p.locator(".room-card").first().focus();
+      for (let i=1; i<=3; i++) {
+        await p.keyboard.press("ArrowRight");
+        await p.waitForFunction(index=>{
+          const gallery = document.querySelector(".network-row");
+          return Math.abs(gallery.scrollLeft - gallery.clientWidth * index) < 2 &&
+            gallery.children[index].dataset.current === "true";
+        }, i);
+        assert.equal(await p.locator(".room-card").nth(i).getAttribute("data-current"),"true");
+      }
       await visit("#comparison");
       await visit(".compare");
       await p.waitForFunction(
@@ -113,7 +122,7 @@ const assert = require("node:assert/strict");
       assert.deepEqual(errors, []);
       console.log(
         width,
-        "checked both story frames, context reveal, all eight ad placements, theater sync and signature",
+        "checked all four gallery stops and campaign CTA, context reveal, all eight ad placements, theater sync and signature",
       );
       await p.close();
     }

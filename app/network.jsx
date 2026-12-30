@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Ad, Arrow, Room } from "./room";
+import { Arrow, Room } from "./room";
 import { Perspective } from "./perspective";
 import { venues, sample } from "./venues";
 import { motionAllowed } from "./gesture";
@@ -14,12 +14,13 @@ const places = [
 
 export function Network({ onTry }) {
   const row = useRef(null);
+  const drag = useRef(null);
   const [active, setActive] = useState(0);
   const [nearby, setNearby] = useState(false);
 
   function updateActive() {
     const el = row.current;
-    // The same four stops pan a wide panorama or a phone carousel.
+    // Each stop fills the scroll port, including at fractional browser zoom.
     const travel = el.scrollWidth - el.clientWidth;
     if (!travel) return;
     const position = Math.max(0, Math.min(1, el.scrollLeft / travel));
@@ -27,7 +28,11 @@ export function Network({ onTry }) {
   }
 
   useEffect(() => {
-    const observer = new ResizeObserver(updateActive);
+    const observer = new ResizeObserver(() => {
+      const el = row.current;
+      const slide = el.querySelector('[data-current="true"]');
+      if (slide) el.scrollLeft = slide.offsetLeft;
+    });
     observer.observe(row.current);
     // Preload the horizontally hidden angles once the visitor approaches
     // the gallery. A jump straight to the supermarket should have a photo.
@@ -47,9 +52,19 @@ export function Network({ onTry }) {
     const el = row.current;
     if (!places[index]) return;
     el.scrollTo({
-      left: (el.scrollWidth - el.clientWidth) * index / (places.length - 1),
+      left: el.children[index].offsetLeft,
       behavior: motionAllowed() ? "smooth" : "instant",
     });
+  }
+
+  function navigate(e) {
+    const target = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: places.length - 1 }[e.key];
+    if (target == null) return;
+    e.preventDefault();
+    const index = Math.max(0, Math.min(target, places.length - 1));
+    select(index);
+    const group = e.target.closest(".venue-index") || row.current;
+    group.children[index].focus({preventScroll:true});
   }
 
   return (
@@ -58,7 +73,7 @@ export function Network({ onTry }) {
         <div>
           <h2 id="network-title">Where people are.</h2>
         </div>
-        <div className="venue-index" role="group" aria-label="Jump to a placement">
+        <div className="venue-index" onKeyDown={navigate} role="group" aria-label="Jump to a placement">
           {places.map(([name], i) => (
             <button
               type="button"
@@ -96,14 +111,36 @@ export function Network({ onTry }) {
         </div>
       </div>
       <div className="network-row" role="group" id="venue-gallery"
+        onKeyDown={navigate}
+        onDragStart={e => e.preventDefault()}
+        onPointerDown={e => {
+          drag.current = null;
+          if (e.pointerType === "mouse" && e.button === 0)
+            drag.current = { x: e.clientX, id: e.pointerId, moved: false };
+        }}
+        onPointerMove={e => {
+          const d = drag.current;
+          if (!d || !e.buttons || d.id !== e.pointerId || Math.abs(d.x - e.clientX) < 8) return;
+          d.moved = true;
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerUp={e => {
+          const d = drag.current;
+          if (d?.moved && d.id === e.pointerId && Math.abs(d.x - e.clientX) > 36)
+            select(active + Math.sign(d.x - e.clientX));
+        }}
+        onPointerCancel={() => { drag.current = null; }}
+        onClickCapture={e => {
+          if (drag.current?.moved && e.detail) { e.preventDefault(); e.stopPropagation(); }
+          drag.current = null;
+        }}
         aria-label="Concept placements" ref={row} onScroll={updateActive}>
         {places.map(([name, moment, Shot], i) => (
           <a key={name} className="room-card" data-place={venues[i].id}
-            data-current={active === i}
+            data-current={active === i} tabIndex={active === i ? 0 : -1}
             href="#preview" onClick={() => onTry(i, i, Shot === Perspective)}
             aria-label={name + ". " + moment + " Preview " + venues[i].campaign}>
             <div className="place-photo" aria-hidden="true">
-              <div className="facade-screen screen"><Ad index={i} /></div>
               <Shot
                 venue={venues[i]}
                 creative={{ ...sample, index: i }}
@@ -111,8 +148,12 @@ export function Network({ onTry }) {
               />
             </div>
             <div className="venue-caption">
-              <div><small>{name}</small><strong>{moment}</strong></div>
-              <Arrow />
+              <div>
+                <small>0{i + 1} / 04 · {name}</small>
+                <strong>{moment}</strong>
+                <p>{["Offer a sundae while friends are still at the table.", "Show a cold shake on the way to the locker room.", "Put a recipe beside the oil it calls for.", "Point students to a pop-up near the canteen."][i]}</p>
+                <span>Try this venue <Arrow /></span>
+              </div>
             </div>
           </a>
         ))}

@@ -1,0 +1,169 @@
+/* Fixed registration across the four sunlight frames. */
+#top .stage { background: #f8e9d5; }
+#top .still {
+  width: 100cqw; height: clamp(50cqw,100cqh,65cqw);
+  top: min(0px, calc(46cqh - var(--cy) * 50cqw)); right: 0;
+  mask-image: none; overflow: hidden;
+}
+#top .still .photo { position: absolute; width: 100%; height: 200%; object-fit: fill; }
+#top .shade { background: linear-gradient(0deg,#10192cdd,transparent 20%); }
+#top .prologue { transition-duration: .72s; }
+#top .day-location { display: none; }
+#top .stage[data-inside=true]:not([data-cut=true]) :is(header,.hero-group) {
+  color: #081e39; text-shadow: none;
+}
+#top .stage[data-inside=true]:not([data-cut=true]) .intro-copy,
+#top .stage[data-inside=true]:not([data-cut=true]) .message p,
+#top .stage[data-inside=true]:not([data-cut=true]) .hero-actions .explore,
+#top .stage[data-inside=true]:not([data-cut=true]) header nav > * {
+  color: #081e39; text-shadow: none;
+}
+#top .stage[data-inside=true]:not([data-cut=true]) .day-location {
+  display: block; font: 600 15px/1.4 var(--display); margin-bottom: 1.1em;
+}
+#top .stage[data-inside=true] .hero-group { top: 46%; }
+#top .stage[data-inside=true] header .nav-cta { background: #092347; color: white; border-color: transparent; }
+#top .stage[data-inside=true] header .nav-cta:hover { background: var(--blue); }
+#top .stage[data-inside=true]:not([data-cut=true]) header .mark { filter: brightness(.12); }
+#top .stage[data-inside=true]:not([data-cut=true]) header .mobile-nav span { background: #061d3c; }
+#top .stage[data-inside=true] .timeline { color: white; }
+#top .stage[data-inside=true] .track button { color: white; }
+#top .hero-group, #top header, #top .prologue, #top header .mark { transition: color .32s, filter .32s, opacity .65s, visibility .65s; }
+#top .stage[data-inside=true]:not([data-cut=true]) :is(header,.hero-group) :focus-visible { outline-color: #0a337a; }
+@media (min-aspect-ratio: 11/10) and (max-aspect-ratio: 3/2) {
+  #top .still { width: 105cqw; height: 100cqh; }
+  #top .stage[data-inside=true] .message h1 { font-size: min(5.1vw,8svh); }
+}
+@media (max-aspect-ratio: 11/10) {
+  #top .still { width: clamp(140cqw,105cqh,195cqw); height: 54cqh; top: 6cqh; }
+  #top .shade { background: linear-gradient(transparent 40%,#fcf3e5 57%); }
+  #top .stage { background: #fcf3e5; }
+  #top .stage[data-inside=true] .hero-group { top: 53%; }
+  #top .stage[data-inside=true] .day-location { display: none !important; }
+  #top .stage[data-inside=true]:not([data-cut=true]) .timeline { text-shadow: none; border-color: #172b4733; }
+  #top .stage[data-inside=true]:not([data-cut=true]) .timeline :is(.play,.playicon,.track button,.scene-label,.location) { color: #0a2345; text-shadow: none; border-color:#162f5280; }
+  #top .stage[data-inside=true] .timeline .track button i { background: #17375638; }
+  #top .stage[data-inside=true] .timeline .track button i b { background: #2044eb; }
+  #top .stage[data-inside=true] header { top: 0; height: max(7cqh,48px); background:#fcf3e5; left:0; right:0; padding-inline:var(--edge); }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  #top .stage .day-location { display: none !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #top .stage,.prologue { transition: none; }
+}
+
+/* One photograph per stop. Native horizontal snapping leaves the page scroll alone. */
+#why.network {
+  display: block; background: #f8f5ee url(/stills/pavilion-sky.webp) center top / 100% 52% no-repeat;
+  padding: clamp(40px,5vw,96px) var(--edge) clamp(42px,4.5vw,86px);
+  position: relative; isolation: isolate;
+}
+#why.network:before {
+  content: ""; position: absolute; inset:0; z-index:-1;
+  background: linear-gradient(#ffffff80,#f8f5ee 51%);
+}
+#why.network .network-head {
+  display:grid; grid-template-columns: 1fr auto auto; align-items:center;
+  margin:0 auto clamp(22px,2.5vw,46px); padding:0; background: none; gap: 2.8vw;
+}
+#why.network .venue-index { display:flex; gap:1.6vw; width: auto; margin:0; border:none; }
+#why.network .venue-index button { font: 550 clamp(14px,1vw,18px) var(--display); color:#0b223d; border:none; }
+#why.network .venue-index button[aria-pressed=true] { text-decoration: underline; text-underline-offset: .48em; text-decoration-thickness:2px; }
+#why.network .venue-index .arrow { display:none; }
+#why.network .network-aside, #why.network .network-controls { margin:0; width:auto; }
+#why.network .network-controls button { background: #fffcf3; }
+#why.network .network-controls button:enabled:is(:hover,:focus-visible) { background:#092752; color:white; }
+#why.network .network-row {
+  width:100%; display:flex; padding:0; margin:0; gap:0; overflow-x:auto;
+  scroll-snap-type:x mandatory; overscroll-behavior-x:contain; user-select:none;
+}
+#why.network .network-row:after { display:none; }
+#why.network .room-card {
+  margin:0; padding:0; width:100%; flex:0 0 100%; display:grid; grid-template-columns: 61% 1fr;
+  align-items:center; gap: 6%; scroll-snap-align:start;
+}
+#why.network .place-photo { width:100%; aspect-ratio:auto; background:none; }
+#why.network .place-photo .room { display:block; aspect-ratio:1.75; }
+#why.network .venue-caption { padding:0; min-height:0; color:#0a2442; opacity:1; }
+#why.network .venue-caption small { font: 550 14px/1.4 var(--display); color:#17366a; margin: 0 0 1.3em; }
+#why.network .venue-caption strong { font: italic 400 clamp(36px,4vw,78px)/1.04 Editorial,serif; letter-spacing:-.026em; }
+#why.network .venue-caption p { font: 450 var(--reading)/1.5 var(--display); max-width:30ch; margin:1em 0; letter-spacing:-.02em; }
+#why.network .venue-caption span { display:inline-flex; gap:.7em; align-items:center; color:#1537bb; min-height:44px; font-size:16px; font-weight:600; }
+#why.network .venue-caption .arrow { display:inline-block; width:1.1em; height:1.1em; }
+#why.network .network-credit { position: static; color:#344456; margin-top:12px; font: 450 13px/1.4 var(--display); }
+@media(max-width:960px) {
+  #why.network .network-head { grid-template-columns: 1fr auto; }
+  #why.network .network-head .venue-index { display:none; }
+  #why.network .room-card { grid-template-columns: 56% 1fr; }
+  #why.network .place-photo .room { aspect-ratio:1.28; }
+}
+@media(max-width:700px) {
+  #why.network .room-card { display:flex; flex-direction:column; gap:18px; align-items:stretch; }
+  #why.network .venue-caption { display:block; }
+  #why.network .venue-caption small { margin-bottom:.6em; }
+  #why.network .venue-caption p { margin:.55em 0 0; max-width:34ch; }
+  #why.network .network-head h2 { font-size:clamp(28px,7.4vw,40px); }
+  #why.network .network-controls { gap:4px; }
+  #why.network .network-controls button { width:44px; height:44px; }
+  #why.network .network-credit { padding:0; margin:8px 0 0; }
+}
+
+/* The studio is a clean light table. The booking sequence has a separate,
+   solid text column with no lettering over the venue illustration. */
+#preview.preview {
+  background: #f8f5ee; color:#0c2442; text-shadow:none;
+  padding-block:clamp(42px,5vw,110px); border-top:1px solid #122c4726;
+}
+#preview.preview :is(.lead,.editor,.brand-entry,.creative-tools,.cue,.venue-buttons) { color:#0c2442; text-shadow:none; }
+#preview.preview :is(.lead h2,.creative-tools button,.brand-entry label,.clear,.cue em,.file-row small,.venue-buttons button,.media-status,.see-steps) { color:inherit; text-shadow:none; }
+#preview.preview .lead h2 { font-size:clamp(32px,3.3vw,56px); }
+#preview.preview :is(.creative-tools,.venue-buttons,.status-line) { border-color:#132e5040; }
+#preview.preview .creative-tools button[aria-pressed=true],#preview.preview .creative-tools button:hover { color:#1434bf; border-color:currentColor; }
+#preview.preview .monitor { box-shadow:none; border-radius:0; color:white; }
+#preview.preview .monitor .room { aspect-ratio:1.55; }
+#preview.preview .brand-tools, #preview.preview .file-drop { color:#0c2442; background:#fff; border:1px solid #46576d; }
+#preview.preview .brand-tools input, #preview.preview .brand-tools input::placeholder { color:#193457; }
+#preview.preview .brand-tools:focus-within, #preview.preview .file-drop:focus-within { outline:2px solid var(--blue); }
+#preview.preview .editor .pill { color:white; }
+#preview.preview .posters button[aria-pressed=true] { outline:2px solid #153abd; outline-offset:3px; }
+#preview.preview :focus-visible { outline: 3px solid #173bc4; outline-offset:2px; }
+#preview.preview .monitor :focus-visible { outline-color:white; }
+#how { background:#e4edff; color:#0c2442; padding-block:clamp(46px,5.5vw,104px); }
+#how .film-grid { width:calc(100% - 2 * var(--edge)); margin-inline:auto; }
+#how .picture { box-shadow:0 16px 36px #18388216; border-radius:4px; }
+#how .film-heading h2 { max-width:12ch; }
+#how .film-heading h2 em { color: #193ecd; }
+#how :is(.film-heading .eyeline,.caption-body h3,.caption-body p,.stamp,.stamp span,.chapter-strip button) { color:#0a2548; text-shadow:none; }
+#how .chapter-strip button[aria-pressed=true] { color:#1233b3; }
+#how .caption-body h3 { font-size:clamp(22px,2vw,35px); }
+@media (max-width:900px) {
+  #preview.preview .monitor .room { aspect-ratio:1.32; }
+  #how .film-heading h2 { max-width:none; }
+  #how { padding-block:clamp(20px,4svh,52px); }
+}
+
+/* Sunlight returns before the hill. */
+.terrace { display:grid; align-items:center; position:relative; isolation:isolate; overflow:hidden; aspect-ratio:2.25; background:#f7d5a6; color:#0c2343; }
+.terrace > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1; }
+.terrace > div { padding-inline:var(--edge); }
+main .terrace h2 { font:530 clamp(52px,6.7vw,142px)/1.01 var(--display); letter-spacing:-.052em; }
+main .terrace h2 em { font:italic 400 1.08em/1.05 Editorial,Georgia,serif; letter-spacing:-.025em; color:#1436bd; }
+.terrace .pill { margin-top:clamp(20px,2.4vw,46px); color:white; }
+@media (max-width:760px) {
+  .terrace { aspect-ratio:auto; }
+  .terrace > img { position:static; height:auto; aspect-ratio:1.44; object-position:86% center; }
+  .terrace > div { padding-block:32px 44px; background:#fff5e1; }
+  main .terrace h2 { font-size:clamp(44px,11vw,70px); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #why.network .room-card[data-current=true] .venue-caption > div { animation:soft-entrance .36s var(--glide) both; }
+  #why.network .room-card:hover .arrow { transform:translate(3px,-3px); }
+  .field-guide .site-visit label:has(input:checked) strong { color:#1436bd; }
+  .field-guide .site-visit label, .field-guide .brief-pad input { transition:background-color .25s; }
+  .field-guide .site-visit label:hover, .field-guide .brief-pad input:focus { background:#edefff; }
+  @supports (animation-timeline:view()) {
+    .terrace > img { animation:terrace-light linear both; animation-timeline:view(); animation-range:entry 0% cover 75%; }
+    @keyframes terrace-light { from { scale:1.045; } to { scale:1; } }
+  }
+}

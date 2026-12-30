@@ -31,14 +31,14 @@ fs.mkdirSync(dest, { recursive: true });
     );
   });
   const c = await p.context().newCDPSession(p);
-  const [limit, story, studio, studioEnd, film, report, detail, end] =
+  const [limit, gallery, studio, studioEnd, film, report, detail, end] =
     await p.evaluate(() => {
       const s = (id) => document.querySelector(id),
         top = (id) => s(id).offsetTop,
         center = (id) => top(id) + (s(id).offsetHeight - innerHeight) / 2;
       return [
         s(".reel").offsetHeight - innerHeight,
-        center(".intertitle"),
+        center("#why"),
         top("#preview"),
         Math.max(top("#preview"), top("#how") - innerHeight),
         center("#how"),
@@ -47,13 +47,13 @@ fs.mkdirSync(dest, { recursive: true });
         document.body.scrollHeight - innerHeight,
       ];
     });
-  console.log({ limit, story, studio, studioEnd, film, report, detail, end });
+  console.log({ limit, gallery, studio, studioEnd, film, report, detail, end });
   const ease = (x) => x * x * (3 - 2 * x);
   const keys = [
     [0, limit],
     [0.56, limit],
-    [1.72, story],
-    [3.88, story],
+    [1.72, gallery],
+    [3.88, gallery],
     [5, studio],
     [5.6, studio],
     [6.6, studioEnd],

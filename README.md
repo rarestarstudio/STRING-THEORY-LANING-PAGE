@@ -8,7 +8,7 @@ Read the [art direction prompt](design/ART-DIRECTION.md) and [design rationale](
 
 - Scroll the opening or press Play reel. A wheel or touch gesture interrupts playback. Each venue can also be selected directly.
 - Below the opening, move between the café and gym while the ad stays fixed. Switch products to try the same experiment with a dessert.
-- Select “See what happens” to cut from the screen to the table. In “Where people are”, choose a venue photo to open the same view in the ad preview. The venue photographs are concepts.
+- In “Where people are”, use arrows, keyboard, drag or swipe to move one venue at a time. Select the photo to preview that placement. The venue photographs are concepts.
 - In “Try your ad”, select “Your brand” and type a name to make a monogram poster. Try the poster in different rooms, choose a sample or add a local image or muted video up to 10 seconds and 40 MB. Press Enter in the name field to enlarge the result.
 - How it works is an automatic, one-screen demonstration. Use the chapter names to inspect an individual frame or replay the entire sequence.
 - Reporting has three weekly totals. Select one and then a day to inspect an example event. Sample CSV exports the seven daily rows. These are illustrative figures for a fictional café campaign and are independent of anything added in the preview.
@@ -45,8 +45,8 @@ View http://localhost:3000. The self-contained HTML is built with esbuild from t
 
 - app/reel.jsx and app/venues.js handle scene selection, playback, copy and measured display coordinates.
 - app/shared.jsx defines BOOK_URL and the shared campaign link. Change the link once here.
-- app/experience.jsx holds the main page, local creative handling and enlarged view. app/finale.jsx contains the closing section. app/guide-links.jsx handles the field guide index and links.
-- app/dessert.jsx handles the café scene. app/network.jsx contains the venue index and carousel. app/context.jsx holds the room comparison. app/network.css defines their layout and the site’s campaign styling.
+- app/experience.jsx holds the main page, local creative handling and enlarged view. app/finale.jsx contains the closing section. app/guide-links.jsx keeps the three field guides in the menu.
+- app/network.jsx contains the venue index and carousel. app/context.jsx holds the room comparison. app/daylight.css defines the daylight scenes, single-venue gallery, studio, booking layout and terrace CTA.
 - app/room.jsx renders campaign art on each venue. Each front view uses its own 1672 × 941 source plate. app/perspective.jsx and app/second.json place the ad inside the four measured corners of each oblique display.
 - app/walkthrough.jsx sets the four 3.2-second chapters. The storyboard is illustrative, independent of the booking service.
 - app/report.jsx contains the seven-day sample series, totals, chart, sample events and CSV download.
