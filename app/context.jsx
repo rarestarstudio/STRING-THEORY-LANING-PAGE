@@ -9,17 +9,13 @@ const choices = [
   {
     id: "cafe",
     name: "Café",
-    time: "16:10",
     label: "Over coffee",
-    copy: "Three coffees have just arrived. Nobody’s reaching for the shaker.",
     photo: "Three friends chatting over coffee beside a protein shake ad.",
   },
   {
     id: "gym",
     name: "Gym",
-    time: "07:15",
     label: "After a workout",
-    copy: "The weights are back on the rack. A cold shake sounds good.",
     photo: "A gym member resting after a set beside the same protein shake ad.",
   },
 ];
@@ -37,15 +33,7 @@ export function ContextTest({ onTry }) {
   const selected = value >= 50 ? 1 : 0;
   const moment = choices[selected];
   const dessert = product === 0;
-  const question = dessert
-    ? "When would you order a hot fudge sundae?"
-    : "When would you reach for a protein shake?";
-  const line = dessert
-    ? [
-        "The coffee is nearly gone. There’s time to split a sundae.",
-        "One more set to go. Dessert can wait.",
-      ][selected]
-    : moment.copy;
+  const question = dessert ? "Where would you order a sundae?" : "Where would you want a shake?";
 
   useEffect(() => {
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
@@ -133,10 +121,9 @@ export function ContextTest({ onTry }) {
         data-pulling={dragging}
       >
         <div className="room-intro">
-          <p className="room-credit">Bengaluru · Concept placements</p>
-          <h2 id="match-title">The room is<br /><em>half the ad.</em></h2>
+          <p className="room-credit">Concept placements</p>
+          <h2 id="match-title">Same ad.<br /><em>Different moment.</em></h2>
           <p className="room-question">{question}</p>
-          <p className="comparison-hint">Drag to change the room.</p>
           <button
             type="button"
             className="swap-spot"
@@ -284,17 +271,10 @@ export function ContextTest({ onTry }) {
             </button>
           </div>
           <figcaption className="room-caption" aria-live="polite" aria-atomic="true">
-            {split && choices.map((place, i) => (
-              <div className="duet-caption" key={place.id}>
-                <span className="room-time">{place.time} IST · {place.label}</span>
-                <p>{dessert ? ["There’s time to split a sundae.", "One more set. Dessert can wait."][i] : ["Nobody’s reaching for the shaker.", "A cold shake sounds good."][i]}</p>
-              </div>
+            {split && choices.map(place => (
+              <div className="duet-caption" key={place.id}>{place.label}.</div>
             ))}
-            <span className="room-time">{moment.time} IST</span>
-            <div>
-              <strong>{moment.label}</strong>
-              <p>{line}</p>
-            </div>
+            <strong>{moment.label}.</strong>
           </figcaption>
         </figure>
         <a
@@ -302,7 +282,7 @@ export function ContextTest({ onTry }) {
           href="#preview"
           onClick={() => onTry(selected, product)}
         >
-          Try your brand here <Arrow>↓</Arrow>
+          Try your ad <Arrow>↓</Arrow>
         </a>
       </div>
     </section>

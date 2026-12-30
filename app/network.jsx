@@ -6,9 +6,9 @@ import { venues, sample } from "./venues";
 import { motionAllowed } from "./gesture";
 
 const places = [
-  ["Cafés", "Just before the bill.", Room],
+  ["Cafés", "Before the bill.", Room],
   ["Gyms", "After the last set.", Perspective],
-  ["Supermarkets", "Between two bottles.", Perspective],
+  ["Supermarkets", "At the shelf.", Perspective],
   ["Campuses", "Between classes.", Room],
 ];
 
@@ -56,8 +56,7 @@ export function Network({ onTry }) {
     <section id="why" className="network" tabIndex={-1} aria-labelledby="network-title">
       <div className="network-head">
         <div>
-          <div className="kicker">The network</div>
-          <h2 id="network-title">Where your brand <em>belongs.</em></h2>
+          <h2 id="network-title">Where people are.</h2>
         </div>
         <div className="venue-index" role="group" aria-label="Jump to a placement">
           {places.map(([name], i) => (
@@ -74,7 +73,6 @@ export function Network({ onTry }) {
           ))}
         </div>
         <div className="network-aside">
-          <p>Pick a room to see your ad on its wall.</p>
           <div className="network-controls" role="group" aria-label="Browse venues">
             <button
               type="button"
@@ -113,7 +111,7 @@ export function Network({ onTry }) {
               />
             </div>
             <div className="venue-caption">
-              <div><small>{name}</small><strong>{moment}</strong><span className="placement-link">Try this placement →</span></div>
+              <div><small>{name}</small><strong>{moment}</strong></div>
               <Arrow />
             </div>
           </a>

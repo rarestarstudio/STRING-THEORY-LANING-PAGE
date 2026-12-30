@@ -479,30 +479,32 @@ export default function Reel({ onTry }) {
             <Logo />
           </a>
           <nav>
-            <a href="#why">Network</a>
+            <a href="#why">Venues</a>
             <a href="#preview" onClick={tryIt}>
-              Ad preview
+              Try your ad
             </a>
             <a href="#how">How it works</a>
-            <a href="#measurement">Reporting</a>
-            <a href="#guides">Guides</a>
+            <button type="button" className="menu-link" aria-haspopup="dialog" onClick={() => menu.current.showModal()}>Menu</button>
           </nav>
           <div className="account">
-            <a className="login" href={BOOK_URL + "signin"}>
-              Log in
-            </a>
             <CampaignLink variant="nav-cta" label="Book a campaign" />
           </div>
           <button
             className="mobile-nav"
-            aria-label="Open menu"
+            aria-label="Open menu" aria-haspopup="dialog"
             onClick={() => menu.current.showModal()}
           >
             <span />
             <span />
           </button>
         </header>
-        <dialog className="navmenu" ref={menu} aria-label="Navigation">
+        <dialog className="navmenu" ref={menu} aria-label="Navigation"
+          onClick={event => {
+            if (event.target !== event.currentTarget) return;
+            const {left, right, top, bottom} = event.currentTarget.getBoundingClientRect();
+            if (event.clientX < left || event.clientX > right ||
+                event.clientY < top || event.clientY > bottom) menu.current.close();
+          }}>
           <button
             className="round"
             aria-label="Close menu"
@@ -511,7 +513,7 @@ export default function Reel({ onTry }) {
             <Arrow>×</Arrow>
           </button>
           <a href="#why" onClick={() => menu.current.close()}>
-            Network <Arrow />
+            Venues <Arrow />
           </a>
           <a
             href="#preview"
@@ -520,7 +522,7 @@ export default function Reel({ onTry }) {
               menu.current.close();
             }}
           >
-            Ad preview <Arrow />
+            Try your ad <Arrow />
           </a>
           <a href="#how" onClick={() => menu.current.close()}>
             How it works <Arrow />
@@ -547,29 +549,31 @@ export default function Reel({ onTry }) {
             <Logo />
           </a>
         </dialog>
-        <div className="intro-copy">
-          <div className="tag">Digital ambient media network</div>
-          <div aria-live="polite" aria-atomic="true">
-            {venues.map((v, i) => (
-              <div key={i} className="message" hidden={i !== active}>
-                <h1>
-                  <span>{v.title}</span>{" "}
-                  <br />
-                  <span>
-                    {v.follow}
-                    <em>{v.accent}</em>
-                  </span>
-                </h1>
-                <p>{v.copy}</p>
-              </div>
-            ))}
+        <div className="hero-group">
+          <div className="intro-copy">
+            <div className="sr-only">Digital ambient media network</div>
+            <div aria-live="polite" aria-atomic="true">
+              {venues.map((v, i) => (
+                <div key={i} className="message" hidden={i !== active}>
+                  <h1>
+                    <span>{v.title}</span>{" "}
+                    <br />
+                    <span>
+                      {v.follow}
+                      <em>{v.accent}</em>
+                    </span>
+                  </h1>
+                  <p>{v.copy}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="hero-actions">
-          <CampaignLink label="Run a campaign" />
-          <a className="pill explore" href="#why">
-            Explore venues <Arrow>↓</Arrow>
-          </a>
+          <div className="hero-actions">
+            <CampaignLink />
+            <a className="pill explore" href="#why">
+              Explore venues <Arrow>↓</Arrow>
+            </a>
+          </div>
         </div>
         <VenueNote
           index={active}

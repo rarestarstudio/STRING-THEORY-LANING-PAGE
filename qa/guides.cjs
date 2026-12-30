@@ -32,7 +32,11 @@ async function run(browser, width, height) {
     await p.locator(".mobile-nav").click();
     await p.locator(".navmenu .guide-links a").first().click();
   } else {
-    await p.locator("header a[href='#guides']").click();
+    await p.locator("header .menu-link").click();
+    await p.locator(".navmenu .guide-links").waitFor();
+    await p.keyboard.press("Escape");
+    await p.locator(".navmenu").waitFor({state:"hidden"});
+    assert(await p.locator("header .menu-link").evaluate(el => el === document.activeElement));
     await p.locator("#guides a").first().click();
   }
   for (const [i, route] of routes.entries()) {

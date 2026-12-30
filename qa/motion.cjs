@@ -116,6 +116,7 @@ const { chromium } = require("playwright"),
     await p.waitForFunction(
       () => !document.documentElement.matches(":active-view-transition"),
     );
+    await p.getByRole("button", { name: "Your brand", exact: true }).click();
     await p.locator("#brand-text").fill("Test Brand");
     await p.locator('[aria-label="Plum"]').click();
     assert.equal(

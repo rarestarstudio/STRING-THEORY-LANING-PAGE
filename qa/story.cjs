@@ -45,8 +45,10 @@ const assert = require("node:assert/strict");
         "cafe",
       );
       await visit("#preview");
+      await p.getByRole("button", { name: "Your brand", exact: true }).click();
       await p.locator("#brand-text").fill("Local Coffee");
       await p.locator(".preview-figure .brand-art strong").getByText("Local Coffee").waitFor();
+      await p.getByRole("button", {name: "Samples", exact: true}).click();
       const monitor = p.locator(".monitor");
       const camera = monitor.locator(".camera-switch");
       for (let i = 0; i < 4; i++) {

@@ -45,7 +45,7 @@ export function Dessert() {
         onClick={toggle}
       >
         <span>
-          {table ? "See the table" : "See the dessert"} <b><Arrow>→</Arrow></b>
+          {table ? "See the table" : "See what happens"} <b><Arrow>→</Arrow></b>
         </span>
       </button>
       <div className="story">
@@ -53,7 +53,7 @@ export function Dessert() {
         <h2 id="context" key={table} aria-live="polite">
           {table ? (
             <>
-              “Shall we split one?”
+              “Two spoons?”
             </>
           ) : (
             <>
@@ -64,14 +64,14 @@ export function Dessert() {
         <div className="story-voice" key={"copy" + table}>
           <p>
             {table
-              ? "The brownie arrives with two spoons. There’s your offer, right there on the table."
-              : "The coffee is almost gone. A sundae appears on the café screen just before the bill."}
+              ? "One sundae for the table."
+              : "Coffee’s nearly finished. Dessert is on screen."}
           </p>
         </div>
         <div className="story-links">
           <button className="pill" onClick={toggle} aria-pressed={table}>
             <Icon name={table ? "replay" : "play"} size={17} />{" "}
-            {table ? "Replay the scene" : "See the dessert"}
+            {table ? "Replay" : "See what happens"}
           </button>
         </div>
       </div>

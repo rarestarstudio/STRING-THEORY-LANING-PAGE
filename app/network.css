@@ -18,8 +18,7 @@
   --ice: #608dff;
   --paper: #f5f3ee;
 }
-main,
-.chapter-rail {
+main {
   --gutter: clamp(20px, 6.1vw, 144px);
 }
 body {

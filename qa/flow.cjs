@@ -65,6 +65,12 @@ const { chromium } = require("playwright");
         continue;
       }
 
+      const tools = page.getByRole("group", {name:"Choose creative"});
+      assert(await page.locator(".posters").isVisible());
+      assert(await page.locator("#brand-text").isHidden());
+      await tools.getByRole("button", {name: "Upload", exact: true}).click();
+      assert(await page.locator(".file-drop").isVisible());
+      assert(await page.locator(".posters").isHidden());
       await page.locator("input[type=file]").setInputFiles({
         name: "bad.txt",
         mimeType: "text/plain",

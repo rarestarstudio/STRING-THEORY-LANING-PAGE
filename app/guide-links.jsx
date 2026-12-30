@@ -8,16 +8,16 @@ const site = (path) =>
     : path;
 
 export const guides = [
-  { href: "/advertisers/", label: "For advertisers", purpose: "Build a creative brief", photo: "second-gym" },
-  { href: "/venue-partners/", label: "For venue partners", purpose: "Check a screen location", photo: "street" },
-  { href: "/how-it-works/", label: "Campaign guide", purpose: "Follow one café campaign", photo: "pavilion-table" },
+  { href: "/advertisers/", label: "For advertisers", short: "Advertisers", purpose: "Create a brief", photo: "second-gym" },
+  { href: "/venue-partners/", label: "For venue partners", short: "Venue partners", purpose: "Check your space", photo: "street" },
+  { href: "/how-it-works/", label: "Campaign guide", purpose: "Follow a campaign", photo: "pavilion-table" },
 ];
 
 export function GuideLinks({ current }) {
   return (
     <div className="guide-links" role="navigation" aria-label="Guides">
-      {guides.map(({ href, label }) => (
-        <a key={href} href={site(href)} aria-current={current === href ? "page" : undefined}>{label}{!current && <Arrow />}</a>
+      {guides.map(({ href, label, short = label }) => (
+        <a key={href} href={site(href)} aria-current={current === href ? "page" : undefined}>{current ? short : label}{!current && <Arrow />}</a>
       ))}
     </div>
   );
@@ -36,7 +36,7 @@ export function GuideFrame({ current, children }) {
       <div role="contentinfo" className="guide-end">
         <a href="/" aria-label="String Theory home"><Logo /></a>
         <a href="/#why">Explore venues</a>
-        <a href="/#preview">Preview your ad</a>
+        <a href="/#preview">Try your ad</a>
         <a href="#guide-top">Back to top <Arrow>↑</Arrow></a>
         <small>© 2026 Rarestar Creative Studio LLP</small>
       </div>
@@ -47,7 +47,7 @@ export function GuideFrame({ current, children }) {
 export function Directory() {
   return (
     <section id="guides" tabIndex={-1} className="directory" aria-labelledby="directory-heading">
-      <h2 id="directory-heading">Field guides</h2>
+      <h2 id="directory-heading">Guides</h2>
       {guides.map(({ href, label, purpose, photo }) => (
         <a key={href} href={site(href)}>
           <img alt="" src={url("/stills/" + photo + ".webp")} loading="lazy" />

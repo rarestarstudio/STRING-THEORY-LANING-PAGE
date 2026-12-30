@@ -6,10 +6,10 @@ import { venues, sample } from "../venues";
 import { Arrow } from "../room";
 
 const examples = [
-  ["Dessert", "One more", "spoon?", "The last sip of coffee, before the bill arrives.", "A brownie sundae to share", "Order one for the table", "Evening coffee"],
-  ["Fitness", "One last rep.", "Now what?", "The weights are back on the rack. The fridge is on the way out.", "A cold protein shake", "Pick one up at reception", "After a morning workout"],
-  ["Groceries", "What’s for", "dinner?", "A shopper has two bottles in hand. Show the dish they could make tonight.", "Cold-pressed cooking oil", "Find the gold label on this shelf", "Evening grocery run"],
-  ["Clothing", "Class is out.", "Where next?", "Friends have ten minutes between classes. Give them a place to meet.", "A limited hoodie drop", "Visit the pop-up by the canteen", "Between afternoon classes"],
+  ["Dessert", "A sundae, just before the bill.", "A brownie sundae to share", "Order one for the table", "Evening coffee"],
+  ["Fitness", "A cold shake after the last set.", "A cold protein shake", "Pick one up at reception", "After a morning workout"],
+  ["Groceries", "Tonight’s recipe, right beside the oil.", "Cold-pressed cooking oil", "Find the gold label on this shelf", "Evening grocery run"],
+  ["Clothing", "A campus drop between classes.", "A limited hoodie drop", "Visit the pop-up by the canteen", "Between afternoon classes"],
 ];
 
 export default function Brief() {
@@ -20,10 +20,10 @@ export default function Brief() {
     if (position >= 0) setIndex(position);
   }, []);
   const [notes, setNotes] = useState({});
-  const [category, lead, end, decision, offer, action, timing] = examples[index];
+  const [category, decision, offer, action, timing] = examples[index];
   const venue = venues[index];
   const brief = notes[index] || { offer, action, timing };
-  const fields = [["offer", "What are you offering?"], ["timing", "When does it make sense?"], ["action", "What can someone do next?"]];
+  const fields = [["offer", "Your offer"], ["timing", "Best moment"], ["action", "Next action"]];
   const content = [
     "String Theory / Creative brief", "Suggested setting: " + venue.name,
     ...fields.map(([key, label]) => label + "\n" + (brief[key].trim() || "To decide")),
@@ -35,9 +35,9 @@ export default function Brief() {
       <section className="ad-studies">
         <div className="ad-intro">
           <p className="folio">For advertisers</p>
-          <h1 key={index} aria-live="polite">{lead}{" "}<br /><em>{end}</em></h1>
-          <p>{decision}</p>
-          <a className="pill blue" href="#write">Write your brief <Arrow>↓</Arrow></a>
+          <h1>What are you<br /><em>selling?</em></h1>
+          <p aria-live="polite">{decision}</p>
+          <a className="pill blue" href="#write">Create a brief <Arrow>↓</Arrow></a>
         </div>
         <figure className="ad-scene">
           <Perspective key={index} loading="eager" venue={venue} creative={{ ...sample, index }} />
@@ -54,9 +54,9 @@ export default function Brief() {
       <section className="brief-pad" id="write" aria-labelledby="brief-heading">
         <div>
           <p className="folio">{category} / {venue.name}</p>
-          <h2 id="brief-heading">A brief in<br /><em>three lines.</em></h2>
-          <p>Edit the example and save it for your designer. Your text stays in this tab until you download it or leave.</p>
-          <a className="ink-link" href={"/?venue=" + venue.id + "#preview"}>Preview a sample in this setting <Arrow /></a>
+          <h2 id="brief-heading">Your brief.</h2>
+          <p>Edit these three lines. Download to keep a copy.</p>
+          <a className="ink-link" href={"/?venue=" + venue.id + "#preview"}>Preview a sample <Arrow /></a>
         </div>
         <div>
           {fields.map(([key, label]) => (

@@ -125,22 +125,22 @@ function makePlan(index, chosen, alternate) {
     : creative.kind === "image"
       ? "Check the image against the portrait frame. Keep the offer clear at a glance."
       : creative.kind === "brand"
-        ? "Check your name and colours at screen size before preparing the final artwork."
-        : "Add a ten-second portrait spot. Make sure the product and offer are clear.";
+        ? "Check your name and colours on screen."
+        : "Use a portrait image or a video up to 10 seconds.";
   const frames = [
     [
       "Venue",
-      "Pick a venue",
+      "Choose a venue",
       isSample && index === 0 && creative.index === 0
-        ? "For the After Hours sundae, choose an Indiranagar café where friends linger over coffee."
+        ? "A café in Indiranagar for the After Hours sundae."
         : area.choose,
     ],
-    ["Timing", "Set the hours", caption],
+    ["Timing", "Pick a time", caption],
     ["Creative", "Add your creative", artworkText],
     [
       "Review",
-      "Review the plan",
-      "See your ad in the room. Check the location, schedule and artwork before booking.",
+      "Review your campaign",
+      "Check the venue, hours and artwork.",
     ],
   ];
   return {
@@ -632,7 +632,7 @@ export default function Walkthrough({
             How booking works
           </div>
           <h2 id="how-title">
-            From brief to <em>screen.</em>
+            From idea to <em>screen.</em>
           </h2>
         </div>
         <div className="movie">

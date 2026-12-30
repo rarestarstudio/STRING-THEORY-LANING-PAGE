@@ -234,10 +234,10 @@ export default function Report() {
         <div className="weekly">
           <div className="week-title">
             <div className="eyeline">
-              Campaign reporting <span>Illustrative data</span>
+              Sample report
             </div>
             <h2 id="reporttitle">
-              What ran<span>?</span> What followed<span>?</span>
+              See what ran.
             </h2>
           </div>
           <div className="week-meta">

@@ -2,7 +2,7 @@ import { Arrow } from "./room";
 export const BOOK_URL = "https://book.stringtheoryads.in/";
 export function CampaignLink({
   variant = "blue",
-  label = "Plan a campaign",
+  label = "Book a campaign",
   onClick,
 }) {
   return (

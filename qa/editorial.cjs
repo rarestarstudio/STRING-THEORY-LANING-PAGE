@@ -75,6 +75,7 @@ async function check(browser, width, height) {
   await market.click();
   await page.waitForURL("**/#preview");
   await page.locator(".monitor .room.alternate[data-place=market] .market").waitFor();
+  await page.getByRole("button", { name: "Your brand", exact: true }).click();
   const field = page.locator("#brand-text");
   await field.fill("Local Coffee");
   const monogram = page.locator(".monitor .brand-initial");

@@ -1,4 +1,4 @@
-# String Theory • The room is half the ad
+# String Theory • Same ad. Different moment.
 
 String Theory is a digital ambient media network. This repository contains its Next.js 16.5.1 marketing site and field guides.
 
@@ -8,11 +8,11 @@ Read the [art direction prompt](design/ART-DIRECTION.md) and [design rationale](
 
 - Scroll the opening or press Play reel. A wheel or touch gesture interrupts playback. Each venue can also be selected directly.
 - Below the opening, move between the café and gym while the ad stays fixed. Switch products to try the same experiment with a dessert.
-- Select See the dessert to cut from the screen to the table. In The network, choose a venue photo to open the same view in the ad preview. The venue photographs are concepts.
-- In Ad preview, type a brand name to make a monogram poster. Try the poster in different rooms, choose a sample or add a local image or muted video up to 10 seconds and 40 MB. Press Enter in the name field to enlarge the result.
+- Select “See what happens” to cut from the screen to the table. In “Where people are”, choose a venue photo to open the same view in the ad preview. The venue photographs are concepts.
+- In “Try your ad”, select “Your brand” and type a name to make a monogram poster. Try the poster in different rooms, choose a sample or add a local image or muted video up to 10 seconds and 40 MB. Press Enter in the name field to enlarge the result.
 - How it works is an automatic, one-screen demonstration. Use the chapter names to inspect an individual frame or replay the entire sequence.
 - Reporting has three weekly totals. Select one and then a day to inspect an example event. Sample CSV exports the seven daily rows. These are illustrative figures for a fictional café campaign and are independent of anything added in the preview.
-- Run a campaign, Book a campaign and Plan a campaign all open https://book.stringtheoryads.in/ in the same tab. The external product handles booking. No local data, venue, brand or files are forwarded.
+- Run a campaign and Book a campaign both open https://book.stringtheoryads.in/ in the same tab. The external product handles booking. No local data, venue, brand or files are forwarded.
 
 ## Field guides
 

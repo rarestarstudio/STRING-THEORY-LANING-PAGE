@@ -5,10 +5,10 @@ import { Perspective } from "../perspective";
 import { venues, sample } from "../venues";
 
 const sightlines = [
-  "Sit where customers finish their drinks. Can you see the screen without turning away from the table?",
-  "Stand by the rest area. Is the screen visible between sets without competing with a mirror or a trainer?",
-  "Look down the aisle from the shelf. Is the message visible before the shopper passes the product?",
-  "Stand at a gathering spot between classes. Can friends see the screen without blocking a walkway?",
+  "Can you see the screen from your table?",
+  "Can you see the screen from the rest area between sets?",
+  "Is the screen visible before shoppers pass the shelf?",
+  "Can students see the screen without blocking the walkway?",
 ];
 
 export default function SiteVisit() {
@@ -16,9 +16,9 @@ export default function SiteVisit() {
   const [lists, setLists] = useState({});
   const checks = [
     ["Sightline", sightlines[room]],
-    ["Light", "Revisit the spot at the busiest hour. Could window reflections obscure a portrait display?"],
-    ["Fit", "Picture a 32-inch screen mounted vertically. Check wall space, power access and sightlines to signs."],
-    ["Permission", "Identify who can approve the location, screen content and any placement photos."],
+    ["Light", "Does glare obscure the screen at peak hours?"],
+    ["Fit", "Is there power and wall space for a 32-inch vertical screen?"],
+    ["Permission", "Who approves the location, content and photos?"],
   ];
   const checked = lists[room] || [];
   const summary = ["String Theory / Venue walk", venues[room].name, ...checks.map(([title, note], i) =>
@@ -28,15 +28,14 @@ export default function SiteVisit() {
     <section id="visit" className="site-visit">
       <div>
         <p className="folio">On site / {checked.length} of 4 reviewed</p>
-        <h2>Take a seat.<br /><em>Look around.</em></h2>
+        <h2>Screen checklist.</h2>
         <div className="site-choices" role="group" aria-label="Venue type">
           {venues.map(({ name }, i) => <button key={name} onClick={() => setRoom(i)} aria-pressed={i === room}>{name}</button>)}
         </div>
         <Perspective key={room} venue={venues[room]} creative={{ ...sample, index: room }} />
-        <small>Example placement · Check the view in your own space.</small>
+        <small>Example placement</small>
       </div>
       <div>
-        <p>Tick each item as you review it. Save the checklist to discuss with your team.</p>
         {checks.map(([title, note], i) => (
           <label key={title}>
             <input type="checkbox" checked={checked.includes(i)}

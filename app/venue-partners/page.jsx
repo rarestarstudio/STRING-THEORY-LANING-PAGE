@@ -15,8 +15,8 @@ export default function VenuePartners() {
         <div>
           <p className="folio">For venue partners</p>
           <h1>Where do<br />people <em>pause?</em></h1>
-          <p>A table by the window. A bench near the lockers. Start with a spot your visitors already look towards.</p>
-          <a className="pill blue" href="#visit">Walk your space <Arrow>↓</Arrow></a>
+          <p>Find a spot your visitors naturally look towards.</p>
+          <a className="pill blue" href="#visit">Check your space <Arrow>↓</Arrow></a>
         </div>
         <small>Bengaluru · Venue concept</small>
       </section>

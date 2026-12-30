@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Reel from "./reel";
 import { Directory } from "./guide-links";
 import { flyPoster, viewSwipe } from "./gesture";
-import { ChapterRail } from "./chapters";
+import { SectionNavigation } from "./chapters";
 import { Dessert } from "./dessert";
 import { Perspective } from "./perspective";
 import { Network } from "./network";
@@ -79,6 +79,7 @@ function VenueButtons({ venue, choose }) {
 
 export default function Experience() {
   const [creative, setCreative] = useState(sample);
+  const [tool, setTool] = useState("Samples");
   const [brand, setBrand] = useState("");
   const [tone, setTone] = useState("Blue");
   const [venue, setVenue] = useState(0);
@@ -172,6 +173,7 @@ export default function Experience() {
   }
   async function addFile(file) {
     if (!file) return;
+    setTool("Upload");
     setTeaser(null);
     const version = ++uploadVersion.current;
     const kind = file.type.startsWith("image/")
@@ -205,7 +207,7 @@ export default function Experience() {
         name: file.name,
         local: true,
       });
-      setMediaStatus("Ready to preview. Your file stays on your device.");
+      setMediaStatus("On this device only.");
       if (studio.current?.getBoundingClientRect().top < -50)
         studio.current.scrollIntoView({ block: "nearest" });
     } catch {
@@ -246,7 +248,7 @@ export default function Experience() {
     );
     setMediaStatus(
       label
-        ? "Live sample. Your text stays on this device."
+        ? "On this device only."
         : "Sample creative ready.",
     );
   }
@@ -256,6 +258,7 @@ export default function Experience() {
     (opener.current ?? watch.current)?.focus({ preventScroll: true });
   }
   function preset(i, button) {
+    setTool("Samples");
     flyPoster(button, studio.current?.querySelector(".screen"));
     changeCreative({
       ...sample,
@@ -283,7 +286,7 @@ export default function Experience() {
       <a className="skip" href="#preview">
         Skip to preview
       </a>
-      <ChapterRail />
+      <SectionNavigation />
       <main>
         <Reel onTry={showPlacement} />
         <ContextTest onTry={showPlacement} />
@@ -322,8 +325,7 @@ export default function Experience() {
             }}
           >
             <div className="lead">
-              <h2 id="studio-title">Put your brand <em>here.</em></h2>
-              <p>Type a name, choose a poster or drop in your own ad.</p>
+              <h2 id="studio-title">See your ad here.</h2>
             </div>
             <div className="preview-figure">
               <div
@@ -368,51 +370,9 @@ export default function Experience() {
                 </div>
                 {playbackControl}
               </div>
-              <div className="brand-entry">
-                <label htmlFor="brand-text">Brand name</label>
-                <div className="brand-tools">
-                  <input
-                    id="brand-text"
-                    autoComplete="organization"
-                    placeholder="Type your brand name"
-                    maxLength={24}
-                    enterKeyHint="go"
-                    onKeyDown={(e) => {
-                      if (
-                        e.key === "Enter" &&
-                        brand.trim() &&
-                        !e.nativeEvent.isComposing
-                      ) {
-                        e.preventDefault();
-                        openTheater(e);
-                      }
-                    }}
-                    value={brand}
-                    onChange={(e) => makeSample(e.target.value, tone)}
-                  />
-                  <div className="tones" role="group" aria-label="Brand colour">
-                    {["Blue", "Plum", "Lime"].map((c) => (
-                      <button
-                        type="button"
-                        key={c}
-                        aria-pressed={tone === c}
-                        data-tone={c}
-                        aria-label={c}
-                        disabled={!brand.trim()}
-                        onClick={() => makeSample(brand, c)}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
               <VenueButtons venue={venue} choose={choose} />
               <div className="cue" aria-live="polite" aria-atomic="true">
                 <div>
-                  <span>
-                    {creative?.kind === "sample"
-                      ? "A line for this room"
-                      : "A question for your brief"}
-                  </span>
                   <em key={copyIdea(visibleCreative, venue)}>
                     {copyIdea(visibleCreative, venue)}
                   </em>
@@ -420,83 +380,128 @@ export default function Experience() {
               </div>
             </div>
             <div className="editor">
-              <div className="swipe-label">
-                <b>Sample campaigns</b>
-                <span className="filename">
-                  {creative?.kind === "sample"
-                    ? venues[visibleCreative.index].campaign
-                    : "Choose a poster"}
-                </span>
-              </div>
-              <div
-                className="posters"
-                role="group"
-                aria-label="Campaign samples"
-              >
-                {venues.map((v, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    aria-label={v.campaign}
-                    aria-pressed={
-                      creative?.kind === "sample" && creative.index === i
-                    }
-                    draggable
-                    onPointerMove={(e) => {
-                      if (
-                        e.pointerType === "mouse" &&
-                        !e.buttons &&
-                        (e.movementX || e.movementY) &&
-                        creative?.kind === "sample"
-                      )
-                        setTeaser(i);
-                    }}
-                    onPointerLeave={() => setTeaser(null)}
-                    onDragStart={(e) => {
-                      e.dataTransfer.effectAllowed = "copy";
-                      e.dataTransfer.setData(
-                        "application/x-string-theory",
-                        String(i),
-                      );
+              <div className="creative-tools" role="group" aria-label="Choose creative">
+                {["Samples", "Your brand", "Upload"].map(option => (
+                  <button type="button" key={option} aria-pressed={tool === option}
+                    onClick={() => {
                       setTeaser(null);
-                    }}
-                    onDragEnd={() => setDrop(false)}
-                    onClick={(event) => preset(i, event.currentTarget)}
-                  >
-                    <Ad index={i} />
-                    <i>
-                      <Icon name="tick" size={14} />
-                    </i>
+                      setTool(option);
+                    }}>
+                    {option}
                   </button>
                 ))}
               </div>
-              <div className="file-row">
-                <label className="file-drop">
-                  <Icon name="upload" size={20} />
-                  <span>
-                    {creative?.local ? "Replace file" : "Add your own ad"}
-                  </span>
-                  <input
-                    type="file"
-                    accept="image/*,video/*"
-                    onChange={upload}
-                  />
-                </label>
-                <small>
-                  Image or video up to 10s
-                  <br />
-                  9:16 ideal · 40 MB max
-                </small>
+              <div className="creative-panel">
+                <div className="brand-entry" hidden={tool !== "Your brand"}>
+                  <label htmlFor="brand-text">Brand name</label>
+                  <div className="brand-tools">
+                    <input
+                      id="brand-text"
+                      autoComplete="organization"
+                      placeholder="Enter a name"
+                      maxLength={24}
+                      enterKeyHint="go"
+                      onKeyDown={(e) => {
+                        if (
+                          e.key === "Enter" &&
+                          brand.trim() &&
+                          !e.nativeEvent.isComposing
+                        ) {
+                          e.preventDefault();
+                          openTheater(e);
+                        }
+                      }}
+                      value={brand}
+                      onChange={(e) => makeSample(e.target.value, tone)}
+                    />
+                    <div className="tones" role="group" aria-label="Brand colour">
+                      {["Blue", "Plum", "Lime"].map((c) => (
+                        <button
+                          type="button"
+                          key={c}
+                          aria-pressed={tone === c}
+                          data-tone={c}
+                          aria-label={c}
+                          disabled={!brand.trim()}
+                          onClick={() => makeSample(brand, c)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="posters" hidden={tool !== "Samples"}
+                  role="group"
+                  aria-label="Campaign samples"
+                >
+                  {venues.map((v, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      aria-label={v.campaign}
+                      aria-pressed={
+                        creative?.kind === "sample" && creative.index === i
+                      }
+                      draggable
+                      onPointerMove={(e) => {
+                        if (
+                          e.pointerType === "mouse" &&
+                          !e.buttons &&
+                          (e.movementX || e.movementY) &&
+                          creative?.kind === "sample"
+                        )
+                          setTeaser(i);
+                      }}
+                      onPointerLeave={() => setTeaser(null)}
+                      onDragStart={(e) => {
+                        e.dataTransfer.effectAllowed = "copy";
+                        e.dataTransfer.setData(
+                          "application/x-string-theory",
+                          String(i),
+                        );
+                        setTeaser(null);
+                      }}
+                      onDragEnd={() => setDrop(false)}
+                      onClick={(event) => preset(i, event.currentTarget)}
+                    >
+                      <Ad index={i} />
+                      <i>
+                        <Icon name="tick" size={14} />
+                      </i>
+                    </button>
+                  ))}
+                </div>
+                <div className="file-row" hidden={tool !== "Upload"}>
+                  <label className="file-drop">
+                    <Icon name="upload" size={20} />
+                    <span>
+                      {creative?.local ? "Replace file" : "Choose a file"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*,video/*"
+                      onChange={upload}
+                    />
+                  </label>
+                  <small>
+                    Image or video up to 10s
+                    <br />
+                    9:16 ideal · 40 MB max
+                  </small>
+                </div>
               </div>
               <div className="status-line">
                 <span className="media-status" role="status">
                   {creative?.local && <strong>{creative.name} · </strong>}
-                  {mediaStatus}
+                  {tool === "Upload" || creative?.local || !creative
+                    ? mediaStatus
+                    : tool === "Your brand" && !brand ? "Type to preview"
+                    : creative.kind === "brand" ? creative.brand : venues[visibleCreative.index].campaign}
                 </span>
                 <button
                   className="clear"
                   type="button"
-                  onClick={() => changeCreative(null)}
+                  onClick={() => { changeCreative(null); setTool("Samples"); }}
                   disabled={!creative}
                 >
                   Clear
@@ -504,7 +509,7 @@ export default function Experience() {
               </div>
               <CampaignLink />
               <a href="#how" className="see-steps">
-                See how booking works <Arrow>↓</Arrow>
+                How it works <Arrow>↓</Arrow>
               </a>
             </div>
           </div>

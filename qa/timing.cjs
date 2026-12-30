@@ -18,7 +18,9 @@ const assert = require("node:assert/strict");
         (id) => document.querySelector(id).scrollIntoView({ block: "center" }),
         id,
       );
-      await p.waitForTimeout(200);
+      // IntersectionObserver runs outside the simulated animation clock.
+      const phase = id === "#how" ? "run" : "wait";
+      await p.locator(`.picture[data-anim="${phase}"]`).waitFor({timeout: 5000});
     };
     const frame = () => p.locator(".picture").getAttribute("data-frame");
     const toggle = () =>
