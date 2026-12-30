@@ -40,8 +40,8 @@
 #top .stage[data-inside=true] .hero-group { top: 46%; }
 #top .stage[data-inside=true] header .nav-cta { background: #092347; color: white; border-color: transparent; }
 #top .stage[data-inside=true] header .nav-cta:hover { background: var(--blue); }
-#top .stage[data-inside=true]:not([data-cut=true]) header .mark { filter: brightness(.12); }
-#top .stage[data-inside=true]:not([data-cut=true]) header .mobile-nav span { background: #061d3c; }
+#top .stage[data-inside=true]:not([data-cut=true]) header .mark { filter: brightness(0); }
+#top .stage[data-inside=true]:not([data-cut=true]) header .mobile-nav span { background: #000; }
 #top .stage[data-inside=true] .timeline { color: white; }
 #top .stage[data-inside=true] .track button { color: white; }
 #top .hero-group, #top header, #top .prologue, #top header .mark { transition: color .32s, filter .32s, opacity .65s, visibility .65s; }

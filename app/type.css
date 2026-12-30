@@ -1,0 +1,131 @@
+@font-face {
+  font-family: Geist;
+  src: url(/fonts/geist.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Geist;
+  src: url(/fonts/geist-italic.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --display: Geist, Arial, sans-serif;
+  --ink: #000;
+  --reading: clamp(16px, 1.16vw, 19px);
+}
+body { font-family: var(--display); }
+
+/* Inherit ink from the actual surface, including nested light panels on the
+   dark pages. Keep artwork, customer uploads and the colour picker independent. */
+@layer lettering {
+  :where(body) { --letter: #000; }
+  :where(.stage, .navmenu, .theater, .monitor, .evidence, .finale, .ad-studies,
+    .host-scene, .campaign-title, .guide-end, .st-hours, .st-summary,
+    .blue, .nav-cta, .drop-layer, .shuttle, .to-lab svg, .pill.mobile-book) { --letter: #fff; }
+  :where(.log-sheet, .pin span, #venue-tip, .st-calendar i, .st-venue-shot,
+    .network-controls button, .transport button, .proof-study, .st-north, .skip, .explore:hover,
+    .camera-switch:is(:hover,:focus-visible)) { --letter: #000; }
+  :where(.st-calendar i[data-off=true], .pin[aria-expanded=true] span,
+    .network-controls button:enabled:is(:hover,:focus-visible)) { --letter: #fff; }
+  :where(.round:hover, .play:hover .playicon) { --letter: #000; }
+  :where(.network-controls button:enabled:hover, .navmenu .round:hover) { --letter: #fff; }
+  :where(.stage[data-inside=true]:not([data-cut=true]) header,
+    .stage[data-inside=true] .hero-group) { --letter: #000; }
+  @media (max-aspect-ratio: 11/10) {
+    /* The cream bar remains visible over every colour of the animated iris. */
+    :where(.stage[data-inside=true] header,
+      .stage[data-inside=true]:not([data-cut=true]) .timeline) { --letter: #000; }
+  }
+  @media (min-width:761px) and (min-aspect-ratio:11/10) and (min-height:541px) {
+    :where(.navmenu) { --letter: #000; }
+  }
+  :where(body, main *, .field-guide *, .finale *, .skip):not(:where(
+    .ad, .ad *, .brand-art, .brand-art *, .tones *, .cutout, .moving-print *
+  )) {
+    color: var(--letter) !important;
+  }
+  :where(h1, h2, h3, p, input, button, label, a, .venue-caption strong,
+    .cue em, .location, .week-title .eyeline span, h1 em, h2 em, .room-caption,
+    .caption-body, .ink-link, .navmenu, .network-credit, .guide-links) {
+    font-family: var(--display) !important;
+  }
+}
+
+#top .stage header .mark { filter: brightness(0) invert(1); transition: none; }
+#top .stage[data-inside=true]:not([data-cut=true]) header .mark { filter: brightness(0); }
+#top .stage header .mobile-nav span { background: currentColor; transition-property: transform; }
+#top .stage[data-inside=true] header .nav-cta { background: #091829; }
+#top .navmenu[open] .mobile-book { background: #fff; --letter:#000; border-radius: 32px; }
+#top .stage :is(.hero-group,header,.track button,.playicon) { transition-property: opacity, transform; }
+#top .stage .track button { opacity: 1; }
+#top .stage .track button[aria-pressed=true] .scene-label { font-weight: 650; }
+#top .stage .hero-group .message h1 { font-weight: 550; letter-spacing: -.052em; line-height: 1.025; }
+#top .stage .hero-group .message h1 em,
+:is(main,.field-guide) :is(h1,h2) em, #footer #book h2 em {
+  font-size: 1em; font-weight: 400; letter-spacing: -.05em; line-height: inherit;
+}
+#top .stage .hero-group .message p { font-weight: 420; letter-spacing: -.01em; }
+#top .stage .timeline .play:hover .playicon { background: #fff; }
+#top .stage .timeline .round:hover, .theater .round:hover, #preview .monitor .round:hover {
+  background: #fff;
+}
+#top .stage .timeline .playicon svg { fill: currentColor; }
+#top .stage .pin span { background: #fff; }
+#top .stage .pin[aria-expanded=true] span { background: var(--blue); }
+#top .stage .navmenu[open] .round:hover { background:#000; }
+#top .stage header .nav-cta:hover { background: var(--blue); }
+#top .stage .timeline :focus-visible, #top .stage header :focus-visible { outline-color:currentColor; }
+#top .navmenu[open] a:is(:hover,:focus-visible), .ink-link:hover { text-decoration:underline; text-underline-offset:.22em; }
+#why.network .venue-caption strong { font-weight: 440; letter-spacing: -.045em; }
+#measurement .totals button[aria-pressed=true] strong { font-weight: 680; }
+#preview.preview .brand-tools input::placeholder, .brief-pad input::placeholder { color: #000; }
+#how .chapter-strip button[aria-pressed=true] { font-weight: 660; }
+#how .st-map text { fill: #000; }
+#footer #book h2 em { font-size: .96em; }
+#footer #book .close-copy { text-shadow: 0 1px 5px #06162f45; }
+#footer #book .pill { text-shadow:none; }
+
+@media (max-aspect-ratio:11/10) {
+  #top .stage[data-inside=true] header .mark { filter: brightness(0); }
+  #top .stage[data-inside=true] header .mobile-nav span { background:#000; }
+  #top .stage[data-inside=true] header { text-shadow:none; }
+  #top .stage[data-inside=true]:not([data-cut=true]) .playicon { background:transparent; }
+  #top .stage[data-cut=true] .timeline .playicon { background:#000; --letter:#fff; }
+  #top .stage[data-cut=true] .timeline .track button i { background:#ffffff66; }
+  #top .stage[data-cut=true] .timeline .track button i b { background:#fff; }
+}
+@media (max-width:760px) {
+  :root {
+    --headline: clamp(31px, 9vw, 40px);
+    --section-title: clamp(28px, 7.6vw, 36px);
+    --reading: clamp(15px, 3.9vw, 17px);
+  }
+  #top .stage .hero-group .message h1 { font-size: min(var(--headline), 6.1cqh); }
+  #top .stage .hero-group .message p {
+    font-size: clamp(14px, 3.8vw, 16px); line-height: 1.4;
+    max-width: 34ch; margin-top: 12px; text-wrap: pretty;
+  }
+  #top .stage .hero-group { gap: clamp(12px, 2.1cqh, 20px); }
+  #top .stage .hero-actions .pill { font-size: clamp(13px,3.45vw,15px); }
+  #top .stage .track .scene-label { font-size: clamp(11px, 3vw, 14px); letter-spacing: -.015em; }
+  #top .navmenu[open] > a:not(:last-child) { font-size: clamp(18px,5vw,22px); }
+  #top .navmenu .guide-links a { font-size:16px; }
+  #comparison .room-intro h2, #why.network .network-head h2,
+  #preview.preview .lead h2, #how .film-heading h2,
+  #measurement.evidence #reporttitle, .field-guide main h2 { font-size:var(--section-title); line-height:1.08; }
+  #why.network .venue-caption strong { font-size:clamp(27px,7vw,34px); }
+  #preview .cue em { font-size:clamp(19px,5vw,24px); }
+  #how .caption-body h3 { font-size:clamp(19px,5.25vw,24px); }
+  main .terrace h2, .field-guide main h1 { font-size:var(--headline); }
+  .field-guide main .campaign-title h1 { font-size:clamp(26px,7.7vw,38px); }
+  #footer #book h2 { font-size:clamp(23px,6.65vw,35px); }
+  #footer #book p { font-size:clamp(14px,3.75vw,17px); }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  #top .stage .hero-group .message h1 { font-size:min(4.9vw,8.2cqh); }
+  #top .stage .hero-group .message p { font-size:13px; margin-top:8px; }
+  #top .stage .hero-actions .pill { font-size:12px; }
+}

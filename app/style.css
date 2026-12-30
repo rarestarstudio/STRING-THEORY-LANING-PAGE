@@ -228,18 +228,24 @@ figcaption,
   gap: 13px;
 }
 .reel {
-  height: 395svh;
+  /* Only the picture follows the browser toolbar. Its scroll distance
+     stays fixed so expanding the viewport cannot change the active venue. */
+  --frame-height: 100vh;
+  --travel: 295vh;
+  height: calc(var(--travel) + var(--frame-height));
   position: relative;
-  background: #090909;
+  background: #fcf3e5;
   color: white;
+}
+@supports (height: 100dvh) {
+  .reel { --frame-height: 100dvh; --travel: 295svh; }
 }
 .stage {
   container-type: size;
   position: sticky;
   touch-action: pan-y pinch-zoom;
   top: 0;
-  height: 100svh;
-  min-height: 500px;
+  height: var(--frame-height);
   isolation: isolate;
   overflow: hidden;
 }
@@ -1236,7 +1242,8 @@ footer span {
 }
 @media (prefers-reduced-motion: reduce) {
   .reel {
-    height: 270svh;
+    --travel: 170vh;
+    --travel: 170svh;
   }
   *,
   *:before,

@@ -1,3 +1,4 @@
+import "lenis/dist/lenis.css";
 import "./style.css";
 import "./polish.css";
 import "./booking.css";
@@ -12,6 +13,8 @@ import "./pavilion.css";
 import "./guides.css";
 import "./edition.css";
 import "./daylight.css";
+import "./type.css";
+import { SmoothScroll } from "./smooth-scroll";
 import { Preloader, startPreloader } from "./preloader";
 export const metadata = {
   title: "String Theory | Digital Ambient Media Network",
@@ -26,6 +29,7 @@ export default function Root({ children }) {
         <script dangerouslySetInnerHTML={{ __html: startPreloader }} />
       </head>
       <body>
+        <SmoothScroll />
         <Preloader />
         {children}
       </body>

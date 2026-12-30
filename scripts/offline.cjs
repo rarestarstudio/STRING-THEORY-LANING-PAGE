@@ -33,6 +33,7 @@ const css = [
   "guides",
   "edition",
   "daylight",
+  "type",
 ]
   .map((sheet) => fs.readFileSync("app/" + sheet + ".css", "utf8"))
   .join("\n")
@@ -41,7 +42,7 @@ const css = [
 const bundle = esbuild.buildSync({
   stdin: {
     contents:
-      "import {createRoot} from 'react-dom/client';import Experience from './app/experience';import {Preloader,startPreloader} from './app/preloader';Function(startPreloader)();createRoot(document.getElementById('app')).render(<><Preloader/><Experience/></>);",
+      "import {createRoot} from 'react-dom/client';import {SmoothScroll} from './app/smooth-scroll';import Experience from './app/experience';import {Preloader,startPreloader} from './app/preloader';Function(startPreloader)();createRoot(document.getElementById('app')).render(<><SmoothScroll/><Preloader/><Experience/></>);",
     loader: "jsx",
     resolveDir: process.cwd(),
   },
@@ -55,6 +56,7 @@ const html =
   '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>String Theory | Digital Ambient Media</title><link rel="icon" href="' +
   media["/brand/icon.png"] +
   '"><style>' +
+  fs.readFileSync("node_modules/lenis/dist/lenis.css","utf8") +
   css +
   '</style><body><div id="app"></div><script>window.__assets=' +
   JSON.stringify(media) +

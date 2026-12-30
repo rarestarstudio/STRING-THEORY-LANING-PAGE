@@ -114,8 +114,7 @@ export default function Reel({ onTry }) {
     control = useRef({}),
     menu = useRef(null);
   const [active, setActive] = useState(0),
-    [playing, setPlaying] = useState(false),
-    [reduced, setReduced] = useState(false);
+    [playing, setPlaying] = useState(false);
   useEffect(() => {
     const host = rail.current,
       stage = host.querySelector(".stage"),
@@ -142,10 +141,10 @@ export default function Reel({ onTry }) {
       player = 0,
       paused = true,
       cafeChosen = false,
-      lastFrame = 0;
+      pendingCut;
     const measure = () => {
       W = stage.clientWidth;
-      H = stage.clientHeight;
+      H = stage.getBoundingClientRect().height;
       const bounds = host.getBoundingClientRect();
       origin = window.scrollY + bounds.top;
       limit = Math.max(1, bounds.height - H);
@@ -163,7 +162,6 @@ export default function Reel({ onTry }) {
       });
       const diameter = 2.25 * Math.hypot(W, H);
       Object.assign(iris.style, { width: px(diameter), height: px(diameter) });
-      setReduced(mq.matches);
       cancelAnimationFrame(raf);
       draw();
       stage.classList.add("ready");
@@ -171,20 +169,7 @@ export default function Reel({ onTry }) {
     function draw(now) {
       raf = 0;
       let p = clamp((window.scrollY - origin) / limit) * NUM;
-      // Dampen coarse wheel steps on the visual layer only. Never intercept input.
-      if (
-        now &&
-        paused &&
-        !mq.matches &&
-        Math.abs(p - progress) < 0.78 &&
-        Math.abs(p - progress) > 0.0007 &&
-        window.scrollY < limit + origin
-      ) {
-        const factor = 1 - Math.exp(-Math.min(34, now - lastFrame) / 60);
-        p = mix(progress, p, factor);
-        raf = requestAnimationFrame(draw);
-      }
-      lastFrame = now || 0;
+      // Lenis eases the wheel once. Touch and keyboard follow native scroll.
       progress = p;
       const inside = cafeChosen || p > .022 || !paused;
       stage.dataset.inside = String(inside);
@@ -302,6 +287,8 @@ export default function Reel({ onTry }) {
       if (!raf) raf = requestAnimationFrame(draw);
     }
     function stop() {
+      pendingCut?.skipTransition();
+      pendingCut = undefined;
       paused = true;
       cancelAnimationFrame(player);
       setPlaying(false);
@@ -321,8 +308,21 @@ export default function Reel({ onTry }) {
         initial = progress;
       if (mq.matches || Math.abs(initial - i) > 1.1) {
         const land = () => { seek(i); draw(); };
-        if (!mq.matches && document.startViewTransition) document.startViewTransition(land);
-        else land();
+        if (mq.matches || !document.startViewTransition) land();
+        else {
+          const cut = document.startViewTransition(() => {
+            if (pendingCut === cut) land();
+          });
+          // A second tap cancels the snapshot before "ready", but the
+          // browser still invokes its callback. Only the last tap may seek.
+          cut.ready.catch(error => {
+            if (error.name !== "AbortError") throw error;
+          });
+          pendingCut = cut;
+          cut.finished.finally(() => {
+            if (pendingCut === cut) pendingCut = undefined;
+          });
+        }
         return;
       }
       function frame(now) {
@@ -396,15 +396,24 @@ export default function Reel({ onTry }) {
     stage.addEventListener("pointerup", endSwipe);
     measure();
     const introEnd = setTimeout(() => stage.classList.add("settled"), 1100);
+    const viewport = new ResizeObserver(measure);
+    viewport.observe(stage);
+    viewport.observe(host);
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("wheel", stop, { passive: true });
     window.addEventListener("touchstart", onClick, { passive: true });
     window.addEventListener("pointerdown", onClick);
     window.addEventListener("keydown", onKey);
-    mq.addEventListener("change", measure);
+    function motionChange() {
+      stop();
+      measure();
+    }
+    mq.addEventListener("change", motionChange);
     return () => {
       clearTimeout(introEnd);
+      viewport.disconnect();
+      pendingCut?.skipTransition();
       stage.removeEventListener("pointerdown", beginSwipe);
       stage.removeEventListener("pointerup", endSwipe);
       cancelAnimationFrame(raf);
@@ -415,7 +424,7 @@ export default function Reel({ onTry }) {
       window.removeEventListener("touchstart", onClick);
       window.removeEventListener("pointerdown", onClick);
       window.removeEventListener("keydown", onKey);
-      mq.removeEventListener("change", measure);
+      mq.removeEventListener("change", motionChange);
     };
   }, []);
   function go(index, home = false) {
