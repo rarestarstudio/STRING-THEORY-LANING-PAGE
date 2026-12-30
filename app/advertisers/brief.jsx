@@ -46,7 +46,11 @@ export default function Brief() {
         <div className="product-rail" role="group" aria-label="Choose a product category">
           {examples.map(([name], i) => (
             <button key={name} aria-pressed={index === i} onClick={() => setIndex(i)}>
-              <img alt="" src={"/art/" + venues[i].id + ".webp"} />{name}
+              <img alt="" src={"/art/" + venues[i].id + "-sm.webp"}
+                onError={e => {
+                  const img = e.currentTarget;
+                  if (img.src.endsWith("-sm.webp")) img.src = img.src.replace("-sm.webp", ".webp");
+                }} />{name}
             </button>
           ))}
         </div>
@@ -55,6 +59,7 @@ export default function Brief() {
         <div>
           <p className="folio">{category} / {venue.name}</p>
           <h2 id="brief-heading">Your brief.</h2>
+          <p className="brief-example">{decision}</p>
           <p>Edit these three lines. Download to keep a copy.</p>
           <a className="ink-link" href={"/?venue=" + venue.id + "#preview"}>Preview a sample <Arrow /></a>
         </div>

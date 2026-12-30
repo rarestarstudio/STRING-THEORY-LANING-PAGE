@@ -31,9 +31,9 @@ export function Logo() {
   return (
     <img
       className="mark"
-      src={url("/brand/wordmark.png")}
-      width="250"
-      height="68"
+      src={url("/brand/wordmark.svg")}
+      width="1524"
+      height="432"
       alt="String Theory"
     />
   );
@@ -144,6 +144,7 @@ export function Room({
   creative,
   play = false,
   still = false,
+  loading = "lazy",
   className = "",
 }) {
   return (
@@ -156,6 +157,8 @@ export function Room({
           className="photo"
           width={1672}
           height={941}
+          loading={loading}
+          decoding="async"
           alt={venue.alt}
           src={url("/stills/" + venue.id + ".webp")}
         />

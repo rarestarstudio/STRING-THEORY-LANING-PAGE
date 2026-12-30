@@ -6,13 +6,14 @@ import { flyPoster, viewSwipe } from "./gesture";
 import { SectionNavigation } from "./chapters";
 import { Perspective } from "./perspective";
 import { Network } from "./network";
+import { Still } from "./still";
 import { ContextTest } from "./context";
 import { Finale } from "./finale";
 import Walkthrough from "./walkthrough";
 import Report from "./report";
 import { CampaignLink, Icon } from "./shared";
 import { Room, Ad, Arrow, Logo } from "./room";
-import { sample, venues, copyIdea, url } from "./venues";
+import { sample, venues, copyIdea } from "./venues";
 
 function checkMedia(kind, url) {
   return new Promise((resolve, reject) => {
@@ -450,6 +451,8 @@ export default function Experience() {
                           setTeaser(i);
                       }}
                       onPointerLeave={() => setTeaser(null)}
+                      onFocus={() => { if (creative?.kind === "sample") setTeaser(i); }}
+                      onBlur={() => setTeaser(null)}
                       onDragStart={(e) => {
                         e.dataTransfer.effectAllowed = "copy";
                         e.dataTransfer.setData(
@@ -462,7 +465,7 @@ export default function Experience() {
                       onClick={(event) => preset(i, event.currentTarget)}
                     >
                       <Ad index={i} />
-                      <i>
+                      <i aria-hidden="true">
                         <Icon name="tick" size={14} />
                       </i>
                     </button>
@@ -568,8 +571,8 @@ export default function Experience() {
         />
         <Report />
         <section className="terrace" id="campaign" aria-labelledby="campaign-title">
-          <img src={url("/stills/day-terrace.webp")} width="1881" height="836"
-            loading="lazy" alt="A student in a cobalt hoodie walking into the afternoon sun." />
+          <Still name="day-terrace" width={1881} height={836} small={1170}
+            sizes="(max-width: 760px) 151vw, 100vw" alt="A student in a cobalt hoodie walking into the afternoon sun." />
           <div>
             <h2 id="campaign-title">Where will they<br /><em>see your ad?</em></h2>
             <CampaignLink />

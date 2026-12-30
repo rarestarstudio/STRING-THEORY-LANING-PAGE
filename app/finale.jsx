@@ -8,7 +8,15 @@ export function Finale() {
       <section id="book" tabIndex={-1} className="closing" aria-labelledby="closing-title">
         <div className="horizon" aria-hidden="true">
           <img src={url("/stills/pavilion-end.webp")} width="1586" height="992" loading="lazy" alt="" />
-          <img className="hill" src={url("/stills/pavilion-hill.webp")} width="1586" height="540" loading="lazy" alt="" />
+          <picture>
+            <source media="(max-width: 760px)" width="720" height="540"
+              srcSet={url("/stills/pavilion-hill-portrait.webp")} />
+            <img className="hill" src={url("/stills/pavilion-hill.webp")} width="1586" height="540"
+              loading="lazy" alt="" onError={({currentTarget}) => {
+                const source = currentTarget.previousElementSibling;
+                if (source.media !== "not all") source.media = "not all";
+              }} />
+          </picture>
         </div>
         <a className="signature" href={BOOK_URL} referrerPolicy="no-referrer" aria-label="String Theory booking">
           <img className="mark" src={url("/brand/wordmark.svg")} width="1524" height="432" alt="String Theory" loading="lazy" />

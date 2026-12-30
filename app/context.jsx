@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Ad, Arrow } from "./room";
-import { Perspective } from "./perspective";
-import { url, venues } from "./venues";
+import { Still } from "./still";
 
 const choices = [
   {
@@ -27,7 +26,6 @@ export function ContextTest({ onTry }) {
   const touched = useRef(false);
   const drag = useRef(null);
   const [value, setValue] = useState(0);
-  const [split, setSplit] = useState(true);
   const [product, setProduct] = useState(1);
   const [dragging, setDragging] = useState(false);
   const selected = value >= 50 ? 1 : 0;
@@ -71,8 +69,7 @@ export function ContextTest({ onTry }) {
     drag.current = {
       x: e.clientX,
       y: e.clientY,
-      start: split && matchMedia("(min-width: 961px)").matches ? 50 : value,
-      split: split && matchMedia("(min-width: 961px)").matches,
+      start: value,
       moved: false,
       width: e.currentTarget.clientWidth,
     };
@@ -85,7 +82,6 @@ export function ContextTest({ onTry }) {
     if (!pointer.moved && (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(dy)))
       return;
     pointer.moved = true;
-    setSplit(false);
     setDragging(true);
     setValue(
       Math.min(100, Math.max(0, pointer.start + (dx / pointer.width) * 100)),
@@ -100,9 +96,7 @@ export function ContextTest({ onTry }) {
     if (e.type === "pointercancel") return setValue(pointer.start);
     if (!pointer.moved) {
       if (Math.abs(e.clientY - pointer.y) < 7) {
-        setSplit(false);
-        const side = pointer.x < e.currentTarget.getBoundingClientRect().left + pointer.width / 2 ? 0 : 1;
-        show(pointer.split ? side : 1 - selected);
+        show(1 - selected);
       }
     } else if (Math.abs(dx) > pointer.width * 0.12) {
       show(dx > 0 ? 1 : 0);
@@ -141,8 +135,6 @@ export function ContextTest({ onTry }) {
         </div>
         <figure
           className="compare"
-          data-split={split}
-          onKeyDownCapture={(e) => { if (e.key !== "Tab") setSplit(false); }}
           onFocusCapture={() => {
             touched.current = true;
           }}
@@ -165,36 +157,23 @@ export function ContextTest({ onTry }) {
           >
             <div className="pair-plates">
               {choices.map((place) => (
-                <img
-                  key={place.name}
-                  draggable={false}
-                  loading="lazy"
-                  width="724"
-                  height="362"
+                <Still
+                  key={place.id}
+                  name={"pair-" + place.id}
+                  small={792}
+                  sizes="(max-width: 960px) 89vw, 59vw"
+                  width={place.id === "gym" ? 1716 : 1848}
+                  height={place.id === "gym" ? 780 : 840}
                   alt=""
-                  src={url("/stills/pair-" + place.id + ".webp")}
                 />
               ))}
               <div className="screen">
                 <Ad index={product} key={product} />
               </div>
             </div>
-            {split && (
-              <div className="duet" aria-hidden="true">
-                {choices.map((place, i) => (
-                  <Perspective
-                    key={place.id}
-                    venue={venues[i]}
-                    creative={{ kind: "sample", index: product }}
-                  />
-                ))}
-              </div>
-            )}
-            <div aria-hidden="true" className="wipe-line">
-              <span>↔</span>
-            </div>
+            <div aria-hidden="true" className="wipe-line" />
           </div>
-          <div className="compare-controls" onPointerDownCapture={() => setSplit(false)}>
+          <div className="compare-controls">
             <button
               type="button"
               aria-pressed={selected === 0}
@@ -271,10 +250,8 @@ export function ContextTest({ onTry }) {
             </button>
           </div>
           <figcaption className="room-caption" aria-live="polite" aria-atomic="true">
-            {split && choices.map(place => (
-              <div className="duet-caption" key={place.id}>{place.label}.</div>
-            ))}
             <strong>{moment.label}.</strong>
+            <span>Drag to compare</span>
           </figcaption>
         </figure>
         <a

@@ -25,7 +25,7 @@
   translate: -50% -50%;
   mix-blend-mode: lighten;
 }
-.facade-screen, .stage .location, .placement-link, .duet, .duet-caption { display: none; }
+.facade-screen, .stage .location, .placement-link { display: none; }
 #top .stage header:before { opacity: 0; }
 #top .stage header .nav-cta {
   border: 1px solid #ffffffa6;
@@ -104,24 +104,6 @@
   #comparison .match-grid { grid-template-columns: 24% 72%; column-gap: 4%; max-width: none; }
   #comparison h2 { font-size: 3.48vw; }
   #comparison .room-question { font-size: 1.38vw; }
-  #comparison .pair-photo { aspect-ratio: 2.62; }
-  #comparison .pair-plates { width: 100%; height: auto; aspect-ratio: 2; }
-  #comparison [data-split=true] .duet {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    pointer-events: none;
-  }
-  .duet .room { width: 100%; height: 100%; aspect-ratio: auto; }
-  .duet .angle { right: 0; }
-  #comparison [data-split=true] .pair-plates { opacity: 0; }
-  #comparison [data-split=true] .wire { --reveal: 50%; }
-  #comparison [data-split=true] .wipe-line { left: 50%; }
-  #comparison [data-split=true] .room-caption { grid-template-columns: 1fr 1fr; gap: 0; }
-  #comparison [data-split=true] .room-caption > :not(.duet-caption) { display: none; }
-  .duet-caption { display: block; padding-inline: 1.1vw; }
-  .duet-caption + .duet-caption { border-left: 1px solid #27190644; padding-left: 3vw; }
   #comparison .room-caption p { font-size: clamp(14px,1.2vw,24px); }
 }
 #story .cafe-shot { object-fit: cover; object-position: 70% 50%; }

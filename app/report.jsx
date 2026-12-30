@@ -136,9 +136,9 @@ function SampleRecord({ metric, day }) {
         <div className="log-sheet" key={metric}>
           <div className="log-head">
             <img
-              src={url("/brand/wordmark.png")}
-              width="250"
-              height="68"
+              src={url("/brand/wordmark.svg")}
+              width="1524"
+              height="432"
               alt="String Theory"
               loading="lazy"
             />
@@ -269,7 +269,7 @@ export default function Report() {
           </div>
           <div className="chart-caption">
             <b>{m.label} by day</b>
-            <span>Select a day to see its record</span>
+            <span>{days[visibleDay]} {visibleDay + 7} Dec · {m.data[visibleDay]}</span>
           </div>
           <div
             className="bars"

@@ -243,3 +243,11 @@
 @media (prefers-reduced-motion:no-preference) {
   .essay-still { animation: develop .4s var(--glide) both; }
 }
+
+.site-visit .visit-caption {
+  display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+  padding-top:6px;
+}
+.site-visit .visit-caption :is(small,.ink-link) { margin:0; font-size:14px; }
+.site-visit label:has(:checked) strong { text-decoration:underline; text-underline-offset:.24em; }
+.field-guide .brief-pad p.brief-example { font-weight:550; margin-block:1.2em .5em; }

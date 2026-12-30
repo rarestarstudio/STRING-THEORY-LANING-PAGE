@@ -30,6 +30,7 @@ export default function HowItWorks() {
         <ol>
           {steps.map(([name, title, detail, target, label], i) => (
             <li key={name}>
+              {i === 1 && <img className="mobile-detail" alt="The café at dusk." loading="lazy" src="/stills/street.webp" />}
               {i === 2 && <img className="mobile-detail" alt="Brownie sundae close-up" loading="lazy" src="/stills/brownie.webp" />}
               <p className="folio">0{i+1} / {name}</p>
               <h2>{title}</h2>

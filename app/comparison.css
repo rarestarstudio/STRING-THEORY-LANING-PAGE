@@ -57,7 +57,7 @@
 #comparison .compare[data-drag="true"] { --snap: 0s; }
 #comparison .pair-photo {
   width: 100%;
-  aspect-ratio: 2;
+  aspect-ratio: 2.2;
   border-radius: 0;
   order: 0;
   animation: none;
@@ -69,9 +69,14 @@
   transform: none;
 }
 #comparison .pair-plates > img:nth-child(2) {
-  /* The gym display is four pixels to the right in the 724px source. */
-  left: -.55%;
-  clip-path: inset(0 calc(100% - var(--reveal) - .55%) 0 0);
+  left: 0;
+  clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
+}
+#comparison .pair-plates .screen {
+  left: 69.15%;
+  top: 10.95%;
+  width: 18.35%;
+  height: 70.85%;
 }
 #comparison .wipe-line { left: var(--reveal); }
 #comparison .compare-controls { order: 1; margin: 0; padding: 6px 0; gap: 12px; }
@@ -80,7 +85,7 @@
 #comparison .room-caption {
   order: 2;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto auto;
   align-items: baseline;
   gap: clamp(16px, 2.8vw, 50px);
   text-align: start;

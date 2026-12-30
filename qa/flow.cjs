@@ -20,7 +20,7 @@ const { chromium } = require("playwright");
       page.on("request", (request) => {
         if (
           /^https?:/.test(request.url()) &&
-          !request.url().startsWith(url + "/")
+          new URL(request.url()).origin !== new URL(url).origin
         )
           outgoing.push(request.url());
       });

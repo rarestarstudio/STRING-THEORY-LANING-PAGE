@@ -629,7 +629,7 @@ export default function Walkthrough({
         <div className="film-heading">
           <div className="eyeline">
             <Signet />
-            How booking works
+            How booking works <span className="step-number">0{frame + 1} / 04</span>
           </div>
           <h2 id="how-title">
             From idea to <em>screen.</em>

@@ -34,7 +34,7 @@ function Still({ index }) {
         </div>
       );
     default:
-      return <img src="/stills/pavilion-table.webp" alt="Brownie sundae and two cups of coffee." />;
+      return <img loading="lazy" src="/stills/pavilion-table.webp" alt="Brownie sundae and two cups of coffee." />;
   }
 }
 

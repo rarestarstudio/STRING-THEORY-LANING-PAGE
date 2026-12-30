@@ -15,6 +15,7 @@ const data = (name) =>
 const media = {};
 for (const folder of ["brand", "art", "stills"])
   for (const name of fs.readdirSync("public/" + folder)) {
+    if (name.endsWith("-sm.webp")) continue;
     const key = "/" + folder + "/" + name;
     media[key] = data(key);
   }

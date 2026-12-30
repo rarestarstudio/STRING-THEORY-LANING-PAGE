@@ -15,6 +15,7 @@ const places = [
 export function Network({ onTry }) {
   const row = useRef(null);
   const drag = useRef(null);
+  const destination = useRef(null);
   const [active, setActive] = useState(0);
   const [nearby, setNearby] = useState(false);
 
@@ -24,6 +25,11 @@ export function Network({ onTry }) {
     const travel = el.scrollWidth - el.clientWidth;
     if (!travel) return;
     const position = Math.max(0, Math.min(1, el.scrollLeft / travel));
+    const target = destination.current;
+    if (target !== null) {
+      if (Math.abs(el.scrollLeft - el.children[target].offsetLeft) > 1) return;
+      destination.current = null;
+    }
     setActive(Math.round(position * (places.length - 1)));
   }
 
@@ -51,6 +57,9 @@ export function Network({ onTry }) {
   function select(index) {
     const el = row.current;
     if (!places[index]) return;
+    // A second arrow press should advance even while the first is animating.
+    destination.current = index;
+    setActive(index);
     el.scrollTo({
       left: el.children[index].offsetLeft,
       behavior: motionAllowed() ? "smooth" : "instant",
@@ -58,7 +67,8 @@ export function Network({ onTry }) {
   }
 
   function navigate(e) {
-    const target = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: places.length - 1 }[e.key];
+    const current = destination.current ?? active;
+    const target = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: places.length - 1 }[e.key];
     if (target == null) return;
     e.preventDefault();
     const index = Math.max(0, Math.min(target, places.length - 1));
@@ -113,23 +123,37 @@ export function Network({ onTry }) {
       <div className="network-row" role="group" id="venue-gallery"
         onKeyDown={navigate}
         onDragStart={e => e.preventDefault()}
+        onWheel={() => { destination.current = null; }}
         onPointerDown={e => {
+          destination.current = null;
           drag.current = null;
           if (e.pointerType === "mouse" && e.button === 0)
-            drag.current = { x: e.clientX, id: e.pointerId, moved: false };
+            drag.current = { x: e.clientX, id: e.pointerId, left: e.currentTarget.scrollLeft, start: active, moved: false };
         }}
         onPointerMove={e => {
           const d = drag.current;
-          if (!d || !e.buttons || d.id !== e.pointerId || Math.abs(d.x - e.clientX) < 8) return;
-          d.moved = true;
-          e.currentTarget.setPointerCapture(e.pointerId);
+          if (!d || !e.buttons || d.id !== e.pointerId) return;
+          const el = e.currentTarget;
+          if (!d.moved) {
+            if (Math.abs(d.x - e.clientX) < 8) return;
+            el.setPointerCapture(e.pointerId);
+            el.dataset.dragging = "true";
+            d.moved = true;
+          }
+          el.scrollLeft = d.left + d.x - e.clientX;
         }}
         onPointerUp={e => {
           const d = drag.current;
-          if (d?.moved && d.id === e.pointerId && Math.abs(d.x - e.clientX) > 36)
-            select(active + Math.sign(d.x - e.clientX));
+          if (!d?.moved || d.id !== e.pointerId) return;
+          delete e.currentTarget.dataset.dragging;
+          const dx = d.x - e.clientX;
+          const step = Math.abs(dx) > 36 ? Math.sign(dx) : 0;
+          select(Math.max(0, Math.min(places.length - 1, d.start + step)));
         }}
-        onPointerCancel={() => { drag.current = null; }}
+        onPointerCancel={e => {
+          delete e.currentTarget.dataset.dragging;
+          drag.current = null;
+        }}
         onClickCapture={e => {
           if (drag.current?.moved && e.detail) { e.preventDefault(); e.stopPropagation(); }
           drag.current = null;

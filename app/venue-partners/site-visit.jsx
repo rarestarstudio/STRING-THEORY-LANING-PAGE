@@ -27,13 +27,16 @@ export default function SiteVisit() {
   return (
     <section id="visit" className="site-visit">
       <div>
-        <p className="folio">On site / {checked.length} of 4 reviewed</p>
+        <p className="folio" role="status">{venues[room].name} / {checked.length} of 4 reviewed</p>
         <h2>Screen checklist.</h2>
         <div className="site-choices" role="group" aria-label="Venue type">
           {venues.map(({ name }, i) => <button key={name} onClick={() => setRoom(i)} aria-pressed={i === room}>{name}</button>)}
         </div>
         <Perspective key={room} venue={venues[room]} creative={{ ...sample, index: room }} />
-        <small>Example placement</small>
+        <div className="visit-caption">
+          <small>Example placement</small>
+          <a className="ink-link" href={"/?venue=" + venues[room].id + "#preview"}>Try your ad <Arrow /></a>
+        </div>
       </div>
       <div>
         {checks.map(([title, note], i) => (
