@@ -27,6 +27,7 @@ const { chromium } = require("playwright"),
       [375, 900],
       [390, 844],
       [414, 736],
+      [720, 740],
       [768, 1024],
       [820, 720],
       [1024, 768],
@@ -38,7 +39,8 @@ const { chromium } = require("playwright"),
     ]) {
       await p.setViewportSize({ width, height });
       for (let i of [0, 1, 2, 3]) {
-        await seek(i);
+        // At zero the pavilion covers the café. Enter the room before checking its crop.
+        await seek(i === 0 ? 0.06 : i);
         const err = await p.evaluate(async (i) => {
           await new Promise(requestAnimationFrame);
           const box = (selector) =>
@@ -57,6 +59,10 @@ const { chromium } = require("playwright"),
           if (Math.abs(d.x - dock.x) > 1.25 || Math.abs(d.y - dock.y) > 1.25)
             list.push("dock");
           if (d.left < 3 || d.right > innerWidth) list.push("screen edge");
+          if (innerWidth <= 900 && innerWidth <= innerHeight) {
+            if (d.bottom > c.top || d.left < innerWidth * .03) list.push("mobile display crop");
+            if (Math.abs(d.width / d.height - 184 / 299) > .01) list.push("stretched TV");
+          }
           if (c.top < h.bottom - 1) list.push("copy with header");
           if (c.bottom > a.top)
             list.push("buttons with copy " + Math.round(c.bottom - a.top));
@@ -72,7 +78,7 @@ const { chromium } = require("playwright"),
       }
     }
     assert.deepEqual(failures, []);
-    console.log("Geometry passed at 12 viewport sizes");
+    console.log("Geometry passed at 13 viewport sizes");
     await p.setViewportSize({ width: 1440, height: 900 });
     await seek(0);
     await p.locator(".play").click();

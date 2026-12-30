@@ -1,3 +1,19 @@
+/* Curve the photo mounts, keeping the actual ad canvases square. */
+:root { --photo-radius: clamp(18px, 2vw, 30px); }
+#comparison .pair-photo, #why.network .place-photo,
+#preview.preview .monitor, #how .picture, #measurement.evidence .record,
+.field-guide :is(.ad-scene .room, .site-visit .room, .essay-still, .mobile-detail) {
+  border-radius: var(--photo-radius);
+  overflow: hidden;
+  isolation: isolate;
+}
+.field-guide :is(.campaign-print, .print-study > div) { border-radius: 10px; overflow: hidden; }
+#comparison .pair-photo { box-shadow: 0 8px 28px #46261324; }
+#preview.preview .posters :is(button,.ad) { border-radius: 9px; }
+#preview.preview :is(.brand-tools,.file-drop) { border-radius: 12px; }
+#how .st-venue-shot { border-radius: 3cqw; }
+#how .st-venue-shot > :is(img,.room) { border-radius: 2cqw; }
+
 /* Fixed registration across the four sunlight frames. */
 #top .stage { background: #f8e9d5; }
 #top .still {
@@ -46,9 +62,32 @@
   #top .stage[data-inside=true] .timeline .track button i b { background: #2044eb; }
   #top .stage[data-inside=true] header { top: 0; height: max(7cqh,48px); background:#fcf3e5; left:0; right:0; padding-inline:var(--edge); }
 }
+/* Phone crops keep both the portrait TV and the person in the shot.
+   The rendered photo and the flying creative share the same 2:1 geometry. */
+@media (max-width: 900px) and (orientation: portrait) {
+  #top .stage { --frame-top: max(52px, 7.6cqh); }
+  #top .still {
+    width: clamp(112cqw, 86cqh, 182cqw);
+    top: var(--frame-top);
+    right: 3cqw;
+    height: auto;
+    aspect-ratio: 2;
+    clip-path: inset(0 0 max(0px, 100% - 43cqh) calc(100% - 94cqw) round var(--photo-radius));
+  }
+  #top .shade { background: none; }
+  #top .stage[data-inside=true] .hero-group {
+    top: calc(var(--frame-top) + min(43cqh, 91cqw) + clamp(12px, 2.4cqh, 26px));
+  }
+}
 @media (max-height:540px) and (orientation:landscape) {
   #top .stage .day-location { display: none !important; }
 }
+@media (max-height: 420px) and (max-width: 640px) and (orientation: landscape) {
+  #top .stage .hero-actions { gap: 10px; }
+  #top .stage .hero-actions .pill { font-size: 12px; }
+  #top .stage .hero-actions .blue { padding-inline: 10px; }
+}
+
 @media (prefers-reduced-motion:reduce) {
   #top .stage,.prologue { transition: none; }
 }
@@ -120,7 +159,7 @@
 #preview.preview .lead h2 { font-size:clamp(32px,3.3vw,56px); }
 #preview.preview :is(.creative-tools,.venue-buttons,.status-line) { border-color:#132e5040; }
 #preview.preview .creative-tools button[aria-pressed=true],#preview.preview .creative-tools button:hover { color:#1434bf; border-color:currentColor; }
-#preview.preview .monitor { box-shadow:none; border-radius:0; color:white; }
+#preview.preview .monitor { box-shadow:none; color:white; }
 #preview.preview .monitor .room { aspect-ratio:1.55; }
 #preview.preview .brand-tools, #preview.preview .file-drop { color:#0c2442; background:#fff; border:1px solid #46576d; }
 #preview.preview .brand-tools input, #preview.preview .brand-tools input::placeholder { color:#193457; }
@@ -131,7 +170,7 @@
 #preview.preview .monitor :focus-visible { outline-color:white; }
 #how { background:#e4edff; color:#0c2442; padding-block:clamp(46px,5.5vw,104px); }
 #how .film-grid { width:calc(100% - 2 * var(--edge)); margin-inline:auto; }
-#how .picture { box-shadow:0 16px 36px #18388216; border-radius:4px; }
+#how .picture { box-shadow:0 16px 36px #18388216; }
 #how .film-heading h2 { max-width:12ch; }
 #how .film-heading h2 em { color: #193ecd; }
 #how :is(.film-heading .eyeline,.caption-body h3,.caption-body p,.stamp,.stamp span,.chapter-strip button) { color:#0a2548; text-shadow:none; }
@@ -151,9 +190,9 @@ main .terrace h2 { font:530 clamp(52px,6.7vw,142px)/1.01 var(--display); letter-
 main .terrace h2 em { font:italic 400 1.08em/1.05 Editorial,Georgia,serif; letter-spacing:-.025em; color:#1436bd; }
 .terrace .pill { margin-top:clamp(20px,2.4vw,46px); color:white; }
 @media (max-width:760px) {
-  .terrace { aspect-ratio:auto; }
-  .terrace > img { position:static; height:auto; aspect-ratio:1.44; object-position:86% center; }
-  .terrace > div { padding-block:32px 44px; background:#fff5e1; }
+  .terrace { aspect-ratio:auto; padding:var(--edge) var(--edge) 0; background:#fff5e1; }
+  .terrace > img { position:static; height:auto; aspect-ratio:1.32; object-position:96% center; border-radius:var(--photo-radius); }
+  .terrace > div { padding:26px 0 40px; }
   main .terrace h2 { font-size:clamp(44px,11vw,70px); }
 }
 @media(prefers-reduced-motion:no-preference) {
@@ -163,7 +202,7 @@ main .terrace h2 em { font:italic 400 1.08em/1.05 Editorial,Georgia,serif; lette
   .field-guide .site-visit label, .field-guide .brief-pad input { transition:background-color .25s; }
   .field-guide .site-visit label:hover, .field-guide .brief-pad input:focus { background:#edefff; }
   @supports (animation-timeline:view()) {
-    .terrace > img { animation:terrace-light linear both; animation-timeline:view(); animation-range:entry 0% cover 75%; }
+    @media (min-width:761px) { .terrace > img { animation:terrace-light linear both; animation-timeline:view(); animation-range:entry 0% cover 75%; } }
     @keyframes terrace-light { from { scale:1.045; } to { scale:1; } }
   }
 }

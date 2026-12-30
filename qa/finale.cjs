@@ -8,7 +8,7 @@ const assert = require("node:assert/strict");
   try {
     const host = "https://book.stringtheoryads.in/";
     const url = process.env.TEST_URL || "http://127.0.0.1:3000";
-    for (const [width, height] of [[1586, 992], [390, 844], [320, 568], [768, 1024]]) {
+    for (const [width, height] of [[1586, 992], [390, 844], [320, 568], [568, 320], [768, 1024]]) {
       const page = await browser.newPage({
         viewport: { width, height },
         reducedMotion: width === 1586 ? "no-preference" : "reduce",
@@ -44,6 +44,10 @@ const assert = require("node:assert/strict");
           logo: box(".signature").right < box(".launch-link").left,
           nav: box(".footer-index").bottom < box(".close-copy").top,
           display: box(".close-copy").bottom < art.top + art.height / 3,
+          // The portrait display spans rows 180 through 291 in the 540px hill.
+          clear: art.top + art.height * .54 < box(".footer-baseline").top,
+          visibleAtEnd: art.top + art.height / 3 >= hero.bottom - innerHeight,
+          mobileScale: innerWidth > 760 || art.height >= hero.height * .8,
           centered: Math.abs(art.left + art.width / 2 - innerWidth / 2) < 1,
           baseline: box(".footer-baseline").bottom < hero.bottom,
         };

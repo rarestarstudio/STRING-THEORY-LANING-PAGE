@@ -41,6 +41,7 @@ footer.finale {
 }
 #footer .hill {
   position: absolute;
+  left: 0;
   width: 100%;
   height: 54.4355%;
   top: 38.30645%;
@@ -166,11 +167,19 @@ footer.finale {
 @media (max-width: 760px) {
   #footer { --edge: 6%; }
   #footer #book { height: clamp(730px, 100svh, 980px); }
+  /* Scale the original hill as a single photograph. Its illuminated sign is
+     centred at x=50% and spans y=33%..54% of the hill, clear of both text rows. */
+  #footer .horizon { width: 160cqh; }
+  #footer .hill {
+    width: 150%; height: auto; max-width: none;
+    left: -25%; top: 30%;
+    mask-image: linear-gradient(transparent, black 24%);
+  }
   #footer .horizon:after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(#03192c14, #051f3d47 36%, transparent 54%);
+    background: linear-gradient(#03192c14, #051f3d66 36%, transparent 56% 74%, #021022ba 95%);
   }
   #footer .signature { left: var(--edge); top: 4%; width: clamp(88px, 24vw, 128px); }
   #footer .footer-index {
@@ -199,13 +208,27 @@ footer.finale {
   #footer #book .pill { margin-top: 21px; }
   #footer .footer-baseline {
     grid-template-columns: auto 1fr;
-    bottom: 5%;
+    bottom: max(5%, env(safe-area-inset-bottom));
     translate: none;
     font-size: clamp(11px, 3.1vw, 14px);
     row-gap: 6px;
   }
   #footer .footer-baseline small { grid-column: 1; }
   #footer .toplink { grid-area: 1 / 2 / 3 / 3; }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  #footer .hill { top: 33%; }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  #footer .hill {
+    width: 128%; height: auto; max-width: none;
+    left: -14%; top: 33%;
+    mask-image: linear-gradient(transparent, black 22%);
+  }
+  #footer .horizon:after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(transparent 72%, #021022b0);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   #footer a, #footer .arrow { transition: none; }
