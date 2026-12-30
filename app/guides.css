@@ -251,3 +251,16 @@
 .site-visit .visit-caption :is(small,.ink-link) { margin:0; font-size:14px; }
 .site-visit label:has(:checked) strong { text-decoration:underline; text-underline-offset:.24em; }
 .field-guide .brief-pad p.brief-example { font-weight:550; margin-block:1.2em .5em; }
+
+/* A first-party campaign availability page; keep the existing landing artwork unchanged. */
+.portal-status { min-height: 100svh; display: flex; flex-direction: column; }
+.portal-status-mast, .portal-status-foot { padding: 24px var(--margin); }
+.portal-status-mast { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.portal-status-mast .mark { width: clamp(110px, 9vw, 175px); filter: brightness(0) saturate(100%); }
+.portal-status-mast a:last-child { display: flex; align-items: center; gap: .5em; font-weight: 650; font-size: 14px; }
+.portal-status-main { flex: 1; padding: clamp(60px, 10vh, 150px) var(--margin); display: flex; flex-direction: column; justify-content: center; }
+.portal-status-main h1 { max-width: 14ch; }
+.portal-status-main p:not(.folio) { max-width: 55ch; margin-block: 28px; }
+.portal-status-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
+.portal-status-foot { font-size: 13px; border-top: 1px solid #0c1c2f22; color: #455163; }
+@media (max-width: 380px) { .portal-status-mast a:last-child { font-size: 12px; } }

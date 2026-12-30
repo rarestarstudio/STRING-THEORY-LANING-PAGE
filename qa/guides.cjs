@@ -2,7 +2,7 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const origin = new URL(process.env.TEST_URL || "http://127.0.0.1:3000").origin;
-const booking = "https://book.stringtheoryads.in/";
+const booking = require("../app/portal-routes.mjs").PORTAL.booking;
 const routes = ["/advertisers/", "/venue-partners/", "/how-it-works/"];
 
 async function downloadText(page, label) {

@@ -12,7 +12,7 @@ Read the [art direction prompt](design/ART-DIRECTION.md) and [design rationale](
 - In “Try your ad”, select “Your brand” and type a name to make a monogram poster. Try the poster in different rooms, choose a sample or add a local image or muted video up to 10 seconds and 40 MB. Press Enter in the name field to enlarge the result.
 - How it works is an automatic, one-screen demonstration. Use the chapter names to inspect an individual frame or replay the entire sequence.
 - Reporting has three weekly totals. Select one and then a day to inspect an example event. Sample CSV exports the seven daily rows. These are illustrative figures for a fictional café campaign and are independent of anything added in the preview.
-- Run a campaign and Book a campaign both open https://book.stringtheoryads.in/ in the same tab. The external product handles booking. No local data, venue, brand or files are forwarded.
+- Run a campaign and Book a campaign open the campaign portal only when its approved origin is enabled. Otherwise all campaign and login links open the local /booking-status/ page. No local data, venue, brand or files are forwarded.
 
 ## Field guides
 
@@ -71,3 +71,35 @@ For the walkthrough footage, run node qa/capture.cjs or node qa/capture.cjs mobi
 ## Before public use
 
 The photographs are generated concepts. They do not establish installed hardware or venue permission. Review actual locations, physical dimensions and rights before release. Verify the walkthrough with the booking product owner. Confirm playback, QR tracking and checkout validation capabilities before presenting reporting as live. No visitor tracking, payment, upload service or real campaign reporting runs in this project.
+
+## Connect the campaign portal
+
+Set **both** public build-time settings only after the backend owner verifies a
+single canonical HTTPS origin, including real advertiser authentication, health,
+and the exact booking return URL. Until then leave these unset (including for
+preview deployments).
+
+```dotenv
+NEXT_PUBLIC_BOOKING_ENABLED=true
+NEXT_PUBLIC_BOOKING_ORIGIN=https://book.stringtheoryads.in
+```
+
+The approved alternatives are exactly `https://book.stringtheoryads.in` or
+`https://admin.stringtheoryads.in`, and neither is selected automatically.
+Choose only the actual verified backend origin approved for advertiser access;
+do not configure the marketing website, a guessed subdomain, or a raw EC2 IP.
+The former book origin is not assumed to be migrated. The canonical origin must
+match the backend AUTH_BASE_URL, Firebase authorized web domain and Google callback
+configuration for that deployed service. Booking buttons route to `/booking` (the protected backend retains that return
+path), while the Log in link uses `/signin?next=%2Fdashboard` on the same origin; no intermediate authentication on the
+marketing site and no sensitive data or credentials in these variables.
+
+Check HTTPS `GET /api/health`, anonymous booking redirect and real authorized
+advertiser sign-in through to `/booking` before setting the flag. Keep the fallback
+until those checks pass. Set the flag to false (or remove it) and redeploy the
+static site to return to the honest availability screen.
+```sh
+node --test qa/portal-routes.test.mjs
+# Serve both a default build and a separately enabled candidate, then:
+CHROMIUM_PATH=/usr/bin/chromium TEST_URL=http://127.0.0.1:3000 node qa/portal-handoff.cjs
+```
