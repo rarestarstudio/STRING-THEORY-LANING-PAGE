@@ -5,9 +5,9 @@ import { Perspective } from "../perspective";
 import { venues, sample } from "../venues";
 
 const sightlines = [
-  "Can you see the screen from your table?",
-  "Can you see the screen from the rest area between sets?",
-  "Is the screen visible before shoppers pass the shelf?",
+  "Can diners see the screen from their tables?",
+  "Can people see the screen while resting between sets?",
+  "Can shoppers see the screen as they approach the shelf?",
   "Can students see the screen without blocking the walkway?",
 ];
 
@@ -16,14 +16,14 @@ export default function SiteVisit() {
   const [lists, setLists] = useState({});
   const checks = [
     ["Sightline", sightlines[room]],
-    ["Light", "Does glare obscure the screen at peak hours?"],
-    ["Fit", "Is there power and wall space for a 32-inch vertical screen?"],
-    ["Permission", "Who approves the location, content and photos?"],
+    ["Light", "Can visitors read the screen in bright light?"],
+    ["Fit", "Is there a power socket and space for a 32-inch vertical screen?"],
+    ["Permission", "Who can approve the screen location, ads and photos?"],
   ];
   const checked = lists[room] || [];
-  const summary = ["String Theory / Venue walk", venues[room].name, ...checks.map(([title, note], i) =>
+  const summary = ["String Theory / Screen checklist", venues[room].name, ...checks.map(([title, note], i) =>
     (checked.includes(i) ? "[Reviewed] " : "[To review] ") + title + "\n" + note),
-    "Planning notes only. No location or installation has been approved."].join("\n\n");
+    "This checklist does not approve a location or an installation."].join("\n\n");
   return (
     <section id="visit" className="site-visit">
       <div>
@@ -34,7 +34,7 @@ export default function SiteVisit() {
         </div>
         <Perspective key={room} venue={venues[room]} creative={{ ...sample, index: room }} />
         <div className="visit-caption">
-          <small>Example placement</small>
+          <small>Example screen</small>
           <a className="ink-link" href={"/?venue=" + venues[room].id + "#preview"}>Try your ad <Arrow /></a>
         </div>
       </div>
@@ -48,7 +48,7 @@ export default function SiteVisit() {
         ))}
         <a className="ink-link" download={"String-Theory-" + venues[room].id + "-walk.txt"}
           href={"data:text/plain;charset=utf-8," + encodeURIComponent(summary)}>Save checklist <Arrow>↓</Arrow></a>
-        <small>Your notes stay on this device. Nothing is submitted.</small>
+        <small>Save a copy to keep your notes. Nothing is sent to us.</small>
       </div>
     </section>
   );

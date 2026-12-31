@@ -40,7 +40,7 @@ const { chromium } = require("playwright");
         "auto",
       );
       await page.locator(".track").getByRole("button", { name: /Gym/ }).click();
-      await page.getByRole("heading", { name: /The last rep/ }).waitFor();
+      await page.getByRole("heading", { name: /Protein shakes/ }).waitFor();
       await page.locator(".hero-actions .explore").click();
       await page.waitForURL("**/#why");
       await page.locator(".network-controls button").last().click();

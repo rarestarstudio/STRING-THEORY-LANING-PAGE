@@ -17,9 +17,9 @@ import "./type.css";
 import { SmoothScroll } from "./smooth-scroll";
 import { Preloader, startPreloader } from "./preloader";
 export const metadata = {
-  title: "String Theory | Digital Ambient Media Network",
+  title: "String Theory | Ads on indoor screens",
   description:
-    "String Theory is a digital ambient media network. Put your brand on indoor screens in cafés, gyms, supermarkets and campuses, right where people decide what to buy.",
+    "Preview your ad on screens in cafés, gyms, supermarkets and on campuses. See how to choose a screen, plan when the ad runs and read a sample report.",
   icons: { icon: "/brand/icon.png" },
 };
 export default function Root({ children }) {

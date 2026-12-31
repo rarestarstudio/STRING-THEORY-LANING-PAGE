@@ -30,7 +30,7 @@ const assert = require("node:assert/strict");
         assert.match(await page.locator(sel).first().getAttribute("src"), /\/brand\/wordmark\./);
       }
       assert.deepEqual(await footer.locator(".footer-index strong").allTextContents(), ["Explore", "Campaigns"]);
-      assert.equal(await footer.locator("h2").textContent(), "Put your ad in its element.");
+      assert.equal(await footer.locator("h2").textContent(), "Choose a screen.");
       const links = footer.locator(".footer-index a, .close-copy a");
       assert.deepEqual(await links.evaluateAll((els) => els.map((el) => el.getAttribute("href"))),
         ["#why", "#preview", "#how", "#measurement", host, host]);

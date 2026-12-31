@@ -12,17 +12,17 @@ const venuesByArea = [
     route:
       "M-22 439L204 357L217 393Q219 399 224 397L301 368Q307 365 310 359L319 324",
     from: [74, 404],
-    choose: "Choose an Indiranagar café where friends linger over coffee.",
+    choose: "Choose a café screen that customers can see from their table.",
     timing: [
       [
         18,
         "Evening",
-        "Run the ad from 6 to 9 pm, while there’s still time to order dessert.",
+        "Show the ad from 6 to 9 pm while the café serves dessert.",
       ],
       [
         18,
         "Evening",
-        "Try 6 to 9 pm, when friends stop for coffee and something to share.",
+        "Show the ad during evening coffee, from 6 to 9 pm.",
       ],
     ],
   },
@@ -32,17 +32,17 @@ const venuesByArea = [
     route: "M-20 306L104 261Q110 259 112 265L161 398Q163 403 170 400L319 324",
     from: [66, 275],
     choose:
-      "Pick a Koramangala gym. Put your ad in sight of the benches between sets.",
+      "Choose a gym screen people can see between sets.",
     timing: [
       [
         6,
         "Morning",
-        "Try 6 to 9 am, when people finish a workout on the way to work.",
+        "Run the ad from 6 to 9 am for people who train before work.",
       ],
       [
         8,
         "Morning",
-        "Try 8 to 11 am, as the morning crowd cools down and heads for the exit.",
+        "Run the ad from 8 to 11 am as people finish training.",
       ],
     ],
   },
@@ -53,7 +53,7 @@ const venuesByArea = [
       "M662 233L509 289Q502 291 505 298L514 324Q516 331 510 333L351 391Q346 393 344 386L319 324",
     from: [604, 254],
     choose:
-      "Choose a Jayanagar supermarket. Show your product beside the shelf where people compare it.",
+      "Choose a supermarket screen near your product.",
     timing: [
       [
         16,
@@ -63,7 +63,7 @@ const venuesByArea = [
       [
         11,
         "Midday",
-        "Try 11 am to 2 pm for shoppers deciding what to put in their basket.",
+        "Run the ad from 11 am to 2 pm for lunchtime shoppers.",
       ],
     ],
   },
@@ -73,17 +73,17 @@ const venuesByArea = [
     route: "M209 493L184 424Q181 418 188 416L335 362Q341 360 338 354L319 324",
     from: [198, 463],
     choose:
-      "Pick a campus in HSR Layout. Reach students as they make plans between classes.",
+      "Choose a screen on the way to the campus canteen.",
     timing: [
       [
         14,
         "Afternoon",
-        "Try 2 to 5 pm on weekdays, when classes let out and friends meet up.",
+        "Run the ad on weekdays from 2 to 5 pm between classes.",
       ],
       [
         15,
         "Afternoon",
-        "Try 3 to 6 pm on weekdays, when students leave campus together.",
+        "Run the ad on weekdays from 3 to 6 pm as students leave campus.",
       ],
     ],
   },
@@ -121,26 +121,26 @@ function makePlan(index, chosen, alternate) {
         ? "Brand poster"
         : "Still image";
   const artworkText = video
-    ? "Check the first frame on a portrait display. The clip stays on your device."
+    ? "Check how the video starts. It stays on your device."
     : creative.kind === "image"
-      ? "Check the image against the portrait frame. Keep the offer clear at a glance."
+      ? "Check that the vertical screen shows the full image."
       : creative.kind === "brand"
         ? "Check your name and colours on screen."
-        : "Use a portrait image or a video up to 10 seconds.";
+        : "Use a vertical image or a video up to 10 seconds long.";
   const frames = [
     [
       "Venue",
       "Choose a venue",
       isSample && index === 0 && creative.index === 0
-        ? "A café in Indiranagar for the After Hours sundae."
+        ? "Diners can see the sundae from their table before they ask for the bill."
         : area.choose,
     ],
     ["Timing", "Pick a time", caption],
-    ["Creative", "Add your creative", artworkText],
+    ["Ad", "Prepare your ad", artworkText],
     [
       "Review",
-      "Review your campaign",
-      "Check the venue, hours and artwork.",
+      "Check your plan",
+      "Check the venue, hours and ad. This example does not reserve a screen.",
     ],
   ];
   return {
@@ -629,10 +629,10 @@ export default function Walkthrough({
         <div className="film-heading">
           <div className="eyeline">
             <Signet />
-            How booking works <span className="step-number">0{frame + 1} / 04</span>
+            Online booking is unavailable <span className="step-number">0{frame + 1} / 04</span>
           </div>
           <h2 id="how-title">
-            From idea to <em>screen.</em>
+            Plan your <em>campaign.</em>
           </h2>
         </div>
         <div className="movie">
