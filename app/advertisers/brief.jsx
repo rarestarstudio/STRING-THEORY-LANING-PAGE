@@ -6,10 +6,10 @@ import { venues, sample } from "../venues";
 import { Arrow } from "../room";
 
 const examples = [
-  ["Dessert", "A sundae, just before the bill.", "A brownie sundae to share", "Order one for the table", "Evening coffee"],
-  ["Fitness", "A cold shake after the last set.", "A cold protein shake", "Pick one up at reception", "After a morning workout"],
-  ["Groceries", "Tonight’s recipe, right beside the oil.", "Cold-pressed cooking oil", "Find the gold label on this shelf", "Evening grocery run"],
-  ["Clothing", "A campus drop between classes.", "A limited hoodie drop", "Visit the pop-up by the canteen", "Between afternoon classes"],
+  ["Dessert", "Show diners a sundae before they ask for the bill.", "A brownie sundae to share", "Order one for the table", "Evening coffee"],
+  ["Fitness", "Show gym members where to buy a shake.", "A cold protein shake", "Pick one up at reception", "After a morning workout"],
+  ["Groceries", "Show shoppers a recipe beside the cooking oil.", "Cold-pressed cooking oil", "Find the gold label on this shelf", "Evening grocery run"],
+  ["Clothing", "Tell students where to try on hoodies.", "New hoodies", "Try one on by the canteen", "Between afternoon classes"],
 ];
 
 export default function Brief() {
@@ -23,25 +23,25 @@ export default function Brief() {
   const [category, decision, offer, action, timing] = examples[index];
   const venue = venues[index];
   const brief = notes[index] || { offer, action, timing };
-  const fields = [["offer", "Your offer"], ["timing", "Best moment"], ["action", "Next action"]];
+  const fields = [["offer", "Your offer"], ["timing", "When to show the ad"], ["action", "What should customers do?"]];
   const content = [
-    "String Theory / Creative brief", "Suggested setting: " + venue.name,
+    "String Theory / Ad brief", "Example venue: " + venue.name,
     ...fields.map(([key, label]) => label + "\n" + (brief[key].trim() || "To decide")),
     "Preview format: 9:16 portrait, sound off, still image or up to 10 seconds of video, 40 MB maximum.",
-    "Working draft only. Confirm venue, dates and offer before booking.",
+    "This is a draft. It does not reserve a screen or confirm availability.",
   ].join("\n\n");
   return (
     <>
       <section className="ad-studies">
         <div className="ad-intro">
           <p className="folio">For advertisers</p>
-          <h1>What are you<br /><em>selling?</em></h1>
+          <h1>Write an<br /><em>ad brief.</em></h1>
           <p aria-live="polite">{decision}</p>
           <a className="pill blue" href="#write">Create a brief <Arrow>↓</Arrow></a>
         </div>
         <figure className="ad-scene">
           <Perspective key={index} loading="eager" venue={venue} creative={{ ...sample, index }} />
-          <figcaption>{venue.name} · {venue.campaign} <span>Concept placement</span></figcaption>
+          <figcaption>{venue.name} · {venue.campaign} <span>Example screen</span></figcaption>
         </figure>
         <div className="product-rail" role="group" aria-label="Choose a product category">
           {examples.map(([name], i) => (
@@ -58,9 +58,9 @@ export default function Brief() {
       <section className="brief-pad" id="write" aria-labelledby="brief-heading">
         <div>
           <p className="folio">{category} / {venue.name}</p>
-          <h2 id="brief-heading">Your brief.</h2>
-          <p className="brief-example">{decision}</p>
-          <p>Edit these three lines. Download to keep a copy.</p>
+          <h2 id="brief-heading">What to include.</h2>
+          <p className="brief-example">Describe your offer, when to show it and what customers should do.</p>
+          <p>Edit the example and download a copy.</p>
           <a className="ink-link" href={"/?venue=" + venue.id + "#preview"}>Preview a sample <Arrow /></a>
         </div>
         <div>

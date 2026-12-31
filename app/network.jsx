@@ -6,10 +6,10 @@ import { venues, sample } from "./venues";
 import { motionAllowed } from "./gesture";
 
 const places = [
-  ["Cafés", "Before the bill.", Room],
-  ["Gyms", "After the last set.", Perspective],
+  ["Cafés", "By the tables.", Room],
+  ["Gyms", "By the benches.", Perspective],
   ["Supermarkets", "At the shelf.", Perspective],
-  ["Campuses", "Between classes.", Room],
+  ["Campuses", "Near the canteen.", Room],
 ];
 
 export function Network({ onTry }) {
@@ -81,7 +81,7 @@ export function Network({ onTry }) {
     <section id="why" className="network" tabIndex={-1} aria-labelledby="network-title">
       <div className="network-head">
         <div>
-          <h2 id="network-title">Where people are.</h2>
+          <h2 id="network-title">Where ads run.</h2>
         </div>
         <div className="venue-index" onKeyDown={navigate} role="group" aria-label="Jump to a placement">
           {places.map(([name], i) => (
@@ -158,7 +158,7 @@ export function Network({ onTry }) {
           if (drag.current?.moved && e.detail) { e.preventDefault(); e.stopPropagation(); }
           drag.current = null;
         }}
-        aria-label="Concept placements" ref={row} onScroll={updateActive}>
+        aria-label="Example screen locations" ref={row} onScroll={updateActive}>
         {places.map(([name, moment, Shot], i) => (
           <a key={name} className="room-card" data-place={venues[i].id}
             data-current={active === i} tabIndex={active === i ? 0 : -1}
@@ -175,7 +175,7 @@ export function Network({ onTry }) {
               <div>
                 <small>0{i + 1} / 04 · {name}</small>
                 <strong>{moment}</strong>
-                <p>{["Offer a sundae while friends are still at the table.", "Show a cold shake on the way to the locker room.", "Put a recipe beside the oil it calls for.", "Point students to a pop-up near the canteen."][i]}</p>
+                <p>{["Show the dessert menu before diners ask for the bill.", "Show where to buy a shake after a workout.", "Show a recipe beside the cooking oil it uses.", "Tell students when the hoodie stall opens."][i]}</p>
                 <span>Try this venue <Arrow /></span>
               </div>
             </div>
@@ -183,7 +183,7 @@ export function Network({ onTry }) {
         ))}
       </div>
       <div className="network-credit">
-        Concept placements · Bengaluru
+        These are examples. No screens are reserved.
         <span role="status" className="sr-only">
           {places[active][0]}. {places[active][1]} {active + 1} of {places.length}.
         </span>

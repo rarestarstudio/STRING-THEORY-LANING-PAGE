@@ -69,7 +69,7 @@ export function Scenes() {
   return (
     <figure ref={frame}>
       <div className="essay-still" key={index}><Still index={index} /></div>
-      <figcaption>{captions[index]} <span>Illustrative campaign</span></figcaption>
+      <figcaption>{captions[index]} <span>Example campaign</span></figcaption>
     </figure>
   );
 }

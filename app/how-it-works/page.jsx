@@ -4,16 +4,16 @@ import { CampaignLink } from "../shared";
 import { Arrow, Ad } from "../room";
 
 export const metadata = {
-  title: "How a campaign works | String Theory",
-  description: "Follow a sample sundae campaign from a Bengaluru café to the play log, and see how to prepare your own creative.",
+  title: "How to plan an indoor ad | String Theory",
+  description: "See how a café could advertise a sundae. Choose the screen and hours, prepare the ad and read a sample report.",
 };
 
 const steps = [
-  ["Place", "Before the bill.", "At a café table, friends still have time to order a sundae.", "/#why", "Explore venues"],
-  ["Timing", "Evening coffee.", "Run the ad from 6 to 9 pm, while the kitchen serves dessert.", "/#how", "See booking steps"],
-  ["Creative", "Two spoons?", "Lead with the sundae. Use a silent portrait image or video up to 10 seconds.", "/?venue=cafe#preview", "Try your ad"],
-  ["Review", "One last look.", "Check the screen, dates and hours. Your preview stays on your device.", "/advertisers/?venue=cafe#write", "Create a brief"],
-  ["Report", "What ran?", "Plays confirm delivery, not attention. Track scans by QR code and verify redemptions at checkout.", "/#measurement", "See a sample report"],
+  ["Place", "Choose a screen.", "Pick a screen diners can see from their table before they order dessert.", "/#why", "Explore venues"],
+  ["Timing", "Set the hours.", "Show the ad from 6 to 9 pm, while the café serves sundaes.", "/#how", "See booking steps"],
+  ["Ad", "Show the sundae.", "Use a vertical photo or a video up to 10 seconds long. The video plays without sound.", "/?venue=cafe#preview", "Try your ad"],
+  ["Review", "Check the details.", "Check the screen, dates and hours. The preview does not reserve a screen.", "/advertisers/?venue=cafe#write", "Create a brief"],
+  ["Report", "Read the report.", "A play means the screen showed the ad. It can’t tell you who watched. QR scans and offers used at checkout need separate tracking.", "/#measurement", "See a sample report"],
 ];
 
 export default function HowItWorks() {
@@ -21,7 +21,7 @@ export default function HowItWorks() {
     <GuideFrame current="/how-it-works/">
       <section className="campaign-title">
         <p className="folio">Sample café campaign</p>
-        <h1>One sundae.<br /><em>Five decisions.</em></h1>
+        <h1>How to plan<br /><em>a café ad.</em></h1>
         <div className="campaign-print"><Ad index={0} /></div>
         <a className="ink-link" href="#steps">Follow the campaign <Arrow>↓</Arrow></a>
       </section>
@@ -40,7 +40,7 @@ export default function HowItWorks() {
           ))}
         </ol>
       </section>
-      <div className="campaign-outro"><p>Have a venue in mind?</p><CampaignLink /></div>
+      <div className="campaign-outro"><p>Online booking is currently unavailable.</p><CampaignLink /></div>
     </GuideFrame>
   );
 }

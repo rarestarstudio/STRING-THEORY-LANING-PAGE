@@ -15,7 +15,7 @@ async function run(browser, width, height) {
   await page.goto(url);
   await page.locator(".stage.ready").waitFor();
   await page.evaluate(() => document.fonts.ready);
-  assert.match(await page.locator("h1:visible").innerText(), /Your ad,\s+in its element\./);
+  assert.match(await page.locator("h1:visible").innerText(), /Show your ad\s+on indoor screens\./);
 
   for (let i = 0; i < 4; i++) {
     await page.locator(".track button").nth(i).click();

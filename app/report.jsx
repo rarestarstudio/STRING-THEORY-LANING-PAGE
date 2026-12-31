@@ -14,8 +14,8 @@ export const series = [
     noun: ["play", "plays"],
     type: "PLY",
     source:
-      "The player log links this ad to the café screen and time slot. A full 10-second play counts once.",
-    limit: "A play confirms delivery. It can’t tell you who looked.",
+      "The screen records the ad and time. Each full 10-second play counts once.",
+    limit: "The screen can’t tell who watched.",
   },
   {
     label: "QR scans",
@@ -25,8 +25,8 @@ export const series = [
     noun: ["scan", "scans"],
     type: "QR",
     source:
-      "A visit to the offer page through this screen’s QR code counts as a scan.",
-    limit: "One person can scan twice. A scan alone can’t confirm a sale.",
+      "A scan counts when someone opens the offer page using this screen’s QR code.",
+    limit: "One person can scan twice. A scan doesn’t prove a sale.",
   },
   {
     label: "Verified redemptions",
@@ -36,8 +36,8 @@ export const series = [
     noun: ["redemption", "redemptions"],
     type: "POS",
     source:
-      "The café validates an offer code at checkout and links it back to this campaign.",
-    limit: "Redemptions alone can’t show how many extra sales the ad caused.",
+      "The café checks the code at checkout and records which offer was used.",
+    limit: "This doesn’t show whether the ad led to an extra sale.",
   },
 ];
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -237,7 +237,7 @@ export default function Report() {
               Sample report
             </div>
             <h2 id="reporttitle">
-              See what ran.
+              Weekly ad report.
             </h2>
           </div>
           <div className="week-meta">
@@ -355,7 +355,7 @@ export default function Report() {
           <p>
             Scans and redemptions require tracking.
             <br />
-            Plays confirm delivery, not attention.
+            A play doesn’t tell you who watched.
           </p>
           <a
             className="export"

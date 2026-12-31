@@ -37,8 +37,8 @@ export function Finale() {
           </a>
         </div>
         <div className="close-copy">
-          <h2 id="closing-title">Put your ad <em>in its element.</em></h2>
-          <p>Real attention never fades.</p>
+          <h2 id="closing-title">Choose a <em>screen.</em></h2>
+          <p>Online booking is currently unavailable.</p>
           <CampaignLink label="Run a campaign" />
         </div>
       </section>

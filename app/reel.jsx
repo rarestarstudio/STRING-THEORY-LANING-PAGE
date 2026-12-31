@@ -26,20 +26,20 @@ const centerX = tv.left + tv.width / 2, centerY = tv.top + tv.height / 2;
 
 const notes = [
   [
-    "One brownie, two spoons?",
-    "Catch the table before the bill arrives. Show the sundae they can order right here.",
+    "Dessert at the table",
+    "People can see the sundae from their table and order it before they ask for the bill.",
   ],
   [
-    "Cold shakes at reception.",
-    "A workout just ended. Show the flavour and point to the fridge on the way out.",
+    "Shakes at reception",
+    "Someone finishing a workout can see the flavours and where to pick up a shake.",
   ],
   [
-    "Making dosas tonight?",
-    "Match the oil to a dish the shopper knows. Show the very bottle on the shelf.",
+    "Oil for a dosa",
+    "Show the bottle next to the recipe so shoppers can find it on the shelf.",
   ],
   [
-    "The drop is around the corner.",
-    "Give friends a place to go after class. Put the pop-up location and closing time on screen.",
+    "Hoodies by the canteen",
+    "Show students where to try on a hoodie and when the stall closes.",
   ],
 ];
 
@@ -78,7 +78,7 @@ function VenueNote({ index, onTry, stop }) {
         ref={trigger}
         className="pin"
         type="button"
-        aria-label={"Why this ad works here · " + venues[index].name}
+        aria-label={"Why show this ad here? " + venues[index].name}
         aria-expanded={open}
         aria-controls="venue-tip"
         onClick={() => {
@@ -650,7 +650,7 @@ export default function Reel({ onTry }) {
               </button>
             ))}
           </div>
-          <em className="location">Concept placement · Bengaluru</em>
+          <em className="location">Example screen · Bengaluru</em>
           <div className="arrows">
             <button
               className="round"

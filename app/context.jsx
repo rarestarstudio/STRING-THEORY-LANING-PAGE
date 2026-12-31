@@ -31,7 +31,7 @@ export function ContextTest({ onTry }) {
   const selected = value >= 50 ? 1 : 0;
   const moment = choices[selected];
   const dessert = product === 0;
-  const question = dessert ? "Where would you order a sundae?" : "Where would you want a shake?";
+  const question = dessert ? "Where would you order a sundae?" : "Where would you buy a protein shake?";
 
   useEffect(() => {
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
@@ -115,8 +115,8 @@ export function ContextTest({ onTry }) {
         data-pulling={dragging}
       >
         <div className="room-intro">
-          <p className="room-credit">Concept placements</p>
-          <h2 id="match-title">Same ad.<br /><em>Different moment.</em></h2>
+          <p className="room-credit">Screen examples</p>
+          <h2 id="match-title">One ad.<br /><em>Two venues.</em></h2>
           <p className="room-question">{question}</p>
           <button
             type="button"

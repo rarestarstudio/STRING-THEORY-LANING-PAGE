@@ -225,7 +225,7 @@ export default function Experience() {
     setCreative(next);
 
     setMediaStatus(
-      next ? "Your preview stays on this device." : "Creative cleared.",
+      next ? "Your preview stays on this device." : "Ad cleared.",
     );
   }
 
@@ -248,7 +248,7 @@ export default function Experience() {
     setMediaStatus(
       label
         ? "On this device only."
-        : "Sample creative ready.",
+        : "Sample ad ready.",
     );
   }
 
@@ -323,7 +323,7 @@ export default function Experience() {
             }}
           >
             <div className="lead">
-              <h2 id="studio-title">See your ad here.</h2>
+              <h2 id="studio-title">Preview your ad.</h2>
             </div>
             <div className="preview-figure">
               <div
@@ -345,7 +345,7 @@ export default function Experience() {
                 />
                 <div className="view-label" key={venue + "-" + alternate}>
                   <small>
-                    Concept placement
+                    Example screen
                   </small>
                   <strong>{activeVenue.name}</strong>
                   <span>
@@ -484,9 +484,9 @@ export default function Experience() {
                     />
                   </label>
                   <small>
-                    Image or video up to 10s
+                    Photo or video (10 seconds max)
                     <br />
-                    9:16 ideal · 40 MB max
+                    9:16 works best · Up to 40 MB
                   </small>
                 </div>
               </div>
@@ -574,7 +574,7 @@ export default function Experience() {
           <Still name="day-terrace" width={1881} height={836} small={1170}
             sizes="(max-width: 760px) 151vw, 100vw" alt="A student in a cobalt hoodie walking into the afternoon sun." />
           <div>
-            <h2 id="campaign-title">Where will they<br /><em>see your ad?</em></h2>
+            <h2 id="campaign-title">Where should<br /><em>your ad run?</em></h2>
             <CampaignLink />
           </div>
         </section>
